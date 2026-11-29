@@ -5,6 +5,9 @@ sys.path.insert(0, '/home/user/Ismailguler0/.claude/skills/sekiz-bit-aksam-video
 sys.path.insert(0, '/home/user/esik-araclar/ortak')
 from pix8 import signature, captions
 from ymotor import *
+import ymotor
+ymotor.SQ, ymotor.ZS = 0.55, 0.95          # daha alçak kamera: araba yandan, ızgara ve stoplar görünsün
+SQ, ZS = ymotor.SQ, ymotor.ZS
 
 DUR, FPS, SIG_T = 46.8, 30, 44.4
 A_, B_, C_, D_, E_, F_, G_, H_ = 0.0, 4.58, 10.66, 15.28, 21.48, 28.98, 37.92, 40.74
@@ -27,45 +30,72 @@ set_palette([
     (250, 250, 252), (30, 22, 44), (54, 36, 70), (90, 56, 100),
     (120, 80, 30), (190, 140, 50), (240, 196, 90), (255, 236, 170),
     (150, 30, 30), (226, 50, 40), (255, 110, 40), (255, 170, 80),
-    (30, 40, 60), (50, 70, 100), (100, 130, 170), (170, 200, 230), (90, 70, 50)])
+    (30, 40, 60), (50, 70, 100), (100, 130, 170), (170, 200, 230), (90, 70, 50),
+    (120, 120, 132), (180, 180, 190), (196, 196, 204), (226, 226, 232), (34, 34, 42)])
 
 BLK, BLK2, GLASS, GOLD = (24, 24, 32), (64, 64, 80), (30, 40, 60), (240, 196, 90)
 
 
 def car_model(hood_open=False):
-    V = Vox(74, 32, 22); x, y, z = V.x, V.y, V.z
-    cx, cy = 36.5, 15.5
-    u = (x - cx) / 35                                                   # -1 arka, +1 ön
-    half0 = 13.5 * np.clip(1 - np.abs(u) ** 5, 0, 1) ** 0.35
-    top = 7.2 - 1.6 * np.clip(u, 0, 1) - 0.8 * np.clip(-u - 0.7, 0, 1) / 0.3    # uzun, alçalan kaput
-    zz = np.clip((z - 2) / np.maximum(top - 1.5, 1), 0, 1)
-    half = half0 * np.sqrt(np.clip(1 - 0.35 * zz ** 6, 0, 1))               # yuvarlak kesit
-    cab = 4.6 * np.exp(-((u + 0.12) / 0.27) ** 2)                            # küçük, alçak kabin
-    body = (np.abs(y - cy) <= half) & (z >= 2) & (z < top)
-    rw = half0 - 3.5 - (z - top) * 1.3
-    roof = (np.abs(y - cy) <= rw) & (z >= top) & (z < top + cab) & (cab > 1.0)
-    V.put(body, BLK); V.put(body & (z >= top - 1), BLK2)
-    V.put(roof, GLASS); V.put(roof & (z >= top + cab - 1.5), BLK)
-    V.put(roof & (z < top + cab - 1.5) & (((x + y * 0.5).astype(int)) % 7 == 0), (100, 130, 170))
-    side = body & (np.abs(y - cy) > half - 1.2)
-    V.put(side & (z.astype(int) == 4), (100, 100, 118))                  # yan çizgi
-    sig = side & (z >= 4.5) & (z < 5.5) & (x > 30) & (x < 42) & (((x * 2).astype(int) % 3) != 0)
-    V.put(sig, GOLD)                                                     # kapıdaki altın imza
-    V.put(body & (u > 0.93) & (z >= 4) & (z < 6), (250, 250, 252))       # far
-    V.put(body & (u < -0.93) & (z >= 4) & (z < 6), (226, 50, 40))        # stop
-    V.put(body & (u > 0.9) & (z < 4) & (np.abs(y - cy) < 8), (6, 6, 10))  # ızgara
-    for wx in (cx - 22, cx + 21):                                        # tekerlekler
-        for sy in (cy - 13, cy + 13):
-            w = (np.hypot(x - wx, z - 4) <= 4.2) & (np.abs(y - sy) < 2.2)
-            V.put(w, (14, 14, 20)); V.put(w & (np.hypot(x - wx, z - 4) <= 2.6), (100, 100, 118))
-            V.put(w & (np.hypot(x - wx, z - 4) <= 1.0), (226, 50, 40))
+    """Brabus Bodo: uzun kaput, dev dikey ızgara, fastback tavan, ördek kuyruk, basamaklı kırmızı stoplar."""
+    V = Vox(86, 36, 36); x, y, zr = V.x, V.y, V.z
+    z = zr / 1.6                                                        # gövde 1.6 kat daha yüksek (gerçek oran)
+    cx, cy = 42.5, 17.5
+    u = (x - cx) / 41                                                    # -1 arka, +1 ön
+    ay = np.abs(y - cy)
+    plan = 15.5 * np.clip(1 - np.where(u > 0, np.abs(u) ** 6, np.abs(u) ** 3.2), 0, 1) ** 0.32
+    plan = plan + 1.2 * np.exp(-((u + 0.52) / 0.18) ** 2) + 0.6 * np.exp(-((u - 0.55) / 0.15) ** 2) - 0.8 * np.exp(-(u / 0.2) ** 2)
+    hood = 5.6 + 2.0 * np.clip((0.95 - u) / 0.7, 0, 1)                   # burun alçak, cama doğru yükselir
+    deck = 7.4 + 1.1 * np.clip((-u - 0.82) / 0.15, 0, 1)                 # arka güverte + ördek kuyruk
+    top = np.where(u > 0.25, hood, np.where(u < -0.55, deck, 7.6))
+    zz = np.clip((z - 1.5) / np.maximum(top - 1.5, 1), 0, 1)
+    half = plan * np.sqrt(np.clip(1 - 0.32 * zz ** 5, 0, 1))
+    body = (ay <= half) & (z >= 1.5) & (z < top)
+    cab = np.clip(4.8 * np.exp(-((u + 0.12) / 0.33) ** 2) - 0.6, 0, 9)    # fastback kabin
+    rw = plan - 5 - (z - top) * 1.1
+    roof = (ay <= rw) & (z >= top) & (z < top + cab) & (cab > 0.8)
+    BODY, HI, SPEC = (34, 34, 42), (64, 64, 80), (150, 150, 168)
+    V.put(body, BODY); V.put(body & (z >= top - 1), HI)
+    V.put(roof, GLASS); V.put(roof & (z >= top + cab - 1.3), BODY); V.put(roof & (z >= top + cab - 1.3) & (ay < 1), HI)
+    V.put(roof & (z < top + cab - 1.3) & (((x + y * 0.6).astype(int)) % 8 == 0), (100, 130, 170))
+    # kaput: karbon panel + orta çizgi
+    hp = body & (z >= top - 1) & (u > 0.28) & (u < 0.86) & (ay < 5)
+    V.put(hp & (((x + y).astype(int)) % 2 == 0), (24, 24, 32)); V.put(hp & (((x + y).astype(int)) % 2 == 1), (40, 40, 52))
+    V.put(body & (z >= top - 1) & (u > 0.25) & (u < 0.95) & (ay < 0.6), (100, 100, 118))
+    # dev dikey ızgara
+    fr = body & (u > 0.9) & (ay < 9.5) & (z >= 1.5) & (z < 5.6)
+    V.put(fr, (14, 14, 20)); V.put(fr & (y.astype(int) % 2 == 0), (120, 120, 132))
+    V.put(body & (u > 0.9) & (ay >= 9.5) & (ay < 10.5) & (z < 5.6), (150, 150, 168))
+    V.put(body & (u > 0.84) & (ay > 10) & (z >= 4.5) & (z < 5.4), (250, 250, 252))   # ince LED far
+    V.put(body & (u > 0.92) & (z < 1.8), (14, 14, 20))                                 # alt splitter
+    # arka: basamaklı kırmızı stoplar + nokta sırası + köşeli egzozlar
+    rr = body & (u < -0.9)
+    for k in range(4):
+        for s_ in (-1, 1):
+            yc = cy + s_ * (6 + k * 2.2)
+            V.put(rr & (np.abs(y - yc) < 1.0) & (np.abs(z - (5.0 + k * 0.6)) < 0.5), (226, 50, 40))
+    V.put(rr & (z.astype(int) == 6) & (ay < 4.5) & (y.astype(int) % 2 == 0), (255, 110, 40))
+    V.put(body & (u < -0.92) & (ay < 4) & (z < 3.2), (14, 14, 20))
+    for s_ in (-2, 2):
+        V.put((u < -0.94) & (np.abs(y - cy - s_) < 1) & (np.abs(z - 2) < 0.8) & (u > -1.02), (120, 120, 132))
+    # kapıdaki altın imza
+    side = body & (ay > half - 1.2)
+    V.put(side & (z >= 4.2) & (z < 5.2) & (x > 38) & (x < 50) & (((x * 2).astype(int) % 3) != 0), GOLD)
+    V.put(side & (z.astype(int) == 2) & (u > -0.6) & (u < 0.6), (14, 14, 20))      # yan marşpiyel
+    # büyük türbin jantlar
+    for wx in (cx - 25, cx + 25):
+        for sy in (cy - 14.2, cy + 14.2):
+            r = np.hypot(x - wx, zr - 6.6); a = np.arctan2(zr - 6.6, x - wx)
+            w = (r <= 6.6) & (np.abs(y - sy) < 2.6)
+            V.put(w, (14, 14, 20))
+            V.put(w & (r <= 5.3) & (np.cos(a * 11 + r * 0.5) > 0.5), (100, 100, 118))
+            V.put(w & (r <= 1.5), (64, 64, 80))
     if hood_open:
-        V.clear((u > 0.25) & (u < 0.9) & (np.abs(y - cy) < half - 1.5) & (z >= top - 2))
-        hood = (u > 0.2) & (u < 0.32) & (np.abs(y - cy) < half - 2) & (z >= top) & (z < top + 9)
-        V.put(hood, BLK2)
-        for k in range(6):                                               # V12 silindir kapakları
-            for s in (-1, 1):
-                V.put((np.abs(x - (cx + 12 + k * 3)) < 1.2) & (np.abs(y - cy - s * 4) < 1.8) & (z >= top - 3) & (z < top - 1), (226, 50, 40))
+        V.clear((u > 0.3) & (u < 0.88) & (ay < plan - 2) & (z >= 4))
+        V.put((u > 0.26) & (u < 0.34) & (ay < plan - 3) & (z >= 6) & (z < 15), HI)
+        for k in range(6):
+            for s_ in (-1, 1):
+                V.put((np.abs(x - (cx + 16 + k * 3)) < 1.2) & (np.abs(y - cy - s_ * 4) < 1.8) & (z >= 3) & (z < 5), (226, 50, 40))
     return V.bake()
 
 
@@ -92,23 +122,19 @@ HZ = 110
 
 
 def studio(t, cam, K, spot=True, red=0.0):
+    """Beyaz-gri fotoğraf stüdyosu (sonsuz fon), tavanda ışık bandı."""
     img = np.zeros((CH, CW, 3), np.uint8)
-    vgrad(img, [(6, 6, 10), (14, 14, 20), (30, 22, 44), (54, 36, 70)], 0, HZ)
-    for k in range(5):                                                   # duvar ışık şeritleri
-        x0 = 18 + k * 36
-        img[30:HZ - 6, x0:x0 + 2] = (64, 64, 80) if k % 2 else (90, 56, 100)
-    draw_plane(img, FLOOR, cam, K, y0=HZ)
-    fog(img, HZ, 30, (30, 22, 44))
-    if spot:
-        X, Y = to_screen(0, 0, cam, K)
-        m = np.zeros((CH, CW), np.uint8)
-        cv2.ellipse(m, (int(X), int(Y)), (int(48 * K), int(48 * K * SQ)), 0, 0, 360, 1, -1)
-        mm = (m > 0)
-        img[mm] = np.clip(img[mm].astype(int) + 26, 0, 255).astype(np.uint8)
-        cv2.ellipse(img, (int(X), int(Y)), (int(48 * K), int(48 * K * SQ)), 0, 0, 360, (100, 100, 118), 1)
-        cone = np.zeros((CH, CW), np.uint8)
-        cv2.fillPoly(cone, [np.array([(int(X) - 6, 0), (int(X) + 6, 0), (int(X + 48 * K), int(Y)), (int(X - 48 * K), int(Y))], np.int32)], 1)
-        img[(cone > 0) & (BAY < 0.12)] = (100, 100, 118)
+    vgrad(img, [(120, 120, 132), (150, 150, 168), (180, 180, 190), (196, 196, 204)], 0, HZ)
+    img[0:14] = (24, 24, 32)
+    cv2.fillPoly(img, [np.array([(0, 18), (CW, 6), (CW, 14), (0, 30)], np.int32)], (250, 250, 252))   # ışık bandı
+    for k in range(9):
+        x0 = k * 22
+        cv2.line(img, (x0, 14 - k), (x0 + 11, 4), (14, 14, 20), 1); cv2.line(img, (x0 + 11, 4), (x0 + 22, 13 - k), (14, 14, 20), 1)
+    flo = np.zeros((32, 32, 3), np.uint8); flo[:] = (226, 226, 232)
+    draw_plane(img, flo, cam, K, y0=HZ)
+    k = np.clip((YY - HZ) / 140, 0, 1)[..., None]
+    img[HZ:] = (img[HZ:] * (1 - 0.25 * k[HZ:]) + np.array((196, 196, 204)) * 0.25 * k[HZ:]).astype(np.uint8)
+    fog(img, HZ, 24, (196, 196, 204))
     if red:
         img[:] = (img * (1 - red) + np.array((150, 30, 30)) * red).astype(np.uint8)
     return img
@@ -116,7 +142,7 @@ def studio(t, cam, K, spot=True, red=0.0):
 
 def car(img, cam, K, S=CAR, wx=0, wy=0, own=0.0, zoff=0.0, glint=True, t=0):
     obj = np.zeros((CH, CW), bool)
-    shadow(img, cam, K, wx, wy, 34, 14, own, 0.55, HZ)
+    shadow(img, cam, K, wx, wy, 34, 34, 0, 0.7, HZ)
     draw_stack(img, obj, S, wx, wy, own, cam, K, zoff=zoff)
     add_outline(img, obj)
     if glint:                                                            # kayan parlama
