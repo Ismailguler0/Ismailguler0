@@ -4,6 +4,7 @@
 - Yazılımcı değil. Her şeyi sade Türkçe ile, teknik terimleri açıklayarak anlat.
 - EŞİK kanalı için YouTube Shorts, TikTok ve Instagram Reels videoları üretiyor (Türkçe, 9:16, 60 sn altı).
 - Seslendirmeyi kullanıcı kendisi yapar ve mp3 olarak yükler.
+- **ElevenLabs'i HİÇBİR İŞ İÇİN KULLANMA** (ses, görsel, video; kredi/para harcıyor, kullanıcının bütçesi yok). Ücretli üretim servisi kullanmadan önce mutlaka sor.
 - **ElevenLabs bağlantısıyla ses ÜRETME.** Metni ElevenLabs'e uygun şekilde yazıp vermek yeterli; ses gelene kadar bekle.
   Test/deneme videoları seslendirmesiz yapılır (bilgiler ekranda yazı, arkada müzik ve efekt).
 
