@@ -117,3 +117,10 @@ görünen 8-bit nesne. Dönen nesne, uzay aracı, gemi, araç, bina, makine anla
    `ffmpeg -i video.mp4 -i ses.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart son.mp4`
 6. Ağır işleri teker teker çalıştır (bellek sınırlı).
 7. SendUserFile ile gönder; kısa Türkçe özet: süre, sahne sayısı, sesle ne yapıldı, müzik seviyesi, düzeltme teklifi.
+
+## Ses temizleme (kullanıcı kaydı için standart zincir)
+Kullanıcı "cızırtı, hışırtı kaldır" dediğinden beri her seste bu zincir kullanılır (önce sessizlik kısaltma `kesik.wav`):
+```
+ffmpeg -i kesik.wav -af "adeclick=w=55:o=75,adeclip,highpass=f=85,lowpass=f=11000,afftdn=nr=24:nf=-40:tn=1,afftdn=nr=10:nf=-46,agate=threshold=0.01:ratio=6:range=0.06:attack=4:release=140,deesser=i=0.4,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 44100 ses_islenmis.wav
+```
+Sonuç (Lagari kaydı): konuşma aralarındaki gürültü -49 dB'den -80 dB'ye indi, konuşma seviyesi aynı kaldı. Temizlikten sonra faster-whisper ile kelimelerin kesilmediğini kontrol et.
