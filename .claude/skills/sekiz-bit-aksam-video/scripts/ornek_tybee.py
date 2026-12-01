@@ -9,7 +9,10 @@ from ymotor import CW, CH, BAY, XX, YY, set_palette, pal8, glow, press_text, vgr
 
 DUR, FPS, SIG_T = 40.8, 30, 38.4
 HOOK3, NIGHT, CRASH, DROP, SEARCH, LOST, PAPER, MAP, DOCS, DOC2, END = 3.0, 5.4, 9.6, 10.8, 13.2, 16.0, 17.4, 19.8, 26.2, 29.4, 33.0
-MUSIC = dict(bpm=70, root=146.8)
+MUSIC = dict(style='gerilim', bpm=96, root=146.8,
+             parts=[(0, 0), (HOOK3, 1), (7.2, 2), (CRASH, 3), (SEARCH, 2), (14.6, 3), (15.75, -1), (LOST, 0),
+                    (MAP, 1), (DOCS, 2), (DOC2, 3), (END, 0)],
+             hits=[HOOK3, CRASH, LOST, DOC2])
 CAPS = [(0.0, 1.3, "Plajda [güneşleniyorsun].", 1608), (1.3, 3.0, "Ayaklarının altında [bir şey var].", 1608),
         (3.0, 5.3, "Ama bu... bir [nükleer bomba]!", 1608), (5.4, 7.2, "[1958]. Sen bir pilotsun.", 1608),
         (7.2, 10.8, "Gece uçuşu... ve bir uçak [sana çarpıyor]!", 1608), (10.8, 13.1, "Tek çaren: bombayı [denize bırakmak]", 1608),

@@ -40,6 +40,11 @@ Bu dosyaları baştan yazma, kullan:
   - `upscale` (crop ile kamera), `captions`, `pill`, `signature`.
 - `render8.py <sahne.py> sheet|frame|video <çıktı>` – kontrol görüntüsü / tek kare / sessiz video.
 - `chipaudio.py <sahne.py> <çıktı.wav> [ses.mp3]` – sakin 8-bit müzik + efektler; ses verilirse müziği ~14 dB altında tutar, konuşmada kısar.
+  - **Korku/gerilim/gizem konularında sakin müziği KULLANMA** (kullanıcı: "müzik sıkıcı"). Sahneye
+    `MUSIC = dict(style='gerilim', bpm=96, root=..., parts=[(sn, seviye)...], hits=[sn...])` yaz:
+    seviye 0 karanlık drone, 1 + kalp atışı/tik-tak, 2 + bas ostinatosu, 3 + yarım ton melodi; -1 = vuruş öncesi
+    kısa sessizlik (16. sn kancasından ~0.25 sn önce koy). Seviye yükselmeden önce otomatik riser çalar.
+    Müzik hikâyeyle birlikte inip çıkmalı: kanca 1→ olay 2-3 → 16. sn sessizlik+darbe → 0'dan tekrar tırman → final 0. Örnek: `ornek_tybee.py`.
 - `ornek_fener.py` – ikinci örnek: fırtınada fener. Fırtına denizi = uzaktan yakına 12 dolu, üst üste binen dalga katmanı; her katman 3-4 dalganın karışımı (biri ters yönde) + dalga setleri + kabarma, dantel köpük, yatay su parlamaları, ufka yakın katmanlarda gök yansıması, tepelerde seyrek güneş parıltısı (ince çizgi dalga YETMEZ, kullanıcı "durgun su gibi" dedi), kayaya koşan kıvrık dev dalga (`breaker`), fenere kadar fışkıran köpük sütunu + su sisi + kayadan akan şelale, 360° dönen huzme, kameraya gelince göz kamaşması (`glare_fx`), çarpmada kamera sarsıntısı, yağmur.
 - `ornek_kuslar.py` – tam örnek sahne dosyası (15 sn, 4 sahne). Yeni videoda kopyalayıp konuya göre değiştir.
   Sahne dosyası şunları tanımlar: `DUR`, `FPS`, `CAPS`, `SFX`, `SIG_T`, `frame_at(t)`.
