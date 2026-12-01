@@ -3,6 +3,15 @@ name: sekiz-bit-aksam-video
 description: EŞİK kanalı için '8-bit akşam' tarzında Türkçe 9:16 kısa video (Shorts/Reels/TikTok) yapar - yandan bakış piksel sahneler, mor-pembe-turuncu noktalı (dither) akşam gökyüzü, katmanlı şehir silüetleri, yanan pencereler ve etraflarında noktalı parıltılar, çizgi bulutlar. Kullanıcı '8-bit', 'piksel akşam', 'gün batımı piksel', 'retro piksel', 'şu örnekteki gibi (roketli piksel video)' derse ya da piksel tarzı isteyip izometrik/ada demezse MUTLAKA bunu kullan. İzometrik ada/diorama istenirse izometrik-piksel-video kullanılır.
 ---
 
+## ÖNCE İÇERİK: kanal verisi (Aralık 2026)
+Korku/gerilim hikâye dizisi "Sakın Cevap Verme" 3.100 ve 1.100 izlendi; ansiklopedik tarih videosu (Nusret) 4 izlendi.
+Bu skill ile video yapmadan önce metni şu kurala göre yaz:
+- "Sen" dili: izleyici olayın içinde ("1958'de bir pilotsun…"), olay değil insan + tehdit anlatılır.
+- Korku/gerilim/gizem duygusu; her 5-7 saniyede yeni bir merak ("ama sonra…").
+- Başlık emir/uyarı: "Sakın…", "Bunu gece izleme", "Bu sesi duyarsan…". Mümkünse dizi ("Bölüm 1").
+- Kanca formülü (3 vuruş, ilk 3 sn) + 16. saniyede ikinci kanca; görsel aynı anda vurur.
+
+
 # 8-bit akşam – 9:16 kısa video
 
 Kullanıcının beğendiği referans: yandan bakış, iri pikselli bir akşam sahnesi (roket rampası, şehir silüeti,

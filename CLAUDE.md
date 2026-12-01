@@ -57,6 +57,9 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - Ansiklopedik tarih videosu (Nusret): 4 izlenme.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
+- Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
+  her bölüm cevapsız bir merak cümlesiyle biter ("Ama kapıyı açan… o değildi."). Bölüm başlığında numara olsun.
+- Her yeni video metnini yazmadan önce kontrol: "sen" dili var mı, bir tehdit/gerilim var mı, başlık emir/uyarı mı?
 
 ## Yeni repo / skill önerirken kırmızı çizgiler
 - MIT lisanslı, çok yıldızlı, aktif olarak güncelleniyor.
