@@ -1,31 +1,46 @@
-# EŞİK – Okyanusta kaybolan hidrojen bombası (Tybee, 1958): kapak ve açıklama
+# EŞİK – "Sakın Bu Denize Girme" (Tybee bombası, 1958): metin, kapak ve açıklama
 
-**Kapak:** `kapak_tybee.jpg`, başlık "PLAJIN ALTINDA / NÜKLEER BOMBA"
+Kanal verisine göre yeniden yazıldı: "sen" dili, gerilim, emir başlığı.
 
-## YouTube başlığı (kancalı, 60 karakterden kısa)
-1. Bu Plajın Altında Nükleer Bomba Var 💣 #shorts
-2. 1958'de Kaybolan Bomba Hâlâ Bulunamadı 💣 #shorts
+**Kapak:** `kapak_tybee.jpg`, başlık "SAKIN BU DENİZE / GİRME!"
+
+## Seslendirme metni (video zamanlamasına uyar)
+| Saniye | Cümle |
+|---|---|
+| 0,0 | Plajda güneşleniyorsun. |
+| 1,3 | Ayaklarının altında bir şey var. |
+| 3,0 | Ama bu... bir nükleer bomba! |
+| 5,4 | Bin dokuz yüz elli sekiz. Sen bir pilotsun. |
+| 7,2 | Gece uçuşundasın... ve birden bir uçak sana çarpıyor! |
+| 10,8 | Tek çaren var: bombayı denize bırakmak. |
+| 13,2 | Ordu tam on hafta arıyor... |
+| **15,6** | **...ve pes ediyor.** (16. sn: KAYIP damgası) |
+| 17,4 | Bomba resmen kayıp ilan ediliyor. |
+| 19,8 | Üç buçuk tonluk bomba... hâlâ orada. |
+| 23,6 | Sen yüzerken, ayaklarının birkaç metre altında. |
+| 26,2 | Ordu, içinde nükleer çekirdek olmadığını söylüyor. |
+| 29,4 | Ama bazı eski belgeler... tersini söylüyor. |
+| 33,0 | Sen olsan, o denize girer miydin? |
+| 37,0 | Yorumlara yaz. |
+
+## YouTube başlığı (emir/uyarı)
+1. Sakın Bu Denize Girme 💣 #shorts
+2. Bu Plajın Altında Nükleer Bomba Var 💣 #shorts
 3. Ordu 10 Hafta Aradı… Sonra Pes Etti 💣 #shorts
 
 ## Açıklama (YouTube / Instagram)
-Bir tatil plajı. Çamurun altında bir şey var. Ama bu… bir nükleer bomba. 💣
+Plajda güneşleniyorsun. Ayaklarının altında bir şey var. Ama bu… bir nükleer bomba. 💣
 
-1958'de gece tatbikatında bir avcı uçağı bombardıman uçağına çarptı. Pilot, 3,4 tonluk bombayı denize bırakmak zorunda kaldı. Ordu tam 10 hafta aradı ve sonunda bombayı resmen "kayıp" ilan etti.
+1958. Gece uçuşundasın ve bir uçak sana çarpıyor. Tek çaren 3,4 tonluk bombayı denize bırakmak. Ordu 10 hafta arıyor, sonra pes ediyor. Bomba bugün hâlâ Georgia kıyısında, çamurun altında.
 
-Bomba bugün hâlâ Georgia kıyısında, birkaç metre çamurun altında yatıyor. Ordu içinde nükleer çekirdek olmadığını söylüyor… ama bazı eski belgelerde bunun tersi yazıyor.
+Ordu içinde nükleer çekirdek olmadığını söylüyor… ama bazı eski belgeler tersini söylüyor.
 
-Tatil yaparken ayaklarının altında ne olduğunu bilmek ister miydin? Yorumlara yaz 👇
+Sen olsan o denize girer miydin? Yorumlara yaz 👇
 
-#tybee #nükleerbomba #kayıpbomba #soğuksavaş #gizem #tarih #bilgi #ilginçbilgiler #keşfet #eşik
+#tybee #nükleerbomba #kayıpbomba #gizem #korku #tarih #keşfet #eşik
 
-## TikTok açıklaması (kısa)
-Bu plajın altında hâlâ kayıp bir nükleer bomba var 💣 Ordu 10 hafta aradı, sonra pes etti… Sen olsan denize girer miydin? 👇
-#nükleerbomba #gizem #tarih #keşfet #eşik
+## TikTok (kısa)
+Sakın bu denize girme 💣 Altında 1958'den beri kayıp bir nükleer bomba var… Sen girer miydin? 👇
+#nükleerbomba #gizem #korku #keşfet #eşik
 
-## Kanca kontrolü (esik-kanca-formulu)
-- **Bağlam:** "Bir tatil plajı."
-- **Merak:** "Çamurun altında bir şey var."
-- **Ters köşe:** "Ama bu… bir nükleer bomba."
-- Başlık, açıklamanın ilk satırı ve video aynı kancayla açılıyor; kapakta da plajın altındaki bomba görünüyor.
-
-**Yükleme hatırlatması:** Günde en fazla 2 Shorts, aralarında 6–8 saat.
+**Yükleme:** Günde en fazla 2 Shorts, aralarında 6–8 saat.

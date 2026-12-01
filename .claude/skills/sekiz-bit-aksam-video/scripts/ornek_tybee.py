@@ -10,13 +10,13 @@ from ymotor import CW, CH, BAY, XX, YY, set_palette, pal8, glow, press_text, vgr
 DUR, FPS, SIG_T = 40.8, 30, 38.4
 HOOK3, NIGHT, CRASH, DROP, SEARCH, LOST, PAPER, MAP, DOCS, DOC2, END = 3.0, 5.4, 9.6, 10.8, 13.2, 16.0, 17.4, 19.8, 26.2, 29.4, 33.0
 MUSIC = dict(bpm=70, root=146.8)
-CAPS = [(0.0, 1.3, "Bir [tatil plajı].", 1608), (1.3, 3.0, "Çamurun altında [bir şey var].", 1608),
-        (3.0, 5.3, "Ama bu... bir [nükleer bomba]!", 1608), (5.4, 7.2, "[1958]", 1608),
-        (7.2, 10.8, "Bir avcı uçağı [bombardıman uçağına] çarptı", 1608), (10.8, 13.1, "Pilot bombayı [denize bıraktı]", 1608),
-        (13.2, 15.6, "Ordu [10 hafta] aradı...", 1608), (15.6, 17.3, "...ve [pes etti].", 1608),
-        (17.4, 19.7, "Bomba resmen [KAYIP]", 1608), (19.8, 23.6, "[3,4 ton], bugün hâlâ Georgia kıyısında", 1608),
-        (23.6, 26.1, "[Birkaç metre çamurun] altında", 1608), (26.2, 29.3, "Ordu: \"İçinde [çekirdek yok]\"", 1608),
-        (29.4, 32.9, "Ama bazı belgelerde [tersi yazıyor]", 1608), (33.0, 37.0, "Ayaklarının altında [ne var?]", 1608),
+CAPS = [(0.0, 1.3, "Plajda [güneşleniyorsun].", 1608), (1.3, 3.0, "Ayaklarının altında [bir şey var].", 1608),
+        (3.0, 5.3, "Ama bu... bir [nükleer bomba]!", 1608), (5.4, 7.2, "[1958]. Sen bir pilotsun.", 1608),
+        (7.2, 10.8, "Gece uçuşu... ve bir uçak [sana çarpıyor]!", 1608), (10.8, 13.1, "Tek çaren: bombayı [denize bırakmak]", 1608),
+        (13.2, 15.6, "Ordu [10 hafta] arıyor...", 1608), (15.6, 17.3, "...ve [pes ediyor].", 1608),
+        (17.4, 19.7, "Bomba resmen [KAYIP]", 1608), (19.8, 23.6, "[3,4 ton]... hâlâ orada", 1608),
+        (23.6, 26.1, "Sen yüzerken, [birkaç metre altında]", 1608), (26.2, 29.3, "Ordu: \"İçinde [çekirdek yok]\"", 1608),
+        (29.4, 32.9, "Ama bazı belgeler [tersini söylüyor]", 1608), (33.0, 37.0, "Sen olsan [o denize girer miydin?]", 1608),
         (37.0, 38.4, "[Yorumlara] yaz!", 1608)]
 SFX = ([(0.0, 'chirp'), (1.3, 'whoosh'), (HOOK3, 'boom'), (HOOK3 + 0.05, 'glare'), (NIGHT, 'whoosh'), (NIGHT + 0.2, 'wind'),
         (CRASH, 'crash'), (CRASH + 0.05, 'boom'), (DROP, 'whoosh'), (12.6, 'crash'), (SEARCH, 'whoosh'), (LOST, 'boom'),
