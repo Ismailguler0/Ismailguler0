@@ -103,8 +103,6 @@ def underwater(img, y0):
     H = img.shape[0]; t = _T[0]
     for y in range(H):
         wy = y + y0
-        if 230 <= wy < 300 and wy >= HZ + 80:
-            img[y] = (30, 78, 118)
         if 300 <= wy < 520:
             k = (wy - 300) / 220
             img[y] = (18, 50, 84) if k < 0.5 else (12, 30, 54)
@@ -221,6 +219,7 @@ def s_beach(t):
 
 def s_reveal(t):
     img = np.zeros((CH, CW, 3), np.uint8)
+    img[:] = (30, 78, 118)
     underwater(img, 235)
     k = 0.5 + 0.5 * math.sin(t * 7)
     bomb(img, 90, 282, 1.5 + 0.05 * math.sin(t * 3), 0.12, k)
