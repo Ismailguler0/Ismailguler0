@@ -818,7 +818,58 @@ def cap_rgba(text, size=56):
     return np.array(im)
 
 
+def cap_block(text, size=80, maxw=1000):
+    """Büyük altyazı; sığmazsa iki satıra böler. [kelime] = altın."""
+    f = ImageFont.truetype(F_POPB, size)
+    words = text.split(' ')
+    plain = lambda w: w.replace('[', '').replace(']', '')
+    lines, cur = [], []
+    for w in words:
+        trial = ' '.join(plain(x) for x in cur + [w])
+        if cur and f.getlength(trial) > maxw:
+            lines.append(cur); cur = [w]
+        else:
+            cur.append(w)
+    lines.append(cur)
+    lh = int(size * 1.22); W2 = 1080; H2 = lh * len(lines) + 40
+    im = Image.new('RGBA', (W2, H2), (0, 0, 0, 0))
+    sh = Image.new('RGBA', (W2, H2), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh); d = ImageDraw.Draw(im)
+    gold = False
+    for li, ws in enumerate(lines):
+        segs = []; line_txt = ' '.join(ws)
+        cur, k = '', gold
+        for ch in line_txt:
+            if ch in '[]':
+                if cur: segs.append((cur, k))
+                cur, k = '', ch == '['
+            else:
+                cur += ch
+        if cur: segs.append((cur, k))
+        gold = k
+        full = ''.join(x for x, _ in segs); x = (W2 - f.getlength(full)) / 2; y = 16 + li * lh
+        sd.text((x + 4, y + 6), full, font=f, fill=(0, 0, 0, 210))
+        for seg, kk in segs:
+            d.text((x, y), seg, font=f, fill=(255, 196, 96, 255) if kk else (248, 242, 232, 255), stroke_width=5, stroke_fill=(10, 6, 6, 255)); x += f.getlength(seg)
+    sh = sh.filter(ImageFilter.GaussianBlur(10)); sh.alpha_composite(im)
+    return np.array(sh)
+
+
 def aura_rgba(col=(255, 226, 160)):
+    w, h = 1080, 560
+    f1, f2 = ImageFont.truetype(F_CIN, 250), ImageFont.truetype(F_CIN, 150)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    dk = Image.new('RGBA', (w, h), (0, 0, 0, 0)); dd = ImageDraw.Draw(dk)
+    dd.ellipse([140, 90, 940, 500], fill=(0, 0, 0, 150)); dk = dk.filter(ImageFilter.GaussianBlur(60)); im.alpha_composite(dk)
+    gl = Image.new('RGBA', (w, h), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+    TZ.ctext(gd, "+1000", 540, 40, f1, (255, 160, 50, 255), spacing=6); TZ.ctext(gd, "AURA", 540, 330, f2, (255, 160, 50, 255), spacing=40)
+    gl = gl.filter(ImageFilter.GaussianBlur(26)); im.alpha_composite(gl); im.alpha_composite(gl)
+    d = ImageDraw.Draw(im)
+    TZ.ctext(d, "+1000", 540, 40, f1, col + (255,), spacing=6, stroke=3, sfill=(60, 30, 10, 255))
+    TZ.ctext(d, "AURA", 540, 330, f2, col + (255,), spacing=40, stroke=2, sfill=(60, 30, 10, 255))
+    return np.array(im)
+
+
+def _old_aura_rgba(col=(255, 226, 160)):
     f = ImageFont.truetype(F_CIN, 124); w, h = 1080, 260
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); gl = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     TZ.ctext(ImageDraw.Draw(gl), "AURA +1000", 540, 50, f, (255, 170, 60, 255), spacing=8)
@@ -842,8 +893,8 @@ def end_rgba():
 
 def end_item(i, txt):
     im = Image.new('RGBA', (1080, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((200, 18), str(i), font=ImageFont.truetype(F_CIN, 70), fill=(255, 196, 96, 255))
-    d.text((290, 30), txt, font=ImageFont.truetype(F_POPB, 52), fill=(246, 240, 230, 255))
+    d.text((150, 10), str(i), font=ImageFont.truetype(F_CIN, 84), fill=(255, 196, 96, 255))
+    d.text((250, 18), txt, font=ImageFont.truetype(F_POPB, 64), fill=(246, 240, 230, 255), stroke_width=3, stroke_fill=(10, 6, 6, 255))
     return np.array(im)
 
 
@@ -892,21 +943,24 @@ def frame_at(t):
         fr[:] = (fr * (1 - 0.55 * k * np.clip((yy - 1250) / 300, 0, 1))).astype(np.uint8)
     if t < END:
         blit(fr, txt_img('hdr', header_rgba), 540, 215)
+    ytop = 1330
     for a0, b0, text, y in CAPS[1:]:
         if a0 <= t < b0 and not text.startswith('Sence'):
-            im = txt_img(('c', text), lambda: cap_rgba(text))
-            yy = 1395 if y == A.CY1 else (1478 if y == A.CY2 else y)
-            blit(fr, im, 540, yy, min(1.0, (t - a0) / 0.1, (b0 - t) / 0.1))
+            im = txt_img(('cb', text), lambda: cap_block(text))
+            blit(fr, im, 540, ytop + im.shape[0] / 2, min(1.0, (t - a0) / 0.1, (b0 - t) / 0.1))
+            ytop += im.shape[0] - 24
     for a0, b0 in STAMPS:
         if a0 <= t < b0:
-            u = t - a0; im = txt_img(('aura', a0 == T_ST), lambda: aura_rgba((246, 240, 230) if a0 == T_ST else (255, 226, 160)))
-            yy = 360 - 4 * bt - (60 * (1 - u / 0.2) ** 2 if u < 0.2 else 0)
-            blit(fr, im, 540, yy, min(1.0, u / 0.12))
+            u = t - a0; im = txt_img(('aura2', a0 == T_ST), lambda: aura_rgba((246, 240, 230) if a0 == T_ST else (255, 226, 160)))
+            sc = 1.0 + 0.35 * (1 - u / 0.22) ** 2 if u < 0.22 else 1.0 + 0.035 * bt
+            if abs(sc - 1.0) > 0.003:
+                im = cv2.resize(im, (int(im.shape[1] * sc), int(im.shape[0] * sc)), interpolation=cv2.INTER_LINEAR)
+            blit(fr, im, 540, 560, min(1.0, u / 0.1))
     if t >= END:
         blit(fr, txt_img('end', end_rgba), 540, 700, min(1.0, (t - END) / 0.3))
         for i, s in enumerate(("Roosevelt", "Fatih'in gemileri", "Titanik orkestrası", "Seyit Onbaşı")):
             ti = END + 0.3 + i * 0.25
             if t >= ti:
-                blit(fr, txt_img(('ei', i), lambda: end_item(i + 1, s)), 540, 860 + i * 105, min(1.0, (t - ti) / 0.15))
+                blit(fr, txt_img(('ei', i), lambda: end_item(i + 1, s)), 540, 850 + i * 112, min(1.0, (t - ti) / 0.15))
     signature(fr, t, SIG_T, (232, 160, 80))
     return fr
