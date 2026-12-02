@@ -59,6 +59,7 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
   her bölüm cevapsız bir merak cümlesiyle biter ("Ama kapıyı açan… o değildi."). Bölüm başlığında numara olsun.
+- **"Tarihin En Aura Anları" serisi SESLENDİRMESİZ** (kullanıcı kararı, Aralık 2026): sadece ekran yazısı + efekt; şarkıyı (Aura Farming, 1:14'ten) kullanıcı uygulamada ekler. Her bölüm 2 versiyon: müziksiz (efektli) + müzikli (yalnız kullanıcıya, repoya koyma: telif). Sahne geçişleri şarkı vuruşlarına oturur (aura.py zamanlaması). Hikâye/korku videoları ise seslendirmeli kalır.
 - Her yeni video metnini yazmadan önce kontrol: "sen" dili var mı, bir tehdit/gerilim var mı, başlık emir/uyarı mı?
 
 ## Yeni repo / skill önerirken kırmızı çizgiler
