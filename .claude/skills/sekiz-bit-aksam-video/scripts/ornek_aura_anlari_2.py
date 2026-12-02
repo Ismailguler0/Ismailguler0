@@ -35,8 +35,9 @@ CAPS = [(0.0, END, "Tarihin En [Aura] Anları #2", 230),
         (FLEET, ATTACK, "Karşısında [300] gemi!", CY1),
         (ATTACK, B_ST, "Barbaros [SALDIRIYOR]!", CY1),
         (B_ST, END, "Ve [kazanıyor]. Akdeniz artık Osmanlı'nın", CY1),
-        (END, DUR, "Bence en aura [3]. Sen?", 1250),
-        (END + 0.3, DUR, "Bölüm 3 için [takip et]", 1340)]
+        (END, DUR, "Bence en aura [3]'tür.", 1150),
+        (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
+        (END + 0.5, DUR, "Bölüm 3 için [takip et]", 1330)]
 SFX = [(0.0, 'whoosh'), (BOMB1, 'boom'), (BOMB1, 'rumble'), (DROP, 'glare'), (BOMB2, 'boom'), (BOMB2 + 0.05, 'rumble'), (OLD, 'boom'), (OLD + 0.05, 'sparkle'),
        (JACK, 'whoosh'), (JACK + 0.2, 'wind'), (GUNS, 'crash'), (SWORD, 'boom'), (SWORD + 0.1, 'glare'), (J_ST, 'boom'), (J_ST + 0.05, 'sparkle'),
        (WALL, 'whoosh'), (ARROWS, 'whoosh'), (CLIMB, 'bell'), (FLAG, 'chime'), (H_ST, 'chime'), (PREV, 'boom'), (PREV, 'crash'),

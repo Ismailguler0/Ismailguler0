@@ -6,7 +6,7 @@
 ## Bölüm 1 verisine göre yapılan iyileştirmeler
 - İlk olay **0,3. saniyede** (bomba patlıyor). Bölüm 1'de ilk 2 saniyede %20 kayıp vardı.
 - Son kart **2,7 saniye** (önceden 5 saniyeydi). Sonunda "Bölüm 3 için takip et" çağrısı var.
-- Tartışmalı soru: **"Bence en aura 3. Sen?"** İtiraz eden yorum yazar.
+- Tartışmalı soru: **"Bence en aura 3'tür. Peki sence hangisi?"** İtiraz eden yorum yazar.
 
 ## Kanca kontrolü
 - **0 sn:** "1945. Hiroşima. ATOM BOMBASI!" (beyaz flaş ve mantar bulutu)
@@ -23,7 +23,7 @@
 | 10,5–19,2 | Jack Churchill: kılıç, uzun yay, gayda | [GERÇEK] 2. Dünya Savaşı'nda kılıç ve yayla savaştı, 1943'te Salerno'da kılıcıyla 42 Alman askerini esir aldı. |
 | 19,2–30,1 | Ulubatlı Hasan sancağı surlara dikiyor | 1453. Olay kabul görür; ayrıntılar (ok sayısı vb.) efsaneleşmiş. Videoda "son nefesine kadar" diye geçiyor. |
 | 30,1–38,8 | Barbaros, Preveze | [GERÇEK] 1538, 122 Osmanlı gemisine karşı yaklaşık 300 gemilik Haçlı donanması; zafer, Akdeniz'de Osmanlı üstünlüğü. |
-| 38,8–41,5 | "Bence en aura 3. Sen?" + "Bölüm 3 için takip et" | |
+| 38,8–41,5 | "Bence en aura 3'tür. Peki sence hangisi?" + "Bölüm 3 için takip et" | |
 
 ## YouTube başlığı
 1. İki Atom Bombasından da Sağ Kurtuldu 😳 #shorts ← önerim
@@ -36,13 +36,13 @@
 Kılıç, yay ve gaydayla savaşa giren adam. Surlara sancağı diken Ulubatlı Hasan. 122 gemiyle 300 gemiyi yenen Barbaros.
 
 Tarihin en "aura" anları, Bölüm 2 🔥
-Bence en aura 3. Sen? 1-2-3-4 yorumlara yaz 👇
+Bence en aura 3'tür. Peki sence hangisi? 1-2-3-4 yorumlara yaz 👇
 Bölüm 3 için takip et 🔔
 
 #aura #aurafarming #tarih #ulubatlıhasan #barbaros #preveze #hiroşima #nagasaki #keşfet #eşik
 
 ## TikTok (kısa)
-İki atom bombasından da sağ kurtuldu 😳 Tarihin en AURA anları #2 🔥 Bence en aura 3, sen? 👇
+İki atom bombasından da sağ kurtuldu 😳 Tarihin en AURA anları #2 🔥 Bence en aura 3'tür, peki sence hangisi? 👇
 #aura #aurafarming #tarih #keşfet #eşik
 
 ## Sabit yorum
