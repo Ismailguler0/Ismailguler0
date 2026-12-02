@@ -99,6 +99,8 @@ def gerilim():
 # ---- müzik: A minör pentatonik, yumuşak kare melodi + üçgen bas + hafif davul
 if M.get('style') == 'gerilim':
     gerilim()
+elif M.get('style') == 'yok':   # müziksiz: yalnız efektler (müzik uygulamada eklenecekse)
+    pass
 else:
     BEAT = 60 / M['bpm']; EI = BEAT / 2; BAR = BEAT * 4; r = M['root']
     SC = [r * 2 ** (k / 12) for k in (12, 15, 17, 19, 22, 24, 27)]
