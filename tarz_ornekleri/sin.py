@@ -157,6 +157,153 @@ def galley_sil(d, S, x, y, s=1.0, tilt=0.0, sail=True):
     d.polygon([R(-10 * s, -300 * s), R(50 * s, -286 * s), R(-10 * s, -272 * s)], fill=f)
 
 
+def C4(c):
+    return tuple(int(v) for v in c) + (255,)
+
+
+def man_col(d, S, x, yb, h, pal, pose='stand', ph=0.0, hat=None, inst=None, back=False):
+    """Renkli düz vektör insan (önden). pal: coat, pants, skin, hat, shirt, boots, hair, must, inst."""
+    k = h / 400
+    sk, coat, pants = C4(pal['skin']), C4(pal['coat']), C4(pal.get('pants', pal['coat']))
+    boots, hair, line = C4(pal.get('boots', (40, 30, 26))), C4(pal.get('hair', (50, 36, 28))), C4(pal.get('line', (30, 22, 20)))
+    coat_d = C4(tuple(v * 0.78 for v in pal['coat']))
+    def E(cx, cy, rx, ry, c): d.ellipse([(cx - rx) * S, (cy - ry) * S, (cx + rx) * S, (cy + ry) * S], fill=c)
+    hy = yb - h + 36 * k; sh = hy + 60 * k; lw = int(30 * k * S)
+    # bacaklar
+    d.polygon(P(S, [(x - 56 * k, yb - 175 * k), (x - 4 * k, yb - 175 * k), (x - 14 * k, yb - 24 * k), (x - 50 * k, yb - 24 * k)]), fill=pants)
+    d.polygon(P(S, [(x + 4 * k, yb - 175 * k), (x + 56 * k, yb - 175 * k), (x + 50 * k, yb - 24 * k), (x + 14 * k, yb - 24 * k)]), fill=pants)
+    if pal.get('puttee'):
+        for sx in (-1, 1):
+            d.polygon(P(S, [(x + sx * 12 * k, yb - 110 * k), (x + sx * 52 * k, yb - 110 * k), (x + sx * 50 * k, yb - 24 * k), (x + sx * 14 * k, yb - 24 * k)]), fill=C4(pal['puttee']))
+            for j in range(4):
+                yy = yb - 100 * k + j * 20 * k
+                d.line(P(S, [(x + sx * 14 * k, yy + 8 * k), (x + sx * 50 * k, yy)]), fill=C4(tuple(v * 0.8 for v in pal['puttee'])), width=max(1, int(3 * k * S)))
+    for sx in (-1, 1):
+        d.polygon(P(S, [(x + sx * 10 * k, yb - 28 * k), (x + sx * 58 * k, yb - 28 * k), (x + sx * 62 * k, yb), (x + sx * 8 * k, yb)]), fill=boots)
+    # gövde
+    body = [(x - 62 * k, sh), (x + 62 * k, sh), (x + 74 * k, sh + 40 * k), (x + 54 * k, yb - 230 * k), (x + 68 * k, yb - 160 * k),
+            (x - 68 * k, yb - 160 * k), (x - 54 * k, yb - 230 * k), (x - 74 * k, sh + 40 * k)]
+    d.polygon(P(S, body), fill=coat)
+    if not back:
+        if pal.get('shirt'):
+            d.polygon(P(S, [(x - 26 * k, sh), (x + 26 * k, sh), (x, sh + 90 * k)]), fill=C4(pal['shirt']))
+            if pal.get('tie'):
+                d.polygon(P(S, [(x - 12 * k, sh + 4 * k), (x + 12 * k, sh + 4 * k), (x + 4 * k, sh + 14 * k), (x - 4 * k, sh + 14 * k)]), fill=C4(pal['tie']))
+                d.polygon(P(S, [(x - 12 * k, sh + 4 * k), (x - 2 * k, sh + 9 * k), (x - 12 * k, sh + 14 * k)]), fill=C4(pal['tie']))
+                d.polygon(P(S, [(x + 12 * k, sh + 4 * k), (x + 2 * k, sh + 9 * k), (x + 12 * k, sh + 14 * k)]), fill=C4(pal['tie']))
+        d.line(P(S, [(x, sh + 90 * k), (x, yb - 165 * k)]), fill=coat_d, width=max(1, int(4 * k * S)))
+        for j in range(3):
+            E(x + 8 * k, sh + 110 * k + j * 40 * k, 4 * k, 4 * k, C4(pal.get('btn', (200, 170, 90))))
+        if pal.get('belt'):
+            d.rectangle(P(S, [(x - 60 * k, yb - 240 * k), (x + 60 * k, yb - 222 * k)]), fill=C4(pal['belt']))
+            d.rectangle(P(S, [(x - 10 * k, yb - 243 * k), (x + 10 * k, yb - 219 * k)]), fill=C4((200, 170, 90)))
+    for sx in (-1, 1):
+        E(x + sx * 58 * k, sh + 22 * k, 24 * k, 24 * k, coat)
+    # kollar
+    def arm(pts):
+        d.line(P(S, pts), fill=coat, width=lw, joint='curve')
+        for px, py in pts[1:-1]:
+            E(px, py, 15 * k, 15 * k, coat)
+        E(pts[-1][0], pts[-1][1], 16 * k, 16 * k, sk)
+    if pose == 'stand':
+        arm([(x - 66 * k, sh + 10 * k), (x - 82 * k, sh + 120 * k), (x - 76 * k, sh + 205 * k)])
+        arm([(x + 66 * k, sh + 10 * k), (x + 82 * k, sh + 120 * k), (x + 76 * k, sh + 205 * k)])
+    elif pose == 'pull':
+        sw = 14 * k * math.sin(ph)
+        arm([(x - 60 * k, sh + 10 * k), (x - 110 * k, sh + 50 * k), (x - 160 * k, sh + 60 * k + sw)])
+        arm([(x + 60 * k, sh + 10 * k), (x - 40 * k, sh + 80 * k), (x - 140 * k, sh + 80 * k + sw)])
+    elif pose == 'violin':
+        arm([(x - 66 * k, sh + 16 * k), (x - 120 * k, sh + 70 * k), (x - 175 * k, sh - 10 * k)])
+        arm([(x + 66 * k, sh + 16 * k), (x + 92 * k, sh + 110 * k), (x + 30 * k, sh + 120 * k)])
+    elif pose == 'cello':
+        arm([(x - 66 * k, sh + 16 * k), (x - 72 * k, sh + 130 * k), (x - 10 * k, sh + 110 * k)])
+        arm([(x + 66 * k, sh + 16 * k), (x + 100 * k, sh + 150 * k), (x + 60 * k, sh + 210 * k)])
+    elif pose == 'cheer':
+        arm([(x - 66 * k, sh + 10 * k), (x - 96 * k, sh - 60 * k), (x - 110 * k, sh - 140 * k + 20 * k * math.sin(ph))])
+        arm([(x + 66 * k, sh + 10 * k), (x + 82 * k, sh + 120 * k), (x + 76 * k, sh + 205 * k)])
+    elif pose == 'salute':
+        arm([(x - 66 * k, sh + 10 * k), (x - 82 * k, sh + 120 * k), (x - 76 * k, sh + 205 * k)])
+        arm([(x + 66 * k, sh + 10 * k), (x + 70 * k, sh - 50 * k), (x + 20 * k, hy - 18 * k)])
+    # boyun + baş
+    d.rectangle(P(S, [(x - 14 * k, hy + 26 * k), (x + 14 * k, hy + 58 * k)]), fill=C4(tuple(v * 0.85 for v in pal['skin'])))
+    E(x - 30 * k, hy + 4 * k, 7 * k, 11 * k, sk); E(x + 30 * k, hy + 4 * k, 7 * k, 11 * k, sk)
+    E(x, hy, 30 * k, 36 * k, sk)
+    if back:
+        E(x, hy - 6 * k, 31 * k, 32 * k, hair)
+    else:
+        d.chord(P(S, [(x - 31 * k, hy - 38 * k), (x + 31 * k, hy + 6 * k)]), 180, 360, fill=hair)
+        if h >= 200:
+            for sx in (-1, 1):
+                E(x + sx * 11 * k, hy + 2 * k, 4 * k, 4.6 * k, line)
+                E(x + sx * 10 * k, hy + 0.5 * k, 1.4 * k, 1.4 * k, C4((255, 250, 240)))
+                d.line(P(S, [(x + sx * 4 * k, hy - 9 * k), (x + sx * 19 * k, hy - 11 * k)]), fill=hair, width=max(1, int(4 * k * S)))
+            d.line(P(S, [(x, hy + 4 * k), (x - 3 * k, hy + 14 * k), (x + 2 * k, hy + 15 * k)]), fill=C4(tuple(v * 0.8 for v in pal['skin'])), width=max(1, int(2.5 * k * S)))
+            if pal.get('must'):
+                d.chord(P(S, [(x - 17 * k, hy + 14 * k), (x + 17 * k, hy + 28 * k)]), 180, 360, fill=hair)
+                d.pieslice(P(S, [(x - 18 * k, hy + 17 * k), (x - 4 * k, hy + 26 * k)]), 90, 270, fill=hair)
+                d.pieslice(P(S, [(x + 4 * k, hy + 17 * k), (x + 18 * k, hy + 26 * k)]), 270, 90, fill=hair)
+            d.line(P(S, [(x - 7 * k, hy + 26 * k), (x + 7 * k, hy + 26 * k)]), fill=C4((150, 80, 70)), width=max(1, int(2.5 * k * S)))
+            E(x - 19 * k, hy + 14 * k, 5 * k, 3 * k, C4((230, 140, 120)))
+            E(x + 19 * k, hy + 14 * k, 5 * k, 3 * k, C4((230, 140, 120)))
+    hc = C4(pal.get('hat', (40, 36, 46)))
+    if hat == 'cap':
+        d.polygon(P(S, [(x - 32 * k, hy - 16 * k), (x + 32 * k, hy - 16 * k), (x + 28 * k, hy - 42 * k), (x - 28 * k, hy - 42 * k)]), fill=hc)
+        d.rectangle(P(S, [(x - 32 * k, hy - 22 * k), (x + 32 * k, hy - 16 * k)]), fill=C4((200, 170, 90)))
+        d.chord(P(S, [(x - 36 * k, hy - 22 * k), (x + 36 * k, hy - 6 * k)]), 0, 180, fill=C4((20, 18, 22)))
+    elif hat == 'kabalak':
+        d.ellipse(P(S, [(x - 36 * k, hy - 50 * k), (x + 36 * k, hy - 4 * k)]), fill=hc)
+        for j in range(3):
+            d.arc(P(S, [(x - 34 * k, hy - 46 * k + j * 10 * k), (x + 34 * k, hy - 18 * k + j * 10 * k)]), 200, 340, fill=C4(tuple(v * 0.8 for v in pal['hat'])), width=max(1, int(3 * k * S)))
+        d.rectangle(P(S, [(x - 38 * k, hy - 16 * k), (x + 38 * k, hy - 8 * k)]), fill=C4(tuple(v * 0.85 for v in pal['hat'])))
+    elif hat == 'fez':
+        d.polygon(P(S, [(x - 24 * k, hy - 24 * k), (x + 24 * k, hy - 24 * k), (x + 20 * k, hy - 64 * k), (x - 20 * k, hy - 64 * k)]), fill=hc)
+        d.line(P(S, [(x, hy - 64 * k), (x + 22 * k, hy - 40 * k)]), fill=C4((30, 20, 20)), width=max(1, int(4 * k * S)))
+    elif hat == 'bowler':
+        d.chord(P(S, [(x - 28 * k, hy - 60 * k), (x + 28 * k, hy - 4 * k)]), 180, 360, fill=hc)
+        d.rectangle(P(S, [(x - 40 * k, hy - 34 * k), (x + 40 * k, hy - 26 * k)]), fill=hc)
+    # çalgılar
+    if inst == 'violin':
+        d.polygon(P(S, [(x - 18 * k, sh - 4 * k), (x - 64 * k, sh - 26 * k), (x - 82 * k, sh + 8 * k), (x - 34 * k, sh + 30 * k)]), fill=C4((160, 82, 40)))
+        d.line(P(S, [(x - 70 * k, sh - 8 * k), (x - 190 * k, sh - 18 * k)]), fill=C4((40, 24, 18)), width=max(1, int(8 * k * S)))
+    elif inst == 'cello':
+        E(x, yb - 160 * k, 52 * k, 100 * k, C4((150, 76, 36)))
+        E(x, yb - 210 * k, 40 * k, 50 * k, C4((150, 76, 36)))
+        d.line(P(S, [(x, yb - 250 * k), (x, yb - 430 * k)]), fill=C4((40, 24, 18)), width=max(1, int(10 * k * S)))
+        d.line(P(S, [(x - 12 * k, yb - 200 * k), (x - 12 * k, yb - 120 * k)]), fill=C4((40, 24, 18)), width=max(1, int(4 * k * S)))
+        d.line(P(S, [(x + 12 * k, yb - 200 * k), (x + 12 * k, yb - 120 * k)]), fill=C4((40, 24, 18)), width=max(1, int(4 * k * S)))
+
+
+def galley_col(d, S, x, y, s=1.0, tilt=0.0, sail=(236, 226, 200), stripe=(190, 40, 36)):
+    c, sn = math.cos(tilt), math.sin(tilt)
+    def R(px, py): return ((x + px * c - py * sn) * S, (y + px * sn + py * c) * S)
+    L = 230 * s; wood, wood_l, wood_d = C4((120, 74, 44)), C4((170, 112, 66)), C4((70, 42, 28))
+    for k in range(12):
+        ox = -L + 60 * s + k * 34 * s
+        d.line([R(ox, 20 * s), R(ox - 26 * s, 74 * s)], fill=wood_l, width=max(1, int(5 * s * S)))
+    d.polygon([R(-L, -20 * s), R(-L + 30 * s, -6 * s), R(L - 30 * s, -6 * s), R(L, -30 * s), R(L - 40 * s, 34 * s), R(-L + 40 * s, 34 * s)], fill=wood)
+    d.polygon([R(-L + 30 * s, -6 * s), R(L - 30 * s, -6 * s), R(L - 34 * s, 4 * s), R(-L + 34 * s, 4 * s)], fill=wood_l)
+    d.polygon([R(-L + 40 * s, 26 * s), R(L - 40 * s, 26 * s), R(L - 40 * s, 34 * s), R(-L + 40 * s, 34 * s)], fill=wood_d)
+    for k in range(10):
+        cx = -L + 70 * s + k * 38 * s
+        d.ellipse([R(cx - 6 * s, 10 * s)[0] - 6 * s * S, R(cx, 10 * s)[1] - 6 * s * S, R(cx, 10 * s)[0] + 6 * s * S, R(cx, 10 * s)[1] + 6 * s * S], fill=C4((200, 170, 90)))
+    d.line([R(-10 * s, -6 * s), R(-10 * s, -300 * s)], fill=wood_d, width=max(1, int(9 * s * S)))
+    if sail:
+        d.polygon([R(-14 * s, -290 * s), R(150 * s, -60 * s), R(-120 * s, -40 * s)], fill=C4(sail))
+        d.polygon([R(-30 * s, -230 * s), R(100 * s, -110 * s), R(80 * s, -90 * s), R(-50 * s, -200 * s)], fill=C4(stripe))
+    d.polygon([R(-10 * s, -300 * s), R(56 * s, -288 * s), R(-10 * s, -270 * s)], fill=C4((200, 30, 30)))
+
+
+def comp_lit(img, lay, key, rimcol, rk=1.0, dx=8, dy=6, rim2=None):
+    """Renkli katmanı sahne ışığıyla birleştir: renk × ışık haritası + kenar ışığı."""
+    a = lay[..., 3]
+    kk = key if np.ndim(key) else np.float32(key)
+    col = lay[..., :3] * (kk[..., None] if np.ndim(key) else kk)
+    img[:] = img * (1 - a[..., None]) + col * a[..., None]
+    img += np.asarray(rimcol, np.float32) * (rim_of(a, dx, dy) * rk)[..., None]
+    if rim2 is not None:
+        img += np.asarray(rim2[0], np.float32) * (rim_of(a, rim2[1], rim2[2]) * rim2[3])[..., None]
+
+
 def glitter(img, cx, y0, t, col, n=90, spread=1.6, base=14, y1=None):
     """Su yüzeyinde kırık ışık yansıması."""
     for k in range(n):
@@ -215,14 +362,19 @@ def arm_layer(kind):
     return cache(('arm', kind), mk)
 
 
+CROWD_P = [dict(coat=(70, 52, 44), hat=(40, 34, 30), skin=(226, 176, 138), hair=(60, 42, 30)), dict(coat=(54, 58, 76), hat=(30, 30, 36), skin=(210, 160, 120), hair=(40, 30, 24)),
+           dict(coat=(96, 84, 64), hat=(70, 56, 40), skin=(230, 186, 150), hair=(110, 80, 50)), dict(coat=(44, 44, 50), hat=(80, 30, 30), skin=(200, 150, 112), hair=(30, 24, 20))]
+
+
 def crowd(img, t, cheer):
-    for i in range(12):
-        hx = 40 + i * 92 + (i % 2) * 20; bob = 10 * abs(math.sin(t * 7 + i)) if cheer else 0
-        hy = int(1780 + (i % 3) * 30 - bob)
-        cv2.circle(img, (hx, hy), 48, (0.01, 0.008, 0.01), -1, cv2.LINE_AA)
-        cv2.ellipse(img, (hx, hy + 170), (78, 130), 0, 0, 360, (0.01, 0.008, 0.01), -1, cv2.LINE_AA)
-        if cheer and i % 2 == 1:
-            cv2.line(img, (hx + 40, hy + 40), (hx + 80, int(hy - 170 + 20 * math.sin(t * 7 + i))), (0.01, 0.008, 0.01), 26, cv2.LINE_AA)
+    def dr(d, S):
+        for i in range(12):
+            hx = 40 + i * 92 + (i % 2) * 20; bob = 10 * abs(math.sin(t * 7 + i)) if cheer else 0
+            yb = 1920 + 260 + (i % 3) * 30 - bob
+            man_col(d, S, hx, yb, 560, CROWD_P[i % 4], 'cheer' if (cheer and i % 2) else 'stand', t * 7 + i, 'bowler' if i % 3 == 0 else None, back=True)
+    L = layer(dr, 1)
+    key = cache('crowdkey', lambda: (0.18 + 0.55 * g2(540, 1500, 520, 260)).astype(np.float32))
+    comp_lit(img, L, key, GOLDF, 0.9, dx=0, dy=10)
 
 
 def s_roosevelt(t):
@@ -330,10 +482,12 @@ def s_fatih(t):
     sx = A.shake(t, CHAIN, 0.4, 14)
     gx = -260 + min(t - FATIH, CHAIN - FATIH) / (CHAIN - FATIH) * 520 - (30 * math.exp(-(t - CHAIN) * 5) if t > CHAIN else 0)
     def dr(d, S):
-        galley_sil(d, S, 880, 1130, 0.55)
-        galley_sil(d, S, 700, 1150, 0.45)
-        galley_sil(d, S, gx, 1330, 1.0, 0.02 * math.sin(t * 2))
-    L = layer(dr, 1); comp_sil(img, L, (1.0, 0.65, 0.35), 1.0, dx=-7, dy=5)
+        galley_col(d, S, 880, 1130, 0.55, 0, (200, 180, 160), (110, 30, 40))
+        galley_col(d, S, 700, 1150, 0.45, 0, (200, 180, 160), (110, 30, 40))
+        galley_col(d, S, gx, 1330, 1.0, 0.02 * math.sin(t * 2))
+    L = layer(dr, 1)
+    key = cache('fkey', lambda: (0.32 + 0.6 * g2(300, 1050, 700, 500)).astype(np.float32) * np.float32(1.0))
+    comp_lit(img, L, key * np.float32(1.0), (1.0, 0.65, 0.35), 1.0, dx=-7, dy=5)
     for x in range(260 + sx, W, 22):                                                   # zincir
         y = int(1255 + 8 * math.sin(x * 0.02 + t))
         cv2.ellipse(img, (x, y), (11, 6), 0, 0, 360, (0.02, 0.02, 0.03), 3, cv2.LINE_AA)
@@ -362,14 +516,22 @@ def s_land(t):
     hill = lambda x: 1260 - 330 * math.exp(-((x - 540) / 330) ** 2)
     def dr(d, S):
         pts = [(x, hill(x)) for x in range(-20, W + 40, 20)] + [(W + 40, H), (-20, H)]
-        d.polygon(P(S, pts), fill=(0, 0, 0, 255))
+        d.polygon(P(S, pts), fill=(60, 80, 46, 255))
+        for x in range(-20, W + 40, 34):                                                  # yağlı kızak kütükleri
+            d.ellipse(P(S, [(x - 12, hill(x) - 6), (x + 12, hill(x) + 10)]), fill=(150, 100, 60, 255))
         for j in range(3):
             p = (u * 0.11 + j * 0.34) % 1.0; x = -300 + p * 1700
             dy = 660 * (x - 540) / 330 ** 2 * math.exp(-((x - 540) / 330) ** 2)
-            galley_sil(d, S, x, hill(x) - 40, 0.75, math.atan(dy))
+            galley_col(d, S, x, hill(x) - 40, 0.75, math.atan(dy))
             for m in range(4):
-                fx = x + 220 + m * 46; man_sil(d, S, fx, hill(fx) + 4, 110, 'pull', t * 6 + m, 'fez')
-    L = layer(dr, 1); comp_sil(img, L, (0.75, 0.8, 1.0), 1.1, dx=6, dy=8)
+                fx = x + 220 + m * 46
+                man_col(d, S, fx, hill(fx) + 4, 150, dict(coat=(176, 40, 36), pants=(220, 214, 200), skin=(214, 160, 118), hat=(190, 30, 34), boots=(70, 46, 30), belt=(40, 30, 26)), 'pull', t * 6 + m, 'fez')
+    L = layer(dr, 1)
+    key = np.float32(0.3) + g2(540, 700, 600, 500) * np.float32(0.35)
+    for j in range(3):
+        p = (u * 0.11 + j * 0.34) % 1.0; xx = -300 + p * 1700 + 400
+        key = key + g2(xx, hill(xx) - 130, 170) * np.float32(0.9 + 0.2 * math.sin(t * 13 + j))
+    comp_lit(img, L, key, (0.75, 0.8, 1.0), 1.0, dx=6, dy=8)
     for j in range(3):                                                                 # meşaleler
         p = (u * 0.11 + j * 0.34) % 1.0; x = -300 + p * 1700 + 400
         y = hill(x) - 130
@@ -387,14 +549,20 @@ def ship_layer():
     def mk():
         def dr(d, S):
             x0, y0, L = 140, 1000, 800
-            d.polygon(P(S, [(x0, y0), (x0 + L, y0 - 10), (x0 + L - 40, y0 + 120), (x0 + 30, y0 + 120)]), fill=(6, 6, 10, 255))
-            d.rectangle(P(S, [(x0 + 100, y0 - 60), (x0 + L - 120, y0)]), fill=(20, 20, 26, 255))
-            d.rectangle(P(S, [(x0 + 170, y0 - 96), (x0 + L - 220, y0 - 60)]), fill=(16, 16, 22, 255))
+            d.polygon(P(S, [(x0, y0), (x0 + L, y0 - 10), (x0 + L - 40, y0 + 120), (x0 + 30, y0 + 120)]), fill=(28, 28, 34, 255))
+            d.polygon(P(S, [(x0 + 22, y0 + 90), (x0 + L - 34, y0 + 88), (x0 + L - 40, y0 + 120), (x0 + 30, y0 + 120)]), fill=(150, 36, 30, 255))
+            d.line(P(S, [(x0, y0 + 4), (x0 + L, y0 - 6)]), fill=(200, 170, 90, 255), width=3 * S)
+            d.rectangle(P(S, [(x0 + 100, y0 - 60), (x0 + L - 120, y0)]), fill=(236, 232, 222, 255))
+            d.rectangle(P(S, [(x0 + 170, y0 - 96), (x0 + L - 220, y0 - 60)]), fill=(222, 218, 208, 255))
             for k in range(4):
                 fx = x0 + 210 + k * 115
-                d.polygon(P(S, [(fx, y0 - 96), (fx + 50, y0 - 96), (fx + 60, y0 - 230), (fx + 10, y0 - 230)]), fill=(10, 10, 14, 255))
+                d.polygon(P(S, [(fx, y0 - 96), (fx + 50, y0 - 96), (fx + 60, y0 - 230), (fx + 10, y0 - 230)]), fill=(214, 150, 70, 255))
+                d.polygon(P(S, [(fx + 8, y0 - 210), (fx + 58, y0 - 210), (fx + 60, y0 - 230), (fx + 10, y0 - 230)]), fill=(20, 20, 24, 255))
             for k in range(3):
-                d.line(P(S, [(x0 + 60 + k * 350, y0 - 10), (x0 + 120 + k * 350, y0 - 290)]), fill=(10, 10, 14, 255), width=4 * S)
+                d.line(P(S, [(x0 + 60 + k * 350, y0 - 10), (x0 + 120 + k * 350, y0 - 290)]), fill=(60, 50, 40, 255), width=4 * S)
+            for k in range(6):
+                bx = x0 + 150 + k * 90
+                d.rectangle(P(S, [(bx, y0 - 72), (bx + 46, y0 - 60)]), fill=(240, 240, 236, 255))
         L = layer(dr)
         lights = np.zeros((H, W), np.float32)
         rng = np.random.default_rng(3)
@@ -431,7 +599,8 @@ def s_titanic(t):
     wl = 1100
     Lw[wl + 8:, :, 3] *= 0.15; lw[wl + 4:] = 0
     a = Lw[..., 3]
-    img[:] = img * (1 - a[..., None]) + Lw[..., :3] * a[..., None]
+    key = cache('tkey', lambda: (0.28 + 0.4 * g2(860, 300, 900, 900)).astype(np.float32))
+    img[:] = img * (1 - a[..., None]) + Lw[..., :3] * key[..., None] * np.array([0.8, 0.85, 1.0], np.float32) * a[..., None]
     img += np.array([1.4, 1.0, 0.55], np.float32) * (lw * flick)[..., None]
     img += np.array([0.7, 0.75, 0.9], np.float32) * (rim_of(a, -5, 6) * 0.5)[..., None]
     glitter(img, 860, wl + 6, t, (0.45, 0.5, 0.65))
@@ -441,9 +610,12 @@ def s_titanic(t):
     if t >= BOATS:
         for k, bx in enumerate((200, 820)):
             x = int(bx + (k * 2 - 1) * (t - BOATS) * 40); y = 1480 + k * 120
-            cv2.ellipse(img, (x, y), (110, 26), 0, 0, 180, (0.02, 0.02, 0.03), -1, cv2.LINE_AA)
             for j in range(5):
-                cv2.circle(img, (x - 70 + j * 35, y - 20), 14, (0.02, 0.02, 0.03), -1, cv2.LINE_AA)
+                cc = [(0.25, 0.2, 0.3), (0.3, 0.12, 0.1), (0.15, 0.18, 0.28), (0.28, 0.24, 0.18), (0.2, 0.2, 0.22)][j]
+                cv2.ellipse(img, (x - 70 + j * 35, y - 6), (14, 22), 0, 0, 360, cc, -1, cv2.LINE_AA)
+                cv2.circle(img, (x - 70 + j * 35, y - 34), 10, (0.42, 0.32, 0.26), -1, cv2.LINE_AA)
+            cv2.ellipse(img, (x, y), (110, 26), 0, 0, 180, (0.42, 0.42, 0.44), -1, cv2.LINE_AA)
+            cv2.line(img, (x - 110, y), (x + 110, y), (0.55, 0.55, 0.58), 3, cv2.LINE_AA)
             light(img, x + 80, y - 40, 22, (1.0, 0.7, 0.35), 1.6)
     img = zoom(img, 1.0 + 0.01 * (t - TITANIC), 540, 1000)
     return img
@@ -453,7 +625,9 @@ def band_layer():
     def mk():
         def dr(d, S):
             for i, (x, inst) in enumerate([(230, 'violin'), (430, 'cello'), (650, 'violin'), (860, 'violin')]):
-                man_sil(d, S, x, 1400, 520 if inst != 'cello' else 470, inst, 0, 'cap', inst if inst == 'cello' else None)
+                pal = dict(coat=(30, 30, 40), pants=(26, 26, 34), shirt=(240, 236, 228), tie=(20, 20, 24), skin=[(232, 186, 150), (214, 166, 126), (236, 196, 160), (220, 172, 132)][i],
+                           hair=[(70, 48, 30), (40, 30, 24), (120, 90, 56), (60, 40, 28)][i], hat=(28, 30, 50), boots=(16, 14, 16), must=i in (1, 3))
+                man_col(d, S, x, 1400, 520 if inst != 'cello' else 470, pal, inst, 0, 'cap', inst)
         return layer(dr)
     return cache('band', mk)
 
@@ -481,10 +655,9 @@ def s_band(t):
     for lx in (90, 990):
         light(img, lx, 750, 260, (1.0, 0.7, 0.35), 0.55 * flick); cv2.circle(img, (lx, 750), 22, (1.6 * flick, 1.2 * flick, 0.6 * flick), -1, cv2.LINE_AA)
     light(img, 540, 1200, 600, (1.0, 0.65, 0.35), 0.18 * flick, 300)
-    Ly = band_layer(); a = Ly[..., 3]
-    img[:] = img * (1 - a[..., None]) + np.float32(0.012) * a[..., None]
-    img += np.array([1.0, 0.68, 0.35], np.float32) * (rim_of(a, 7, 4) * 1.2 * flick)[..., None]
-    img += np.array([1.0, 0.68, 0.35], np.float32) * (rim_of(a, -7, 4) * 1.0 * flick)[..., None]
+    Ly = band_layer()
+    key = cache('bkey', lambda: (0.1 + 0.45 * g2(540, 1000, 560, 420) + 0.35 * g2(90, 760, 300) + 0.35 * g2(990, 760, 300)).astype(np.float32))
+    comp_lit(img, Ly, key * np.float32(flick) * np.array(1.0, np.float32), (1.0, 0.68, 0.35), 1.0 * flick, dx=7, dy=4, rim2=((1.0, 0.68, 0.35), -7, 4, 0.8 * flick))
     for i, x in enumerate((230, 650, 860)):                                            # yaylar
         k = 1.3; b = math.sin(t * 6 + i) * 40; sh = 1400 - 520 + 36 * k + 60 * k
         hx, hy = x + 30 * k + b * 0.6, sh + 120 * k
@@ -516,14 +689,34 @@ def c_plate():
                     d.rectangle(P(S, [(x + k * s, 950), (x + (k + 14) * s, 990)]), fill=f)
         L = layer(ships); comp_sil(img, L, (1.0, 0.6, 0.3), 0.5, fill=(0.06, 0.03, 0.04))
         def fort(d, S):
-            f = (0, 0, 0, 255)
-            d.polygon(P(S, [(-20, 1380), (1100, 1380), (1100, 1920), (-20, 1920)]), fill=f)
+            st, st_l, st_d = (150, 128, 106, 255), (178, 156, 128, 255), (96, 80, 66, 255)
+            d.polygon(P(S, [(-20, 1380), (1100, 1380), (1100, 1920), (-20, 1920)]), fill=st)
+            for row in range(9):
+                y = 1380 + row * 62; off = 0 if row % 2 else 60
+                d.line(P(S, [(-20, y), (1100, y)]), fill=st_d, width=3 * S)
+                for x in range(-20 + off, 1100, 120):
+                    d.line(P(S, [(x, y), (x, y + 62)]), fill=st_d, width=3 * S)
             for x in range(-20, 1100, 90):
-                d.rectangle(P(S, [(x, 1330), (x + 55, 1385)]), fill=f)
-            d.line(P(S, [(930, 1340), (1010, 900), (850, 1000)]), fill=f, width=14 * S)                  # kırık vinç
-        L = layer(fort); comp_sil(img, L, (1.0, 0.55, 0.25), 1.0, dx=-6, dy=8)
+                d.rectangle(P(S, [(x, 1330), (x + 55, 1385)]), fill=st_l)
+                d.rectangle(P(S, [(x, 1330), (x + 55, 1385)]), outline=st_d, width=3 * S)
+            d.line(P(S, [(930, 1340), (1010, 900), (850, 1000)]), fill=(50, 46, 44, 255), width=14 * S)          # kırık vinç
+        L = layer(fort)
+        comp_lit(img, L, (0.2 + 0.45 * g2(760, 1010, 800, 500)).astype(np.float32), (1.0, 0.55, 0.25), 1.0, dx=-6, dy=8)
         return img.astype(np.float32)
     return cache('cp', mk)
+
+
+SEYIT_P = dict(coat=(150, 138, 84), pants=(128, 118, 72), puttee=(176, 164, 112), skin=(206, 150, 106), hat=(150, 138, 84), boots=(70, 46, 30),
+               hair=(30, 22, 18), must=True, belt=(80, 56, 36), btn=(190, 160, 80))
+
+
+def cannon_draw(d, S):
+    d.line(P(S, [(20, 1390), (330, 1200)]), fill=(46, 48, 54, 255), width=60 * S)
+    d.line(P(S, [(30, 1370), (330, 1184)]), fill=(96, 100, 108, 255), width=8 * S)
+    d.ellipse(P(S, [(300, 1180), (350, 1222)]), fill=(30, 30, 34, 255))
+    d.ellipse(P(S, [(0, 1310), (160, 1470)]), fill=(100, 66, 40, 255)); d.ellipse(P(S, [(60, 1370), (100, 1410)]), fill=(60, 40, 26, 255))
+    for a in range(0, 360, 45):
+        r = math.radians(a); d.line(P(S, [(80, 1390), (80 + 76 * math.cos(r), 1390 + 76 * math.sin(r))]), fill=(70, 46, 28, 255), width=6 * S)
 
 
 def seyit_layer(lift, fired):
@@ -531,20 +724,23 @@ def seyit_layer(lift, fired):
         f = (0, 0, 0, 255); e = ss(lift)
         x, yb, h = 600, 1385, 600
         if fired:
-            man_sil(d, S, x, yb, h, 'stand', 0, 'kabalak')
-            d.line(P(S, [(20, 1390), (330, 1200)]), fill=f, width=60 * S); d.ellipse(P(S, [(0, 1310), (160, 1470)]), fill=f)
+            man_col(d, S, x, yb, h, SEYIT_P, 'salute', 0, 'kabalak')
+            cannon_draw(d, S)
             return
         crouch = 70 * (1 - e) if lift < 1 else 0
-        man_sil(d, S, x, yb + crouch * 0.3, h - crouch, 'none', 0, 'kabalak')
+        man_col(d, S, x, yb + crouch * 0.3, h - crouch, SEYIT_P, 'none', 0, 'kabalak')
         k = (h - crouch) / 400; hy = yb + crouch * 0.3 - (h - crouch) + 36 * k
         sy = yb - 140 + (hy + 30 - (yb - 140)) * e
         c, sn = math.cos(-0.25 * e), math.sin(-0.25 * e)
         def R(px, py): return ((x - 20 + px * c - py * sn) * S, (sy + px * sn + py * c) * S)
-        d.polygon([R(-170, -50), R(80, -50), R(170, 0), R(80, 50), R(-170, 50)], fill=f)
-        d.line(P(S, [(x - 60 * k, hy + 70 * k), (x - 150, sy + 10)]), fill=f, width=int(32 * k * S))
-        d.line(P(S, [(x + 60 * k, hy + 70 * k), (x + 120, sy + 20)]), fill=f, width=int(32 * k * S))
-        d.line(P(S, [(20, 1390), (330, 1200)]), fill=f, width=60 * S)                                      # top
-        d.ellipse(P(S, [(0, 1310), (160, 1470)]), fill=f)
+        d.polygon([R(-170, -50), R(80, -50), R(170, 0), R(80, 50), R(-170, 50)], fill=(150, 156, 168, 255))
+        d.polygon([R(-170, -50), R(80, -50), R(100, -34), R(-170, -34)], fill=(200, 206, 214, 255))
+        d.polygon([R(-130, -50), R(-104, -50), R(-104, 50), R(-130, 50)], fill=(200, 160, 80, 255))
+        coat = C4(SEYIT_P['coat']); sk = C4(SEYIT_P['skin'])
+        for p0, p1 in (((x - 60 * k, hy + 70 * k), (x - 150, sy + 10)), ((x + 60 * k, hy + 70 * k), (x + 120, sy + 20))):
+            d.line(P(S, [p0, p1]), fill=coat, width=int(32 * k * S))
+            d.ellipse(P(S, [(p1[0] - 18 * k, p1[1] - 18 * k), (p1[0] + 18 * k, p1[1] + 18 * k)]), fill=sk)
+        cannon_draw(d, S)
     return layer(dr, 1)
 
 
@@ -562,13 +758,19 @@ def s_seyit(t):
             light(img, x + 60, 980, 30, (1.0, 0.85, 0.5), 2.0)
     lift = 0 if t < LIFT else (t - LIFT) / 1.3
     L = seyit_layer(min(1.0, lift), t >= FIRE)
-    comp_sil(img, L, (1.0, 0.6, 0.3), 1.3, dx=-8, dy=6)
+    key = cache('skey', lambda: (0.2 + 0.3 * g2(760, 1010, 700, 600) + 0.18 * g2(450, 900, 300, 400)).astype(np.float32))
+    if t >= FIRE and t - FIRE < 0.3:
+        key = key + g2(360, 1185, 260) * np.float32(2.0 * (1 - (t - FIRE) / 0.3))
+    if u < 0.6:
+        key = key + g2(990, 1000, 500) * np.float32(1.2 * (1 - u / 0.6))
+    comp_lit(img, L, key, (1.0, 0.6, 0.3), 1.0, dx=-8, dy=6)
     if t >= FIRE:
         v = t - FIRE
         if v < 0.3:
             light(img, 360, 1185, 70, (1.0, 0.9, 0.6), 4 * (1 - v / 0.3)); light(img, 540, 960, 900, WARM, 0.45 * (1 - v / 0.3))
         for k in range(6):
-            cv2.circle(img, (int(360 + v * 120 + k * 26), int(1160 - v * 160 - k * 30)), int(30 + v * 40), (0.13, 0.09, 0.09), -1, cv2.LINE_AA)
+            sm = img.copy(); cv2.circle(sm, (int(320 - v * 140 - k * 34), int(1170 - v * 120 - k * 26)), int(30 + v * 50), (0.45, 0.4, 0.38), -1, cv2.LINE_AA)
+            img[:] = img * 0.55 + sm * 0.45
         if 0.4 < v < 1.4:
             light(img, 200, 1000, 20 + (v - 0.4) * 50, (1.0, 0.6, 0.25), 2.2)
     z = 1.0 + 0.02 * u if t < LIFT else 1.05 + 0.015 * (t - LIFT)
