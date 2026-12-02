@@ -58,6 +58,17 @@ _r = np.random.default_rng(3)
 STARS = [(int(_r.uniform(0, CW)), int(_r.uniform(0, 150)), _r.random()) for _ in range(60)]
 
 
+BEAT0, BEAT = 3.99, 0.5442          # şarkı vuruşları (video zamanı)
+
+
+def beat(t, after=0.0):
+    """Vuruştan hemen sonra 1'den 0'a sönen nabız (drop'tan önce ve aradaki sakin kısımda 0)."""
+    if t < BEAT0 or 22.4 <= t < 30.12 or t >= END:
+        return 0.0
+    u = ((t - BEAT0) % BEAT) / BEAT
+    return math.exp(-u * 6)
+
+
 def ss(e):
     e = min(1.0, max(0.0, e)); return e * e * (3 - 2 * e)
 
@@ -84,17 +95,23 @@ def stamp(img, t, t0, txt="AURA +1000", y=72, col=GOLD):
     u = t - t0
     if u < 0:
         return
-    sz = 16 if u > 0.18 else int(24 - 8 * u / 0.18)
-    glow(img, 90, y, 70, GOLD, 0.25 + 0.1 * math.sin(t * 8))
+    bt = beat(t)
+    sz = 16
+    y = int(y - 3 * bt - (24 * (1 - u / 0.18) ** 2 if u < 0.18 else 0))
+    glow(img, 90, y, 70 + int(14 * bt), GOLD, 0.22 + 0.18 * bt)
     rng = np.random.default_rng(int(t * 10))
     for _ in range(14):
         a = rng.uniform(0, 6.28); r = rng.uniform(30, 80)
         px, py = int(90 + math.cos(a) * r), int(y + math.sin(a) * r * 0.5)
         if 0 <= px < CW and 0 <= py < CH:
             img[py, px] = CREAM
-    press_text(img, txt, 90 + shake(t, t0, 0.3, 3), y, sz, col)
     if u < 0.12:
-        flash(img, CREAM, 0.5 * (1 - u / 0.12))
+        flash(img, CREAM, 0.35 * (1 - u / 0.12))
+    press_text(img, txt, 90 + shake(t, t0, 0.3, 3), y, sz, col)
+    for k in range(int(6 * bt)):                                         # vuruşta kıvılcım
+        a = k * 1.05 + t; px, py = int(90 + math.cos(a) * (40 + 30 * (1 - bt))), int(y + math.sin(a) * 18)
+        if 0 <= px < CW and 0 <= py < CH:
+            img[py, px] = GOLD
 
 
 def figure(img, x, yb, h, coat, hat=None, must=False, arms='down', ph=0.0, skin=SKIN, legs=None):
