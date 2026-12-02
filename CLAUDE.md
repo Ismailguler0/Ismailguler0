@@ -55,6 +55,9 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 ## Kanal verisi: ne tutuyor (Aralık 2026)
 - "Sakın Cevap Verme" korku/gerilim hikâye dizisi: Bölüm 1 → 3.100, Bölüm 5 → 1.100 izlenme (başka sohbette yapılıyor).
 - Ansiklopedik tarih videosu (Nusret): 4 izlenme.
+- **"Tarihin En Aura Anları #1" (8-bit, seslendirmesiz, Aura Farming şarkısı) Instagram Reels: 6 saatte 21.918 görüntüleme**, ort. izlenme 25 sn / 41 sn, geçme oranı %27 (düşük = iyi), paylaşım/kaydetme ortalamanın üstü, yorum oranı düşük.
+  İzleme eğrisi: ilk 2 sn'de ~%20 kayıp, sonra yavaş düşüş, son kartta (son 4-5 sn) sert düşüş.
+  Ders: akım şarkısı + kısa yazı + vuruşa oturan kesme + "tarih ama havalı" çalışıyor. Sonraki bölümlerde: ilk olay 0.5 sn içinde, son kart en fazla 2-3 sn (başa dönen döngü), yorum için daha tartışmalı soru.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
