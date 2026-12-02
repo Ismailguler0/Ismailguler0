@@ -1,42 +1,49 @@
-# EŞİK – Tarihin En Aura Anları #1 (seslendirmesiz, müzikli 8-bit)
+# EŞİK – Tarihin En Aura Anları #1 (8-bit, seslendirmesiz)
 
-**Kapak:** `kapak_aura_anlari_1.jpg`
-**Videolar:** `esik_aura_anlari_1_muzikli.mp4` (şarkı içinde) · `esik_aura_anlari_1_muziksiz.mp4` (sadece efektler; şarkıyı uygulamadan ekle)
+**Kapak:** `kapak_aura_anlari_1.jpg`: "VURULDU... / AMA DURMADI!"
+**Video:** `esik_aura_anlari_1_muziksiz.mp4` (şarkıyı uygulamadan **1:14**'ten ekle; videonun 4. saniyesindeki patlama şarkının drop'una denk gelir)
 
-## Şarkıyı uygulamada eklerken
-- Şarkı: Mustafa Saboori – Aura Farming
-- Başlangıç noktası: **1:14** (en doğrusu 1:14,5). Videonun 4. saniyesinde şarkının patlaması (drop) geliyor, sahne de o anda değişiyor.
-- Uygulamada videonun kendi sesini (efektler) %30–50'ye indir, şarkıyı %100 bırak.
+## Kanca kontrolü (3 vuruş + 16. saniye)
+- **Bağlam (0 sn):** "1912. Bir başkan adayı..."
+- **Merak (1 sn):** "...göğsünden VURULUYOR!" (ekranda ateş ve flaş)
+- **Ters köşe (4 sn, şarkının drop'u):** "Ama kürsüden inmiyor." / "Beni öldürmeye bu yetmez!"
+- **16. saniye:** Gemiler tepeden KARADAN geçiyor. Ekran parlıyor, sahne geceye dönüyor.
+- **Son:** "Sence en aura hangisi? 1-2-3-4 yorumlara yaz" (yorum toplar)
+- Kapak, başlık, açıklamanın ilk satırı ve videonun ilk saniyesi aynı kancayı veriyor: **vuruldu ama durmadı.**
 
-## Sahneler
-| Saniye | Olay | Not |
-|---|---|---|
-| 0–10,5 | 1912 – Roosevelt göğsünden vuruluyor, 90 dk konuşmaya devam ediyor | [GERÇEK] Kurşunu cebindeki 50 sayfalık konuşma metni ve gözlük kutusu yavaşlattı. "It takes more than that to kill a Bull Moose." |
-| 10,5–19,2 | 1453 – Fatih gemileri karadan Haliç'e yürütüyor | [GERÇEK] ~70 gemi, tek gecede, yağlanmış kızaklarla |
-| 19,2–30,1 | 1912 – Titanik batarken orkestra çalmaya devam ediyor | [GERÇEK] Wallace Hartley ve 7 müzisyen; hiçbiri kurtulamadı |
-| 30,1–36,6 | 1915 – Seyit Onbaşı mermiyi sırtında taşıyor | Olay kabul görür; ağırlık (215 kg / 276 kg) ve ayrıntılar tartışmalı → "anlatılır ki" |
-| 36,6–41,5 | Sence en aura hangisi? 1-2-3-4 | Yorum toplar |
-
-## Başlık
-1. Tarihin En Aura Anları #1 🔥 #shorts
-2. Göğsünden Vuruldu… Konuşmaya Devam Etti 😳 #shorts
-3. AURA +1000 Anları (Bölüm 1) #shorts
+## YouTube başlığı (60 karakterden kısa)
+1. Göğsünden Vuruldu… Ama Konuşmaya Devam Etti 😳 #shorts
+2. Vuruldu Ama Durmadı 🔥 Tarihin En Aura Anları #1 #shorts
+3. Bu Adamın Aurası +1000 😳 #shorts
 
 ## Açıklama (YouTube / Instagram)
-Göğsünden vuruldu… ve 90 dakika konuşmaya devam etti. 😳
-Gemileri karadan yürüttü. Gemi batarken çalmaya devam etti. Mermiyi sırtında taşıdı.
+1912. Göğsünden vuruldu… ama kürsüden inmedi. 😳
+"Beni öldürmeye bu yetmez!" dedi ve tam 90 dakika konuştu.
 
-Tarihin en "aura" anları, Bölüm 1. Sence en aura hangisi? 1-2-3-4 yorumlara yaz 👇
-Bölüm 2 için önerini de yaz!
+Gemileri karadan yürüten Fatih. Gemi batarken çalmaya devam eden orkestra. Mermiyi sırtında taşıyan Seyit Onbaşı.
 
-#aura #aurafarming #tarih #fatihsultanmehmet #titanik #çanakkale #seyitonbaşı #keşfet #eşik
+Tarihin en "aura" anları, Bölüm 1 🔥
+Sence en aura hangisi? 1-2-3-4 yorumlara yaz 👇
+
+#aura #aurafarming #tarih #fatihsultanmehmet #titanik #çanakkale #seyitonbaşı #roosevelt #keşfet #eşik
 
 ## TikTok (kısa)
-Tarihin en AURA anları #1 🔥 Sence hangisi? 1-2-3-4 👇
+Göğsünden vuruldu… ama durmadı 😳 Tarihin en AURA anları #1 🔥 Sence hangisi? 1-2-3-4 👇
 #aura #aurafarming #tarih #keşfet #eşik
 
-## Bölüm 2 için hazır adaylar
+## Sabit yorum
+En aura hangisiydi? 1 Roosevelt · 2 Fatih · 3 Titanik orkestrası · 4 Seyit Onbaşı 👇 Bölüm 2'de kimi görmek istersin?
+
+## Bilgi notları
+- [GERÇEK] Roosevelt, 14 Ekim 1912, Milwaukee. Kurşunu cebindeki 50 sayfalık konuşma metni ve gözlük kutusu yavaşlattı; yaklaşık 90 dakika konuştu.
+- [GERÇEK] 1453'te ~70 gemi tek gecede karadan Haliç'e indirildi.
+- [GERÇEK] Titanik orkestrası (Wallace Hartley ve 7 müzisyen) son ana kadar çaldı; hiçbiri kurtulamadı.
+- Seyit Onbaşı'nın mermiyi taşıması kabul görür; ağırlık (215 / 276 kg) ve ayrıntılar tartışmalı → videoda "anlatılır ki".
+
+**Yükleme:** Günde en fazla 2 Shorts, aralarında 6–8 saat.
+
+## Bölüm 2 adayları
 - Kılıç, yay ve gaydayla savaşa giren adam (Jack Churchill)
 - Ulubatlı Hasan sancağı surlara dikiyor [efsane payı var]
-- Nükleer saldırıdan iki kez kurtulan adam (Tsutomu Yamaguchi)
-- Mimar Sinan'ın "imzası" / Barbaros Preveze
+- İki atom bombasından da kurtulan adam (Tsutomu Yamaguchi)
+- Barbaros, Preveze
