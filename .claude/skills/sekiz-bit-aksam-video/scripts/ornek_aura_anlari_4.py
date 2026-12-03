@@ -1,4 +1,4 @@
-"""EŞİK – Tarihin En Aura Anları #3. 8-bit, seslendirmesiz (Aura Farming 1:14.5, kullanıcı Instagram'dan ekler).
+"""EŞİK – Tarihin En Aura Anları #4. 8-bit, seslendirmesiz (Aura Farming 1:14.5, kullanıcı Instagram'dan ekler).
 Kurallar (B1/B2 verisi): ilk karede net sahne + ters köşe hemen, flaşla açma; Türk kahramanı; son kart 2.7 sn + takip çağrısı."""
 import math, sys, importlib.util
 import numpy as np, cv2
@@ -17,7 +17,7 @@ HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
 TRIES = (0.25, 0.85, 1.45)
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
-CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #3", 230),
+CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (-0.2, TWIST, "Onu [3 kez] astılar...", CY1),
         (TWIST, DROP, "...[3'ünde de] ölmedi!", CY1),
         (DROP, FREE, "[1885]. Kapak bir türlü [açılmadı]", CY1),
@@ -38,7 +38,7 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #3", 230),
         (H_ST, END, "...ve [Üsküdar]'a iniyor", CY1),
         (END, DUR, "Bence en aura [2]'dir.", 1150),
         (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
-        (END + 0.5, DUR, "Bölüm 4 için [takip et]", 1330)]
+        (END + 0.5, DUR, "Bölüm 5 için [takip et]", 1330)]
 SFX = ([(0.0, 'whoosh'), (TWIST, 'glare')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
        [(FREE, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
         (NENE, 'whoosh'), (NENE + 0.2, 'wind'), (BABY, 'bell'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
