@@ -77,7 +77,9 @@ label(im, "KORKU", 540, 1300, 70, (230, 230, 240), stroke=6)
 label(im, "ANKETTEN SEÇ", 540, 1050, 56, (230, 230, 240), POP, 5)
 im.convert('RGB').save(f'{OUT}/story_anket_ust_uste.jpg', quality=93)
 
-# ---------- 2) YAN YANA ----------
+# ---------- 2) YAN YANA (paranormal: sinematik tarz) ----------
+import story_para_sin
+para = story_para_sin.para_cinematic()
 im = Image.new('RGBA', (1080, 1920), BG + (255,))
 left = panel(aura, 530, 1080, 0.32); right = panel(para, 530, 1080, 0.42)
 im.paste(Image.fromarray(left), (0, 360)); im.paste(Image.fromarray(right), (550, 360))
