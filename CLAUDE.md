@@ -58,6 +58,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - **"Tarihin En Aura Anları #1" (8-bit, seslendirmesiz, Aura Farming şarkısı) Instagram Reels: 6 saatte 21.918, ~8 saatte 34.571 görüntüleme** (947 beğeni, 175 kaydetme, 127 paylaşım, ama yalnız 17 takip → sona "Bölüm 2 için takip et" çağrısı ekle), ort. izlenme 25 sn / 41 sn, geçme oranı %27 (düşük = iyi), paylaşım/kaydetme ortalamanın üstü, yorum oranı düşük.
   İzleme eğrisi: ilk 2 sn'de ~%20 kayıp, sonra yavaş düşüş, son kartta (son 4-5 sn) sert düşüş.
   Ders: akım şarkısı + kısa yazı + vuruşa oturan kesme + "tarih ama havalı" çalışıyor. Sonraki bölümlerde: ilk olay 0.5 sn içinde, son kart en fazla 2-3 sn (başa dönen döngü), yorum için daha tartışmalı soru.
+- **Aura #2 (Yamaguchi/Jack/Ulubatlı/Barbaros): ~10 saatte 4.018 görüntüleme.** İlk 3 saatte 3 bine çıkıp düzleşti (Instagram ilk deneme kitlesinden ileri itmedi).
+  İzleme eğrisi: ilk ~5 sn'de %40 kayıp (Bölüm 1'de %20-25), geçme oranı %30 (B1: %26). AMA paylaşım oranı %2,0 (B1: %0,7).
+  Ders: video içeriği beğenildi, kanca zayıftı. Açılış beyaz flaş + yabancı isim + ters köşe 6. sn'de geldi. Bölüm 1'de ilk karede bilinen bir durum (adam kürsüde) ve kapak = ters köşe ("Vuruldu ama durmadı") vardı.
+  Kural: ilk karede net görüntü + ters köşe cümlesi HEMEN ("Bu adam İKİ atom bombasından kurtuldu"), flaşla açma; tanınan/Türk kahramanlar paylaşılıyor.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
