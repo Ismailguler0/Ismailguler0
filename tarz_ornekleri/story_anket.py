@@ -11,6 +11,7 @@ A4.CAPS[:] = []
 FD = '/home/user/esik-araclar/fontlar/node_modules/@expo-google-fonts/'
 PIX = FD + 'pixelify-sans/700Bold/PixelifySans_700Bold.ttf'
 POP = FD + 'poppins/700Bold/Poppins_700Bold.ttf'
+CIN = FD + 'cinzel/700Bold/Cinzel_700Bold.ttf'
 OUT = sys.argv[1]
 
 
@@ -85,13 +86,13 @@ left = panel(aura, 530, 1080, 0.32); right = panel(para, 530, 1080, 0.42)
 im.paste(Image.fromarray(left), (0, 360)); im.paste(Image.fromarray(right), (550, 360))
 d = ImageDraw.Draw(im)
 d.rectangle([530, 360, 550, 1440], fill=(255, 236, 190, 255))
-label(im, "SIRADAKİ VİDEO", 540, 140, 84, (255, 236, 190), stroke=7)
-label(im, "HANGİSİ?", 540, 240, 84, (255, 236, 190), stroke=7)
+label(im, "SIRADAKİ VİDEO", 540, 130, 84, (250, 244, 232), POP, 5)
+label(im, "HANGİSİ?", 540, 230, 84, (250, 244, 232), POP, 5)
 label(im, "AURA", 265, 1180, 96, (255, 214, 60))
 label(im, "BÖLÜM 4", 265, 1290, 64, (255, 214, 60), stroke=6)
-label(im, "PARANORMAL", 815, 1190, 62, (226, 52, 44), stroke=6)
-label(im, "KORKU", 815, 1290, 64, (230, 230, 240), stroke=6)
-label(im, "VS", 540, 820, 110, (255, 236, 190))
-label(im, "ANKETTEN SEÇ", 540, 1480, 56, (230, 230, 240), POP, 5)
+label(im, "PARANORMAL", 815, 1196, 60, (232, 60, 50), CIN, 3)
+label(im, "KORKU", 815, 1290, 66, (240, 230, 220), CIN, 3)
+label(im, "VS", 540, 820, 110, (255, 236, 190), POP, 6)
+label(im, "ANKETTEN SEÇ", 540, 1480, 60, (250, 244, 232), POP, 5)
 im.convert('RGB').save(f'{OUT}/story_anket_yan_yana.jpg', quality=93)
 print('tamam')
