@@ -63,6 +63,8 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   Ders: video içeriği beğenildi, kanca zayıftı. Açılış beyaz flaş + yabancı isim + ters köşe 6. sn'de geldi. Bölüm 1'de ilk karede bilinen bir durum (adam kürsüde) ve kapak = ters köşe ("Vuruldu ama durmadı") vardı.
   Kullanıcı kararı: Bölüm 2 silinmedi, yeniden kesilmeyecek ("4 bin de iyi"). Şarkı her bölümde Instagram'ın kendi müzik listesinden ekleniyor (doğrulandı).
   Kural: ilk karede net görüntü + ters köşe cümlesi HEMEN ("Bu adam İKİ atom bombasından kurtuldu"), flaşla açma; tanınan/Türk kahramanlar paylaşılıyor.
+- **Aura #3 (Atatürk'ün saati açılışlı / Sullivan / Vesna / Onoda): 17.348 görüntüleme** (son 10 içeriğin 2.'si), 12.908 kişi, ort. izlenme 22,9 sn, **geçme oranı %21 (serinin en iyisi)**, beğenme %4,7 (en iyi), kaydetme %0,7, paylaşım %0,6, yorum %0,2 (hâlâ düşük), 15 takip. İzleyenlerin %99,7'si takipçi değil (keşfetten geliyor).
+  Ders: saygılı Mustafa Kemal açılışı + "+1000 AURA"lı kapak + ilk karede ters köşe ÇALIŞIYOR. Türk kahramanıyla açmak en düşük geçme oranını verdi. Zayıf nokta yorum → "Sence kim kazanır?" gibi yorum odaklı format denenmeli.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
