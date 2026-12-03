@@ -103,9 +103,9 @@ def kemal_bust(img, x, y, t, arm=0.0, hurt=0.0, face='calm'):
     BR = (90, 56, 40)
     for sx in (-1, 1):
         gx = x + sx * 6
-        if face == 'pain':                                                                    # gözler faltaşı, kaşlar yukarı
-            cv2.rectangle(img, (gx - 2, y + 8), (gx + 2, y + 12), (246, 242, 232), -1); img[y + 10, gx] = (60, 120, 160)
-            cv2.line(img, (gx - 3, y + 4), (gx + 3, y + 3 + (sx < 0)), BR, 1)
+        if face == 'pain':                                                                    # acıyı dişini sıkarak karşılıyor: gözler sıkılı
+            cv2.line(img, (gx - 2, y + 10), (gx + 2, y + 11), (60, 40, 30), 1)
+            cv2.line(img, (gx + 4 * sx, y + 5), (gx - 3 * sx, y + 7), BR, 2)
         elif face == 'angry':                                                                 # kaşlar V, gözler kısık
             img[y + 10, gx - 2:gx + 3] = (246, 242, 232); img[y + 10, gx - 1:gx + 1] = (60, 120, 160)
             cv2.line(img, (gx + 4 * sx, y + 4), (gx - 3 * sx, y + 8), BR, 2)                        # dış uç yukarı, iç uç aşağı = öfke
@@ -116,7 +116,8 @@ def kemal_bust(img, x, y, t, arm=0.0, hurt=0.0, face='calm'):
     cv2.line(img, (x, y + 11), (x - 1, y + 17), SKIN_D, 1)                                   # burun
     cv2.line(img, (x - 7, y + 20), (x + 7, y + 20), (110, 70, 50), 2)                         # bıyık
     if face == 'pain':
-        cv2.ellipse(img, (x, y + 25), (3, 2), 0, 0, 360, (90, 16, 26), -1)                    # açık ağız
+        cv2.line(img, (x - 4, y + 24), (x + 4, y + 24), (246, 242, 232), 1)                  # sıkılmış dişler
+        cv2.line(img, (x - 5, y + 25), (x + 5, y + 25), (90, 16, 26), 1)
     elif face == 'angry':
         cv2.line(img, (x - 4, y + 25), (x + 4, y + 25), (90, 16, 26), 1); img[y + 26, x - 5] = (90, 16, 26); img[y + 26, x + 5] = (90, 16, 26)
         cv2.line(img, (x - 6, y + 16), (x - 4, y + 19), SKIN_D, 1); cv2.line(img, (x + 6, y + 16), (x + 4, y + 19), SKIN_D, 1)   # sert çene çizgileri
