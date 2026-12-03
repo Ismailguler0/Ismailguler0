@@ -10,7 +10,7 @@ from pix8 import signature, captions
 from ymotor import CW, CH, BAY, pal8, glow, press_text, vgrad, flash, shake
 
 DUR, FPS, SIG_T = 41.5, 30, 39.3
-HIT, WATCH, ONWARD, TAKEN, K_ST = 0.6, 1.8, 3.99, 6.18, 8.35
+HIT, WATCH, ONWARD, TAKEN, K_ST = 0.45, 1.8, 3.99, 6.18, 8.35
 ROY, AGAIN, SEVEN, R_ST = 10.53, 12.7, 14.88, 17.06
 ONODA, NOIDEA, JUNGLE, YEARS, SURR, O_ST = C.ONODA, C.NOIDEA, C.JUNGLE, C.YEARS, C.SURR, C.O_ST
 VES, NOPARA, IMPACT, V_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
@@ -75,94 +75,143 @@ def battle_sky(img, t, dawn=0.0):
         img[y, x] = (255, 200, 130) if k % 3 else CREAM
 
 
-def kemal_bust(img, x, y, t, arm=0.0, hurt=0.0):
-    """Göğüsten yukarı Mustafa Kemal: kalpak, mavi gözler, bıyık, subay üniforması, dürbün."""
-    cv2.ellipse(img, (x, y + 66), (46, 28), 0, 180, 360, KHAKI, -1)                         # omuzlar
-    cv2.rectangle(img, (x - 46, y + 66), (x + 46, CH), KHAKI, -1)
-    cv2.line(img, (x, y + 44), (x, CH), KHAKI_D, 1)                                          # düğme hattı
+def kemal_bust(img, x, y, t, arm=0.0, hurt=0.0, face='calm'):
+    """Göğüsten yukarı Mustafa Kemal (iri baş, kısa gövde, kalın kollar). face: calm / pain / angry."""
+    # omuzlar + gövde
+    cv2.ellipse(img, (x, y + 58), (46, 20), 0, 180, 360, KHAKI, -1)
+    cv2.rectangle(img, (x - 46, y + 58), (x + 46, CH), KHAKI, -1)
+    # kollar (kalın kollar, yanlarda)
+    cv2.fillPoly(img, [np.array([(x - 46, y + 56), (x - 56, y + 74), (x - 58, y + 140), (x - 38, y + 140), (x - 34, y + 72)])], KHAKI_D)
+    if arm <= 0:
+        cv2.fillPoly(img, [np.array([(x + 46, y + 56), (x + 56, y + 74), (x + 58, y + 140), (x + 38, y + 140), (x + 34, y + 72)])], KHAKI_D)
+    cv2.line(img, (x, y + 40), (x, CH), KHAKI_D, 1)
     for k in range(4):
-        cv2.circle(img, (x + 3, y + 54 + k * 14), 1, GOLD, -1)
-    cv2.fillPoly(img, [np.array([(x - 12, y + 38), (x - 2, y + 40), (x - 14, y + 56)])], KHAKI_L)   # yaka
-    cv2.fillPoly(img, [np.array([(x + 12, y + 38), (x + 2, y + 40), (x + 14, y + 56)])], KHAKI_L)
-    cv2.rectangle(img, (x - 14, y + 46), (x - 8, y + 50), RED, -1); cv2.rectangle(img, (x + 8, y + 46), (x + 14, y + 50), RED, -1)  # yaka işareti
-    cv2.rectangle(img, (x - 38, y + 44), (x - 24, y + 48), GOLD, -1); cv2.rectangle(img, (x + 24, y + 44), (x + 38, y + 48), GOLD, -1)  # apolet
-    cv2.rectangle(img, (x - 26, y + 66), (x - 12, y + 76), KHAKI_D, 1)                       # sol göğüs cebi (saat)
-    cv2.line(img, (x - 19, y + 66), (x - 10, y + 60), GOLD, 1)                               # saat zinciri
-    cv2.line(img, (x - 6, y + 36), (x + 8, y + 70), (40, 28, 24), 1); cv2.line(img, (x + 6, y + 36), (x + 14, y + 66), (40, 28, 24), 1)  # dürbün askısı
-    cv2.rectangle(img, (x + 8, y + 64), (x + 20, y + 74), (40, 40, 52), -1); cv2.rectangle(img, (x + 9, y + 74), (x + 19, y + 78), (60, 64, 76), -1)
-    cv2.rectangle(img, (x - 6, y + 28), (x + 6, y + 40), SKIN_D, -1)                         # boyun
-    cv2.ellipse(img, (x, y + 16), (12, 15), 0, 0, 360, SKIN, -1)                             # yüz
-    cv2.ellipse(img, (x + 4, y + 18), (7, 11), 0, -60, 60, SKIN_D, 1)
-    cv2.circle(img, (x - 12, y + 17), 3, SKIN_D, -1); cv2.circle(img, (x + 12, y + 17), 3, SKIN_D, -1)
-    for gx in (x - 5, x + 5):                                                                 # keskin mavi gözler
-        img[y + 14, gx - 2:gx + 2] = (246, 242, 232); img[y + 14, gx - 1:gx + 1] = (60, 120, 160)
-        cv2.line(img, (gx - 3, y + 10 + (1 if gx > x else 0)), (gx + 3, y + 10 + (0 if gx > x else 1)), (110, 70, 50), 1)   # kaşlar
-    cv2.line(img, (x, y + 15), (x - 1, y + 20), SKIN_D, 1)
-    cv2.line(img, (x - 6, y + 23), (x + 6, y + 23), (110, 70, 50), 2)                        # bıyık
-    cv2.line(img, (x - 3, y + 27), (x + 3, y + 27), (150, 96, 70), 1)
-    cv2.fillPoly(img, [np.array([(x - 13, y + 5), (x + 13, y + 5), (x + 14, y - 14), (x - 14, y - 14)])], FUR)   # kalpak
-    cv2.polylines(img, [np.array([(x - 13, y + 5), (x + 13, y + 5), (x + 14, y - 14), (x - 14, y - 14)])], True, FUR_D, 1)
-    cv2.line(img, (x - 14, y - 14), (x + 14, y - 14), (70, 64, 70), 1)
-    for j in range(5):
-        for i in range(6):
-            img[y - 10 + j * 3, x - 11 + i * 4 + (j % 2) * 2] = FUR_D
-    cv2.line(img, (x - 13, y + 5), (x + 13, y + 5), (70, 64, 70), 1)
-    if arm > 0:                                                                               # "İleri!" kolu
-        e = ss(arm); ex, ey = int(x + 36 + 26 * e), int(y + 70 - 46 * e)
-        cv2.line(img, (x + 34, y + 60), (ex, ey), KHAKI, 9); cv2.circle(img, (ex + 3, ey - 3), 4, SKIN, -1)
-    if hurt > 0:                                                                              # şarapnel isabeti
-        if hurt < 0.4:
-            for k in range(10):
-                a = k / 10 * 6.28; r = 4 + hurt * 30
-                img[int(min(CH - 1, y + 71 + math.sin(a) * r)), int(min(CW - 1, max(0, x - 19 + math.cos(a) * r)))] = CREAM
-        cv2.circle(img, (x - 19, y + 71), 2, GOLD if int(t * 6) % 2 else CREAM, -1)
+        cv2.circle(img, (x + 3, y + 50 + k * 14), 1, GOLD, -1)
+    cv2.fillPoly(img, [np.array([(x - 13, y + 34), (x - 2, y + 37), (x - 15, y + 52)])], KHAKI_L)       # yaka
+    cv2.fillPoly(img, [np.array([(x + 13, y + 34), (x + 2, y + 37), (x + 15, y + 52)])], KHAKI_L)
+    cv2.rectangle(img, (x - 15, y + 42), (x - 9, y + 46), RED, -1); cv2.rectangle(img, (x + 9, y + 42), (x + 15, y + 46), RED, -1)
+    cv2.rectangle(img, (x - 44, y + 44), (x - 28, y + 49), GOLD, -1); cv2.rectangle(img, (x + 28, y + 44), (x + 44, y + 49), GOLD, -1)   # apolet
+    cv2.rectangle(img, (x - 27, y + 62), (x - 11, y + 74), KHAKI_D, 1)                       # sol göğüs cebi (saat)
+    cv2.line(img, (x - 19, y + 62), (x - 9, y + 56), GOLD, 1)
+    cv2.line(img, (x - 6, y + 32), (x + 9, y + 64), (40, 28, 24), 1); cv2.line(img, (x + 6, y + 32), (x + 15, y + 60), (40, 28, 24), 1)  # dürbün
+    cv2.rectangle(img, (x + 9, y + 60), (x + 21, y + 70), (40, 40, 52), -1); cv2.rectangle(img, (x + 10, y + 70), (x + 20, y + 74), (60, 64, 76), -1)
+    cv2.rectangle(img, (x - 6, y + 28), (x + 6, y + 36), SKIN_D, -1)                         # kısa boyun
+    # baş (iri)
+    cv2.ellipse(img, (x, y + 12), (15, 18), 0, 0, 360, SKIN, -1)
+    cv2.ellipse(img, (x + 5, y + 14), (8, 13), 0, -60, 60, SKIN_D, 1)
+    cv2.ellipse(img, (x - 15, y + 13), (3, 4), 0, 0, 360, SKIN_D, -1); cv2.ellipse(img, (x + 15, y + 13), (3, 4), 0, 0, 360, SKIN_D, -1)
+    BR = (90, 56, 40)
+    for sx in (-1, 1):
+        gx = x + sx * 6
+        if face == 'pain':                                                                    # gözler faltaşı, kaşlar yukarı
+            cv2.rectangle(img, (gx - 2, y + 8), (gx + 2, y + 12), (246, 242, 232), -1); img[y + 10, gx] = (60, 120, 160)
+            cv2.line(img, (gx - 3, y + 4), (gx + 3, y + 3 + (sx < 0)), BR, 1)
+        elif face == 'angry':                                                                 # kaşlar V, gözler kısık
+            img[y + 10, gx - 2:gx + 3] = (246, 242, 232); img[y + 10, gx - 1:gx + 1] = (60, 120, 160)
+            cv2.line(img, (gx + 4 * sx, y + 4), (gx - 3 * sx, y + 8), BR, 2)                        # dış uç yukarı, iç uç aşağı = öfke
+            cv2.line(img, (x - 1, y + 7), (x + 1, y + 7), SKIN_D, 1)                          # alın çizgisi
+        else:                                                                                 # kararlı
+            img[y + 10, gx - 2:gx + 3] = (246, 242, 232); img[y + 10, gx - 1:gx + 1] = (60, 120, 160)
+            cv2.line(img, (gx - 3, y + 6), (gx + 3, y + 6), BR, 1)
+    cv2.line(img, (x, y + 11), (x - 1, y + 17), SKIN_D, 1)                                   # burun
+    cv2.line(img, (x - 7, y + 20), (x + 7, y + 20), (110, 70, 50), 2)                         # bıyık
+    if face == 'pain':
+        cv2.ellipse(img, (x, y + 25), (3, 2), 0, 0, 360, (90, 16, 26), -1)                    # açık ağız
+    elif face == 'angry':
+        cv2.line(img, (x - 4, y + 25), (x + 4, y + 25), (90, 16, 26), 1); img[y + 26, x - 5] = (90, 16, 26); img[y + 26, x + 5] = (90, 16, 26)
+        cv2.line(img, (x - 6, y + 16), (x - 4, y + 19), SKIN_D, 1); cv2.line(img, (x + 6, y + 16), (x + 4, y + 19), SKIN_D, 1)   # sert çene çizgileri
+    else:
+        cv2.line(img, (x - 3, y + 24), (x + 3, y + 24), (150, 96, 70), 1)
+    # kalpak
+    kp = np.array([(x - 15, y + 1), (x + 15, y + 1), (x + 16, y - 18), (x - 16, y - 18)])
+    cv2.fillPoly(img, [kp], FUR); cv2.polylines(img, [kp], True, FUR_D, 1)
+    for jj in range(6):
+        for ii in range(7):
+            img[y - 16 + jj * 3, x - 13 + ii * 4 + (jj % 2) * 2] = FUR_D
+    cv2.line(img, (x - 16, y - 18), (x + 16, y - 18), (70, 64, 70), 1)
+    # kaldırılmış kalın kol: "İleri!"
+    if arm > 0:
+        e = ss(arm); fx, fy = int(x + 50 + 14 * e), int(y + 70 - 70 * e)
+        cv2.fillPoly(img, [np.array([(x + 34, y + 56), (x + 48, y + 64), (fx + 7, fy + 6), (fx - 7, fy + 4)])], KHAKI_D)
+        cv2.circle(img, (fx, fy), 7, SKIN, -1); cv2.circle(img, (fx, fy), 7, SKIN_D, 1)
+        for kk in range(3):
+            img[fy - 3 + kk * 3, fx - 4:fx + 4] = SKIN_D
+    # şarapnel isabeti (cep)
+    if hurt > 0:
+        cv2.fillPoly(img, [np.array([(x - 22, y + 64), (x - 15, y + 63), (x - 14, y + 70), (x - 21, y + 71)])], (60, 64, 76))   # yırtık + parça
+        cv2.circle(img, (x - 18, y + 67), 2, GOLD if int(t * 8) % 2 else CREAM, -1)
 
 
-def kemal_big(img, x, y, t, arm=0.0, hurt=0.0, sc=1.3):
-    """Portreyi ayrı katmanda çizip 1.45x büyüt (yakın plan): yüz, gözler, kalpak net okunur."""
-    lay = np.zeros_like(img); key = np.zeros(img.shape[:2], np.uint8)
-    lay[:] = (1, 2, 3)
-    kemal_bust(lay, x, y, t, arm, hurt)
+def kemal_big(img, x, y, t, arm=0.0, hurt=0.0, face='calm', aura=0.0, sc=1.25):
+    """Portreyi ayrı katmanda çizip büyüt; gölge, kenar ışığı ve (aura>0) altın aura halkası."""
+    lay = np.zeros_like(img); lay[:] = (1, 2, 3)
+    kemal_bust(lay, x, y, t, arm, hurt, face)
     m = np.any(lay != (1, 2, 3), axis=-1).astype(np.uint8)
     M = cv2.getRotationMatrix2D((x, y + 40), 0, sc)
     lw = cv2.warpAffine(lay, M, (CW, CH), flags=cv2.INTER_NEAREST)
     mw = cv2.warpAffine(m, M, (CW, CH), flags=cv2.INTER_NEAREST) > 0
+    if aura > 0:                                                                              # altın aura (arkada)
+        k5 = np.ones((9, 9), np.uint8)
+        outer = cv2.dilate(mw.astype(np.uint8), k5, iterations=1 + int(2 * aura)) > 0
+        ring = outer & ~mw & (BAY < 0.25 + 0.25 * math.sin(t * 9) ** 2)
+        img[ring] = (img[ring] * 0.3 + np.array(GOLD) * 0.7).astype(np.uint8)
+        edge = (cv2.dilate(mw.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~mw
+        img[edge] = (255, 236, 190)
     img[mw] = lw[mw]
     XX = np.arange(CW)[None, :].repeat(CH, 0)
-    sh = mw & (XX < x - 6) & (BAY < 0.5)                                                       # gölge tarafı (noktalı)
+    sh = mw & (XX < x - 6) & (BAY < 0.5)
     img[sh] = (img[sh] * 0.74).astype(np.uint8)
-    rim = mw & ~np.roll(mw, -2, axis=1)                                                        # gün batımı kenar ışığı (sağ)
+    rim = mw & ~np.roll(mw, -2, axis=1)
     img[rim] = (img[rim] * 0.4 + np.array((255, 200, 130)) * 0.6).astype(np.uint8)
     rim2 = mw & ~np.roll(mw, 2, axis=1) & (BAY < 0.5)
     img[rim2] = (img[rim2] * 0.6 + np.array((255, 150, 110)) * 0.4).astype(np.uint8)
+    return (int(x + (-18) * sc), int(y + 40 + 27 * sc))                                        # cebin ekrandaki yeri
 
 
 def s_kemal(t):
     img = np.zeros((CH, CW, 3), np.uint8)
-    if WATCH <= t < ONWARD:                                                                  # saat yakın plan
+    if WATCH <= t < ONWARD:                                                                    # saat yakın plan
         C.watch_closeup(img, t)
-        e = min(1.0, (t - WATCH) / 0.8)                                                      # çatlak büyüyor
-        if e < 1:
-            img[:, :] = img
         if t - WATCH < 0.1:
             flash(img, CREAM, 0.4)
         return img
-    dawn = 1.0 if t >= ONWARD else 0.0
-    battle_sky(img, t, dawn)
-    if t >= ONWARD:                                                                           # hücum eden askerler
+    battle_sky(img, t, 1.0 if t >= ONWARD else 0.0)
+    if t >= ONWARD:                                                                            # hücum + bayrak
         u = t - ONWARD
         for k in range(8):
             fx = int(-20 + ((u * 26 + k * 24) % 220)); fy = 248 + (k % 2) * 6
             figure(img, fx, fy, 24, KHAKI, 'kabalak', legs=KHAKI_D, ph=t * 12 + k)
             cv2.line(img, (fx + 4, fy - 18), (fx + 12, fy - 26), (150, 156, 168), 1)
-        B.flagpole(img, 150, 200, t, 1.4)
+        B.flagpole(img, 152, 196, t, 1.4)
+        for j in range(16):                                                                    # baş arkasında aura ışınları
+            a = j / 16 * 6.28 + t * 0.6; r0, r1 = 34, 52 + 8 * math.sin(t * 5 + j)
+            cv2.line(img, (int(76 + math.cos(a) * r0), int(110 + math.sin(a) * r0)), (int(76 + math.cos(a) * r1), int(110 + math.sin(a) * r1)), GOLD, 1)
+    face = 'calm' if t < HIT else ('pain' if t < ONWARD else 'angry')
     sway = int(2 * math.sin(t * 1.3))
     stag = int(8 * math.exp(-(t - HIT) * 3)) if HIT <= t < WATCH else 0
-    arm = (t - ONWARD) / 0.5 if t >= ONWARD else 0
-    kemal_big(img, 76 + sway - stag, 100 + stag // 2, t, arm, (t - HIT) if t >= HIT else 0)
-    if HIT <= t < HIT + 0.35:                                                                  # yakın patlama
-        u = t - HIT; r = int(8 + u * 90)
-        cv2.circle(img, (150, 150), r, (255, 120, 40), -1); cv2.circle(img, (150, 150), max(1, r - 10), CREAM, -1)
+    arm = (t - ONWARD) / 0.45 if t >= ONWARD else 0
+    aura = min(1.0, (t - ONWARD) / 0.4) if t >= ONWARD else 0
+    px, py = kemal_big(img, 76 + sway - stag, 112 + stag // 2, t, arm, (t - HIT) if t >= HIT else 0, face, aura)
+    if t < HIT:                                                                                # gelen şarapnel (iz + kor)
+        e = t / HIT; sx0, sy0 = 176, 40
+        hx, hy = int(sx0 + (px - sx0) * e), int(sy0 + (py - sy0) * e)
+        tx, ty = int(sx0 + (px - sx0) * max(0, e - 0.35)), int(sy0 + (py - sy0) * max(0, e - 0.35))
+        cv2.line(img, (tx, ty), (hx, hy), (255, 120, 40), 2); cv2.line(img, (tx, ty), (hx, hy), CREAM, 1)
+        cv2.circle(img, (hx, hy), 3, CREAM, -1); glow(img, hx, hy, 14, (255, 200, 130), 0.4)
+    if HIT <= t < HIT + 0.3:                                                                   # çarpma kıvılcımı
+        u = t - HIT
+        for k in range(16):
+            a = k / 16 * 6.28; r = 4 + u * 70
+            ex, ey = int(px + math.cos(a) * r), int(py + math.sin(a) * r)
+            if 0 <= ex < CW and 0 <= ey < CH:
+                cv2.line(img, (px, py), (ex, ey), CREAM if k % 2 else (255, 120, 40), 1)
+        flash(img, CREAM, 0.35 * (1 - u / 0.3))
+    if HIT <= t < HIT + 0.7:                                                                   # kamera çarpma noktasına yaklaşır (2x)
+        z = 2.0 if t < HIT + 0.5 else 2.0 - (t - HIT - 0.5) / 0.2
+        cw, ch = int(CW / z), int(CH / z)
+        cx = min(max(px, cw // 2), CW - cw // 2); cy = min(max(py, ch // 2), CH - ch // 2)
+        crop = img[cy - ch // 2:cy - ch // 2 + ch, cx - cw // 2:cx - cw // 2 + cw]
+        img = cv2.resize(crop, (CW, CH), interpolation=cv2.INTER_NEAREST)
     img = np.roll(img, shake(t, HIT, 0.5, 6) + shake(t, ONWARD, 0.3, 4), 1)
     if t >= K_ST:
         stamp(img, t, K_ST, y=60)
