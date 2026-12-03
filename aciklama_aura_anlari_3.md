@@ -1,6 +1,6 @@
 # EŞİK – Tarihin En Aura Anları #3 (8-bit, seslendirmesiz)
 
-**Kapak:** `kapak_aura_anlari_3.jpg`: "GÖĞSÜNE ŞARAPNEL... / SAAT DURDURDU!"
+**Kapak:** `kapak_aura_anlari_3.jpg`: "ÖLÜM GÖĞSÜNE ÇARPTI... / O İSE DURMADI!" + "+1000 AURA"
 **Video:** `esik_aura_anlari_3_muziksiz.mp4`. Şarkıyı (Aura Farming) Instagram'dan **1:14**'ten ekle.
 
 ## Kanca kontrolü
@@ -22,12 +22,14 @@
 | 38,8–41,5 | "Bence en aura 1'dir. Peki sence hangisi?" + "Bölüm 4 için takip et" | |
 
 ## YouTube başlığı
-1. Göğsüne Şarapnel Geldi… Saat Durdurdu 🇹🇷 #shorts ← önerim
-2. Tarihin En Aura Anları #3 🔥 #shorts
-3. 7 Kez Yıldırım Çarptı… 7'sinde de Yaşadı 😳 #shorts
+1. Ölüm Göğsüne Çarptı… O İse Durmadı 🇹🇷 #shorts ← önerim
+2. Göğsüne Şarapnel Geldi… Saat Durdurdu 🇹🇷 #shorts
+3. Tarihin En Aura Anları #3 🔥 #shorts
+4. 7 Kez Yıldırım Çarptı… 7'sinde de Yaşadı 😳 #shorts
 
 ## Açıklama (YouTube / Instagram)
-1915. Göğsüne şarapnel isabet etti… ama cebindeki saat durdurdu. 🇹🇷
+Ölüm göğsüne çarptı… o ise durmadı. 🇹🇷
+1915, Conkbayırı: şarapnel parçasını cebindeki saat durdurdu.
 Mustafa Kemal savaşmaya devam etti, Conkbayırı geri alındı.
 
 7 kez yıldırım çarpan adam. 10 km yüksekten paraşütsüz düşüp yaşayan kadın. Savaşın bittiğini 29 yıl bilmeyen asker.
@@ -39,7 +41,7 @@ Bölüm 4 için takip et 🔔
 #aura #aurafarming #tarih #atatürk #çanakkale #conkbayırı #guinness #keşfet #eşik
 
 ## TikTok (kısa)
-Göğsüne şarapnel geldi… cebindeki saat durdurdu 🇹🇷 Tarihin en AURA anları #3 🔥 Bence en aura 1'dir, peki sence hangisi? 👇
+Ölüm göğsüne çarptı… o ise durmadı 🇹🇷 Tarihin en AURA anları #3 🔥 Bence en aura 1'dir, peki sence hangisi? 👇
 #aura #aurafarming #tarih #atatürk #keşfet #eşik
 
 ## Sabit yorum
