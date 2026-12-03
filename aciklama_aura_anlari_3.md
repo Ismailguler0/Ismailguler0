@@ -9,15 +9,16 @@
 - **1,8 sn:** Çatlamış cep saati yakın plan: "...ama cebindeki SAAT durdurdu!"
 - **4 sn (drop):** "İleri!" diye kolunu kaldırıyor, askerler hücum ediyor, Türk bayrağı dalgalanıyor.
 - **11–15 sn:** Roy Sullivan'a vuruşlarla 7 yıldırım; 7.'si 15. saniyede (16. sn kancası, en büyük flaş).
-- **30 sn (ikinci drop):** Vesna'nın uçağı düşmeye başlıyor; sayaç 10160 M'den geri sayıyor, 34,5. saniyede karlı ağaçlara çarpma.
+- **19 sn:** Vesna'nın uçağı düşmeye başlıyor; sayaç 10160 M'den geri sayıyor, şarkının sessizleştiği 22,4. saniyede karlı ağaçlara çarpma.
+- **30 sn (ikinci drop):** Onoda: 1945'ten 1974'e sayan yıllar, "Tam 29 yıl!"
 
 ## Sahneler
 | Saniye | Olay | Not |
 |---|---|---|
 | 0–10,5 | Atatürk'ün cep saati | [GERÇEK] 10 Ağustos 1915, Conkbayırı. Göğsüne gelen şarapnel parçasını cebindeki saat durdurdu; taarruz başarılı oldu. |
 | 10,5–19,2 | Roy Sullivan | [GERÇEK] ABD'li park korucusu. 1942–1977 arasında 7 kez yıldırım çarptı, hepsinde yaşadı. Guinness rekoru. |
-| 19,2–30,1 | Hiroo Onoda | [GERÇEK] Savaşın bittiğine inanmadan Lubang Adası ormanında 1974'e kadar (29 yıl) savaştı. Eski komutanı gelip emir verince teslim oldu. |
-| 30,1–38,8 | Vesna Vulović | [GERÇEK] 26 Ocak 1972. Uçak 10.160 m'de patladı; gövde parçası içinde karlı yamaca düştü ve yaşadı. Guinness rekoru. |
+| 19,2–30,1 | Vesna Vulović | [GERÇEK] 26 Ocak 1972. Uçak 10.160 m'de patladı; gövde parçası içinde karlı yamaca düştü ve yaşadı. Guinness rekoru. |
+| 30,1–38,8 | Hiroo Onoda | [GERÇEK] Savaşın bittiğine inanmadan Lubang Adası ormanında 1974'e kadar (29 yıl) savaştı. Eski komutanı gelip emir verince teslim oldu. |
 | 38,8–41,5 | "Bence en aura 1'dir. Peki sence hangisi?" + "Bölüm 4 için takip et" | |
 
 ## YouTube başlığı
@@ -29,7 +30,7 @@
 1915. Göğsüne şarapnel isabet etti… ama cebindeki saat durdurdu. 🇹🇷
 Mustafa Kemal savaşmaya devam etti, Conkbayırı geri alındı.
 
-7 kez yıldırım çarpan adam. Savaşın bittiğini 29 yıl bilmeyen asker. 10 km yüksekten paraşütsüz düşüp yaşayan kadın.
+7 kez yıldırım çarpan adam. 10 km yüksekten paraşütsüz düşüp yaşayan kadın. Savaşın bittiğini 29 yıl bilmeyen asker.
 
 Tarihin en "aura" anları, Bölüm 3 🔥
 Bence en aura 1'dir. Peki sence hangisi? 1-2-3-4 yorumlara yaz 👇

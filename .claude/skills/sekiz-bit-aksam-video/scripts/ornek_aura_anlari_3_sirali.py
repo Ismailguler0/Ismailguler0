@@ -12,8 +12,8 @@ from ymotor import CW, CH, BAY, pal8, glow, press_text, vgrad, flash, shake
 DUR, FPS, SIG_T = 41.5, 30, 39.3
 HIT, WATCH, ONWARD, TAKEN, K_ST = 0.45, 1.8, 3.99, 6.18, 8.35
 ROY, AGAIN, SEVEN, R_ST = 10.53, 12.7, 14.88, 17.06
-ONODA, NOIDEA, JUNGLE, YEARS, SURR, O_ST = C.ONODA, C.NOIDEA, C.JUNGLE, C.YEARS, C.SURR, C.O_ST
-VES, NOPARA, IMPACT, V_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
+VES, NOPARA, IMPACT, FOUNDV, V_ST = 19.23, 21.41, 22.4, 25.0, 27.4
+ONODA, NOIDEA, JUNGLE, YEARS, SURR, O_ST, END = 30.12, 31.2, 32.3, 34.47, 36.65, 36.65, 38.8
 STRIKES = (10.53, 11.62, 12.7, 13.24, 13.79, 14.33, 14.88)
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
@@ -26,24 +26,25 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #3", 230),
         (ROY, AGAIN, "Roy Sullivan'a [yıldırım] çarptı...", CY1),
         (AGAIN, SEVEN, "Bir daha... [bir daha]...", CY1),
         (SEVEN, R_ST, "Tam [7 kez]!", CY1),
-        (R_ST, ONODA, "[7'sinde de] yaşadı", CY1),
+        (R_ST, VES, "[7'sinde de] yaşadı", CY1),
+        (VES, NOPARA, "[1972]. Uçağı [10 km] yüksekte patladı...", CY1),
+        (NOPARA, IMPACT, "...ve paraşütsüz [düştü]!", CY1),
+        (IMPACT, FOUNDV, "Karlı ağaçlara [çarptı]...", CY1),
+        (FOUNDV, V_ST, "Kurtarıcılar onu [enkazda] buldu", CY1),
+        (V_ST, ONODA, "Ve [YAŞADI]! Guinness rekoru", CY1),
         (ONODA, NOIDEA, "[1945]. Savaş bitti...", CY1),
         (NOIDEA, JUNGLE, "Ama Onoda'nın [haberi yok]", CY1),
         (JUNGLE, YEARS, "Ormanda savaşmaya [devam] ediyor...", CY1),
         (YEARS, SURR, "Tam [29 yıl]!", CY1),
-        (SURR, VES, "Komutanı gelince [teslim oldu]", CY1),
-        (VES, NOPARA, "[1972]. Uçağı [10 km] yüksekte patladı...", CY1),
-        (NOPARA, IMPACT, "...ve paraşütsüz [düştü]!", CY1),
-        (IMPACT, V_ST, "Karlı ağaçlara [çarptı]...", CY1),
-        (V_ST, END, "Ve [YAŞADI]! Guinness rekoru", CY1),
+        (SURR, END, "Komutanı gelince [teslim oldu]", CY1),
         (END, DUR, "Bence en aura [1]'dir.", 1150),
         (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
         (END + 0.5, DUR, "Bölüm 4 için [takip et]", 1330)]
 SFX = ([(0.0, 'farboom'), (0.0, 'wind'), (HIT, 'boom'), (HIT, 'crash'), (WATCH, 'tick'), (WATCH + 0.45, 'tick'), (WATCH + 0.9, 'tick'), (WATCH + 1.35, 'tick'),
         (ONWARD, 'boom'), (ONWARD, 'glare'), (TAKEN, 'chime'), (K_ST, 'boom'), (K_ST + 0.05, 'sparkle')] +
        [(s, 'boom') for s in STRIKES] + [(s, 'crash') for s in STRIKES] + [(R_ST, 'sparkle'),
-        (ONODA, 'whoosh'), (ONODA + 0.3, 'flutter'), (JUNGLE, 'wind'), (YEARS, 'chime'), (O_ST, 'chime'),
-        (VES, 'boom'), (VES, 'wind'), (NOPARA, 'whoosh'), (IMPACT, 'boom'), (IMPACT, 'crash'), (V_ST, 'boom'), (V_ST + 0.05, 'sparkle'),
+        (VES, 'boom'), (VES, 'wind'), (NOPARA, 'whoosh'), (IMPACT, 'boom'), (IMPACT, 'crash'), (FOUNDV, 'bell'), (V_ST, 'chime'), (V_ST + 0.05, 'sparkle'),
+        (ONODA, 'boom'), (ONODA + 0.3, 'flutter'), (JUNGLE, 'wind'), (YEARS, 'chime'), (O_ST, 'boom'), (O_ST + 0.05, 'sparkle'),
         (END, 'whoosh'), (SIG_T + 0.05, 'chime')])
 
 SKIN, SKIN_D, OUT, GOLD, CREAM, RED = A.SKIN, A.SKIN_D, A.OUT, A.GOLD, A.CREAM, A.RED
@@ -277,8 +278,9 @@ def s_vesna(t):
                 if 0 <= px < CW and 0 <= py < CH: cv2.circle(img, (px, py), 2, C.SNOW, -1)
         if u < 0.12:
             flash(img, C.SNOW, 0.6)
-        if u > 1.0:
+        if t >= FOUNDV:
             figure(img, 60, 236, 30, (150, 26, 30), 'cap', arms='down')
+            glow(img, 100, 216, 24, (255, 200, 130), 0.3)
         img = np.roll(img, shake(t, IMPACT, 0.5, 6), 1)
         return img
     cv2.circle(img, (140, 120), 14, (255, 214, 140), -1); glow(img, 140, 120, 40, (255, 200, 130), 0.3)
@@ -290,11 +292,20 @@ def s_vesna(t):
     return img
 
 
+def s_onoda(t):
+    """Onoda sahnesi 8,7 sn'ye sıkıştırıldı (ikinci drop): eski zaman çizelgesine eşlenir."""
+    told = float(np.interp(t, [ONODA, NOIDEA, JUNGLE, YEARS, SURR, END], [C.ONODA, C.NOIDEA, C.JUNGLE, C.YEARS, C.SURR, C.SURR + 2.15]))
+    img = C.s_onoda(min(told, C.O_ST - 0.01))
+    if t >= O_ST:
+        stamp(img, t, O_ST, col=CREAM, y=110)
+    return img
+
+
 def s_end(t):
     img = new(NIGHT + [(100, 60, 120), (220, 110, 120)], 230); stars(img, t, 200)
     img[230:] = (20, 16, 40)
     press_text(img, "SENCE?", 90, 40, 12, GOLD)
-    for i, (txt, col) in enumerate((("1 ATATÜRK", GOLD), ("2 SULLIVAN", CREAM), ("3 ONODA", CREAM), ("4 VESNA", CREAM))):
+    for i, (txt, col) in enumerate((("1 ATATÜRK", GOLD), ("2 SULLIVAN", CREAM), ("3 VESNA", CREAM), ("4 ONODA", CREAM))):
         if t - END > i * 0.12:
             press_text(img, txt, 90, 80 + i * 22, 9, col)
     return img
@@ -303,12 +314,12 @@ def s_end(t):
 def frame_at(t):
     if t < ROY:
         img = s_kemal(t)
-    elif t < ONODA:
-        img = s_roy(t)
     elif t < VES:
-        img = C.s_onoda(t)
-    elif t < END:
+        img = s_roy(t)
+    elif t < ONODA:
         img = s_vesna(t)
+    elif t < END:
+        img = s_onoda(t)
     else:
         img = s_end(t)
     img = pal8(img)
