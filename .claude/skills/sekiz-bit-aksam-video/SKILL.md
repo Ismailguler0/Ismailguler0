@@ -138,3 +138,13 @@ Kullanıcı "cızırtı, hışırtı kaldır" dediğinden beri her seste bu zinc
 ffmpeg -i kesik.wav -af "adeclick=w=55:o=75,adeclip,highpass=f=85,lowpass=f=11000,afftdn=nr=24:nf=-40:tn=1,afftdn=nr=10:nf=-46,agate=threshold=0.01:ratio=6:range=0.06:attack=4:release=140,deesser=i=0.4,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 44100 ses_islenmis.wav
 ```
 Sonuç (Lagari kaydı): konuşma aralarındaki gürültü -49 dB'den -80 dB'ye indi, konuşma seviyesi aynı kaldı. Temizlikten sonra faster-whisper ile kelimelerin kesilmediğini kontrol et.
+
+
+## "Tarihin En Aura Anları" serisi (seslendirmesiz, müzikli) – veriden çıkan kurallar
+Örnekler: `ornek_aura_anlari.py` (B1, 34.5B izlenme), `ornek_aura_anlari_2.py` (B2, 4B).
+- Zamanlama `aura.py`'deki gibi şarkı vuruşlarına oturur (Aura Farming 1:14.5: drop 4.0 sn, ara 22.4 sn, 2. drop 30.12 sn, ölçü 2.176 sn).
+- **İlk kare:** net, anlaşılır bir sahne + ters köşe cümlesi hemen ("Vuruldu... ama durmadı", "Bu adam İKİ atom bombasından kurtuldu"). Beyaz flaşla açma, yabancı isimle açma.
+- Kapak = ters köşe cümlesi (B1 kapağı: "VURULDU... / AMA DURMADI!").
+- Türk kahramanları (Ulubatlı, Barbaros, Seyit Onbaşı) paylaşım getiriyor; her bölümde en az biri olsun.
+- Son kart en fazla 2-3 sn: "Bence en aura N'dir. Peki sence hangisi?" + "Bölüm X için takip et".
+- Kullanıcı şarkıyı Instagram'dan ekler; müziksiz (efektli) versiyon asıl teslimdir. Müzikli versiyon yalnız kullanıcıya (repoya koyma).

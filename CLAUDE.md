@@ -61,6 +61,7 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - **Aura #2 (Yamaguchi/Jack/Ulubatlı/Barbaros): ~10 saatte 4.018 görüntüleme.** İlk 3 saatte 3 bine çıkıp düzleşti (Instagram ilk deneme kitlesinden ileri itmedi).
   İzleme eğrisi: ilk ~5 sn'de %40 kayıp (Bölüm 1'de %20-25), geçme oranı %30 (B1: %26). AMA paylaşım oranı %2,0 (B1: %0,7).
   Ders: video içeriği beğenildi, kanca zayıftı. Açılış beyaz flaş + yabancı isim + ters köşe 6. sn'de geldi. Bölüm 1'de ilk karede bilinen bir durum (adam kürsüde) ve kapak = ters köşe ("Vuruldu ama durmadı") vardı.
+  Kullanıcı kararı: Bölüm 2 silinmedi, yeniden kesilmeyecek ("4 bin de iyi"). Şarkı her bölümde Instagram'ın kendi müzik listesinden ekleniyor (doğrulandı).
   Kural: ilk karede net görüntü + ters köşe cümlesi HEMEN ("Bu adam İKİ atom bombasından kurtuldu"), flaşla açma; tanınan/Türk kahramanlar paylaşılıyor.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
