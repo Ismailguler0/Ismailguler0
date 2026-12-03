@@ -69,17 +69,36 @@ def pine(img, x, y, s=1.0):
 
 
 # ================================================================= 1) VESNA VULOVIĆ
-def fuselage(img, x, y, ang, s=1.0):
+def fuselage(img, x, y, ang, s=1.0, t=0.0, smoke=True):
+    """Yolcu uçağı (DC-9 tipi, yandan): gövde, kanat, kuyruk, arka motor; arkası kırık, dumanlı."""
     c, sn = math.cos(ang), math.sin(ang)
     def R(px, py): return (int(x + (px * c - py * sn) * s), int(y + (px * sn + py * c) * s))
-    body = np.array([R(-34, -10), R(30, -10), R(26, -4), R(34, 2), R(28, 10), R(-30, 10), R(-36, 4), R(-30, -2)])
-    cv2.fillPoly(img, [body], (246, 242, 232)); cv2.polylines(img, [body], True, OUT, 1)
-    cv2.line(img, R(-30, 4), R(28, 4), (60, 120, 160), 2)
-    for k in range(7):
-        p = R(-24 + k * 8, -3); cv2.rectangle(img, (p[0] - 1, p[1] - 1), (p[0] + 1, p[1] + 1), (60, 120, 160), -1)
-    p = R(-8, -3); cv2.circle(img, p, 2, SKIN, -1)                                        # pencerede Vesna
-    for k in range(3):
-        cv2.line(img, R(30, -8 + k * 6), R(37 + k, -6 + k * 6), (60, 64, 76), 1)          # yırtık uç
+    def P(pts): return np.array([R(a, b) for a, b in pts])
+    WH, BL, GR = (246, 242, 232), (60, 120, 160), (150, 156, 168)
+    if smoke:                                                                             # kırık arkadan duman + ateş
+        for k in range(7):
+            px, py = R(-40 - k * 8, -2 - k * 3)
+            cv2.circle(img, (px, py), int((2 + k * 1.4) * s), (100, 106, 118) if k > 1 else (255, 120, 40), -1)
+    far = P([(4, 2), (-14, 2), (-26, 16), (-18, 16)])                                     # uzak kanat
+    cv2.fillPoly(img, [far], GR); cv2.polylines(img, [far], True, OUT, 1)
+    body = P([(-36, -8), (24, -8), (34, -5), (40, 0), (34, 5), (24, 7), (-36, 7), (-38, 3), (-34, 0), (-39, -3)])
+    cv2.fillPoly(img, [body], WH); cv2.polylines(img, [body], True, OUT, 1)
+    cv2.line(img, R(-34, 2), R(36, 2), BL, max(1, int(2 * s)))                            # şerit
+    nose = P([(30, -6), (36, -4), (34, -2), (29, -3)])                                    # kokpit camı
+    cv2.fillPoly(img, [nose], (20, 16, 40))
+    for k in range(9):
+        p = R(-26 + k * 6, -3); cv2.rectangle(img, (p[0] - 1, p[1] - 1), (p[0], p[1]), BL, -1)
+    p = R(-8, -3); cv2.circle(img, p, max(1, int(1.4 * s)), SKIN, -1)                     # pencerede Vesna
+    fin = P([(-30, -8), (-36, -26), (-28, -26), (-20, -8)])                               # dikey kuyruk
+    cv2.fillPoly(img, [fin], BL); cv2.polylines(img, [fin], True, OUT, 1)
+    hst = P([(-34, -25), (-44, -28), (-24, -27)])                                          # T-kuyruk
+    cv2.fillPoly(img, [hst], BL)
+    eng = P([(-30, -11), (-16, -11), (-16, -6), (-30, -6)])                               # arka motor
+    cv2.fillPoly(img, [eng], GR); cv2.polylines(img, [eng], True, OUT, 1)
+    wing = P([(8, 4), (-6, 4), (-22, 20), (-12, 20)])                                     # yakın kanat
+    cv2.fillPoly(img, [wing], (210, 214, 222)); cv2.polylines(img, [wing], True, OUT, 1)
+    for k in range(4):                                                                    # kırık, yırtık arka uç
+        cv2.line(img, R(-36, -6 + k * 4), R(-41 - (k % 2) * 3, -5 + k * 4), (60, 64, 76), 1)
 
 
 def s_vesna(t):
@@ -97,7 +116,7 @@ def s_vesna(t):
             for k in range(9):
                 pine(img, 10 + k * 20, gy + 30 + (k % 3) * 6, 1.2)
         fy = 140 + int(6 * math.sin(t * 3))
-        fuselage(img, 90, fy, 0.3 * math.sin(t * 1.7) + t * 0.25, 1.7)
+        fuselage(img, 92, fy, 0.25 * math.sin(t * 1.7) + 0.35 + t * 0.12, 1.6, t)
         h = max(0, int(10160 * (1 - t / IMPACT)))
         press_text(img, f"{h} M", 90, 70, 16, RED if h < 3000 else CREAM)
         return img
@@ -108,7 +127,7 @@ def s_vesna(t):
         pine(img, 6 + k * 19, 214 + (k % 2) * 8, 1.4)
     u = t - IMPACT
     if t < RECORD:
-        fuselage(img, 100, 222, 0.5, 1.3)
+        fuselage(img, 100, 222, 0.35, 1.2, t, smoke=False)
         if u < 0.8:
             for k in range(20):                                                            # kar patlaması
                 a = k / 20 * 3.14; r = u * 70
