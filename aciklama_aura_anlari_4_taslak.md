@@ -1,4 +1,4 @@
-# EŞİK – Tarihin En Aura Anları #3 (8-bit, seslendirmesiz)
+# TASLAK – Bölüm 4 olarak kullanılacak (eski Bölüm 3: John Lee, Nene Hatun, Sully, Hezarfen). Kullanmadan önce yazılar #4 ve "Bölüm 5 için takip et" olarak güncellenecek.
 
 **Kapak:** `kapak_aura_anlari_3.jpg`: "3 KEZ ASTILAR... / 3'ÜNDE DE ÖLMEDİ!"
 **Video:** `esik_aura_anlari_3_muziksiz.mp4`. Şarkıyı (Aura Farming) Instagram'dan **1:14**'ten ekle.
