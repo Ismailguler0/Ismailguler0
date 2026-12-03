@@ -1,0 +1,345 @@
+"""EŞİK – Tarihin En Aura Anları #3. 8-bit, seslendirmesiz (Aura Farming 1:14.5, kullanıcı Instagram'dan ekler).
+Kurallar (B1/B2 verisi): ilk karede net sahne + ters köşe hemen, flaşla açma; Türk kahramanı; son kart 2.7 sn + takip çağrısı."""
+import math, sys, importlib.util
+import numpy as np, cv2
+sys.path.insert(0, '/home/user/Ismailguler0/.claude/skills/sekiz-bit-aksam-video/scripts')
+_sp = importlib.util.spec_from_file_location('aura2m', '/home/user/esik-araclar/aura/aura2.py')
+B = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B)
+A = B.A
+from pix8 import signature, captions
+from ymotor import CW, CH, BAY, pal8, glow, press_text, vgrad, flash, shake
+
+DUR, FPS, SIG_T = 41.5, 30, 39.3
+TWIST, DROP, FREE, LEGEND = 1.8, 3.99, 6.18, 8.35
+NENE, BABY, CHARGE, N_ST = 10.53, 12.7, 14.88, 17.06
+SULLY, DEAD, GLIDE, WINGS, ALL, S_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
+HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
+TRIES = (3.99, 4.81, 5.63)
+MUSIC = dict(style='yok')
+CY1, CY2 = A.CY1, A.CY2
+CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #3", 230),
+        (-0.2, TWIST, "Onu [3 kez] astılar...", CY1),
+        (TWIST, DROP, "...[3'ünde de] ölmedi!", CY1),
+        (DROP, FREE, "[1885]. Kapak bir türlü [açılmadı]", CY1),
+        (FREE, LEGEND, "Cezası değişti, [22 yıl] sonra serbest", CY1),
+        (LEGEND, NENE, "Adı: [asılamayan adam]", CY1),
+        (NENE, BABY, "[1877]. Erzurum. Tabya [düştü]!", CY1),
+        (BABY, CHARGE, "Genç bir anne... bebeği [evde]", CY1),
+        (CHARGE, N_ST, "[NENE HATUN] baltayla saldırıyor!", CY1),
+        (N_ST, SULLY, "Tabya [geri alındı]", CY1),
+        (SULLY, DEAD, "[2009]. New York. Kuşlar [motora] girdi!", CY1),
+        (DEAD, GLIDE, "İki motor da [durdu]...", CY1),
+        (GLIDE, WINGS, "Kaptan Sully uçağı [nehre] indiriyor", CY1),
+        (WINGS, ALL, "Yolcular [kanatlarda]...", CY1),
+        (ALL, HEZ, "[155 kişinin] 155'i de kurtuldu", CY1),
+        (HEZ, JUMP, "Anlatılır ki [Galata Kulesi]'nden...", CY1),
+        (JUMP, FLY, "Hezarfen Ahmet Çelebi [atlıyor]!", CY1),
+        (FLY, H_ST, "Boğaz'ı [uçarak] geçiyor!", CY1),
+        (H_ST, END, "...ve [Üsküdar]'a iniyor", CY1),
+        (END, DUR, "Bence en aura [2]'dir.", 1150),
+        (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
+        (END + 0.5, DUR, "Bölüm 4 için [takip et]", 1330)]
+SFX = ([(0.0, 'whoosh'), (TWIST, 'glare')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
+       [(FREE, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
+        (NENE, 'whoosh'), (NENE + 0.2, 'wind'), (BABY, 'bell'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
+        (SULLY, 'whoosh'), (SULLY + 0.6, 'crash'), (DEAD, 'wind'), (GLIDE, 'whoosh'), (24.0, 'crash'), (ALL, 'chime'), (S_ST, 'chime'),
+        (HEZ, 'boom'), (HEZ, 'wind'), (JUMP, 'whoosh'), (FLY, 'boom'), (FLY + 0.1, 'flutter'), (H_ST, 'boom'), (H_ST + 0.05, 'sparkle'),
+        (END, 'whoosh'), (SIG_T + 0.05, 'chime')])
+
+SKIN, SKIN_D, OUT, GOLD, CREAM, RED = A.SKIN, A.SKIN_D, A.OUT, A.GOLD, A.CREAM, A.RED
+DUSK, NIGHT = A.DUSK, A.NIGHT
+ss, new, stars, sea, figure = A.ss, A.new, A.stars, A.sea, A.figure
+stamp, man_up, flagpole = B.stamp, B.man_up, B.flagpole
+WOOD, WOOD_D = (150, 96, 70), (110, 70, 50)
+
+
+# ================================================================= 1) JOHN LEE
+def gallows(img, t, shake_x=0):
+    vgrad(img, [(60, 64, 76), (100, 106, 118), (150, 156, 168), (210, 214, 222)], 0, 200)
+    cv2.rectangle(img, (0, 120), (CW, 200), (110, 106, 100), -1)                          # hapishane duvarı
+    for y in range(120, 200, 8):
+        off = 0 if (y // 8) % 2 else 6
+        for x in range(off, CW, 12):
+            cv2.rectangle(img, (x, y), (x + 11, y + 7), (100, 106, 118), 1)
+    for x in (30, 150):
+        cv2.rectangle(img, (x, 132), (x + 8, 146), (20, 16, 40), -1)
+        for k in range(3): cv2.line(img, (x + 2 + k * 3, 132), (x + 2 + k * 3, 146), (100, 106, 118), 1)
+    sx = shake_x
+    cv2.rectangle(img, (34 + sx, 200), (146 + sx, 212), WOOD, -1); cv2.rectangle(img, (34 + sx, 200), (146 + sx, 212), OUT, 1)   # platform
+    cv2.rectangle(img, (76 + sx, 200), (104 + sx, 203), WOOD_D, -1)                       # kapak
+    cv2.line(img, (76 + sx, 200), (104 + sx, 200), OUT, 1)
+    for x in (40, 140):
+        cv2.line(img, (x + sx, 212), (x + sx, 250), WOOD_D, 3)
+    cv2.rectangle(img, (52 + sx, 86), (57 + sx, 200), WOOD, -1); cv2.rectangle(img, (52 + sx, 86), (57 + sx, 200), OUT, 1)       # direk
+    cv2.rectangle(img, (52 + sx, 86), (116 + sx, 91), WOOD, -1); cv2.rectangle(img, (52 + sx, 86), (116 + sx, 91), OUT, 1)       # kiriş
+    cv2.line(img, (57 + sx, 106), (72 + sx, 91), WOOD, 2)
+    img[212:] = (40, 28, 24)
+
+
+def john(img, x, yb, t, free=False):
+    figure(img, x, yb, 44, (246, 242, 232), None, must=True, arms='none', legs=(44, 40, 60))
+    k = 44 / 40; hy = int(yb - 44 + 5 * k)
+    cv2.ellipse(img, (x, hy - 4), (6, 3), 0, 180, 360, (70, 46, 34), -1)                 # saç
+    if not free:
+        cv2.line(img, (x, 91), (x, hy - 6), (200, 166, 106), 1)                           # ip
+        cv2.ellipse(img, (x, hy + 6), (4, 2), 0, 0, 360, (200, 166, 106), 1)
+    else:
+        for sx in (-1, 1):
+            cv2.line(img, (int(x + sx * 7 * k), hy + 8), (int(x + sx * 10 * k), hy - 4), (246, 242, 232), 2)
+
+
+def s_john(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < FREE:
+        sx = 0
+        for tr in TRIES:
+            sx += shake(t, tr, 0.35, 4)
+        gallows(img, t, sx)
+        john(img, 90 + sx, 200, t)
+        figure(img, 128 + sx, 200, 40, (20, 16, 40), 'cap', arms='none')                  # cellat
+        lx = 136 + sx
+        pulled = any(tr <= t < tr + 0.3 for tr in TRIES)
+        cv2.line(img, (lx, 200), (lx + (8 if pulled else 2), 176), (60, 64, 76), 2)
+        cv2.line(img, (128 + sx, 176), (lx + (8 if pulled else 2), 177), (20, 16, 40), 2)
+        for i in range(10):                                                               # kalabalık
+            hx = 8 + i * 18; hy = 262 + (i % 2) * 6
+            cv2.circle(img, (hx, hy), 6, (44, 40, 60), -1)
+            cv2.ellipse(img, (hx, hy + 16), (8, 11), 0, 180, 360, (44, 40, 60), -1)
+        img[270:] = (30, 22, 20)
+        if t < TWIST:
+            press_text(img, "x3", 150, 60, 16, RED)
+        n = sum(1 for tr in TRIES if t >= tr)
+        if n:
+            press_text(img, str(n), 30, 60, 24, RED if n < 3 else GOLD)
+        return img
+    img[:] = 0; vgrad(img, DUSK + [(250, 150, 110)], 0, 210); stars(img, t, 30)           # serbest
+    cv2.circle(img, (130, 190), 16, (255, 200, 130), -1); glow(img, 130, 190, 50, (255, 200, 130), 0.3)
+    cv2.rectangle(img, (0, 120), (70, 230), (110, 106, 100), -1)
+    cv2.rectangle(img, (40, 160), (66, 230), (40, 28, 24), -1)                            # açık kapı
+    img[230:] = (60, 88, 50)
+    u = t - FREE
+    x = int(70 + min(u, 2.0) * 22) if t < LEGEND else 120
+    john(img, x, 236, t, free=True)
+    if t < LEGEND:
+        press_text(img, "22 YIL", 90, 80, 12, CREAM)
+    else:
+        stamp(img, t, LEGEND)
+    return img
+
+
+# ================================================================= 2) NENE HATUN
+def mountains(img, t):
+    vgrad(img, [(10, 8, 20), (20, 16, 40), (36, 28, 66), (60, 42, 96)], 0, 220); stars(img, t, 140)
+    cv2.circle(img, (150, 50), 10, (230, 246, 250), -1); glow(img, 150, 50, 30, (200, 210, 240), 0.2)
+    cv2.fillPoly(img, [np.array([(0, 200), (50, 130), (90, 180), (140, 110), (CW, 170), (CW, 230), (0, 230)])], (60, 64, 76))
+    for p in ((50, 130), (140, 110)):
+        cv2.fillPoly(img, [np.array([(p[0] - 12, p[1] + 14), (p[0], p[1]), (p[0] + 12, p[1] + 14)])], (230, 246, 250))
+    img[230:] = (220, 224, 230)                                                           # kar
+
+
+def nene(img, x, yb, t, axe=True, run=False):
+    figure(img, x, yb, 46, (90, 16, 26), None, arms='none', legs=(90, 16, 26), ph=t * 12 if run else 0)
+    k = 46 / 40; hy = int(yb - 46 + 5 * k)
+    cv2.fillPoly(img, [np.array([(x - 9, yb - 18), (x + 9, yb - 18), (x + 12, yb), (x - 12, yb)])], (90, 16, 26))   # etek
+    cv2.ellipse(img, (x, hy - 1), (8, 8), 0, 180, 360, RED, -1)                           # yazma
+    cv2.fillPoly(img, [np.array([(x - 8, hy - 1), (x - 9, hy + 10), (x - 5, hy + 6)])], RED)
+    cv2.fillPoly(img, [np.array([(x + 8, hy - 1), (x + 9, hy + 10), (x + 5, hy + 6)])], RED)
+    if axe:
+        cv2.line(img, (x + 7, hy + 10), (x + 14, hy - 6), (90, 16, 26), 3)
+        cv2.line(img, (x + 14, hy + 2), (x + 20, hy - 18), WOOD, 2)
+        cv2.fillPoly(img, [np.array([(x + 18, hy - 18), (x + 26, hy - 20), (x + 25, hy - 10), (x + 19, hy - 12)])], (210, 214, 222))
+
+
+def tabya(img, flag=None, t=0):
+    cv2.fillPoly(img, [np.array([(100, 170), (170, 150), (CW, 150), (CW, 236), (90, 236)])], (110, 74, 52))
+    for x in range(110, CW, 12):
+        cv2.rectangle(img, (x, 152 + (x - 110) // 6 * 0), (x + 6, 160), (110, 74, 52), -1)
+    if flag == 'tr':
+        flagpole(img, 150, 150, t, 1.0)
+
+
+def s_nene(t):
+    img = np.zeros((CH, CW, 3), np.uint8); mountains(img, t)
+    if t < BABY:
+        tabya(img)
+        for k in range(5):                                                                # tabyada düşman
+            figure(img, 116 + k * 12, 156, 20, (60, 64, 76), 'cap', legs=(40, 40, 52))
+        cv2.circle(img, (140, 140), 4 + int(2 * math.sin(t * 12)), (255, 120, 40), -1); glow(img, 140, 140, 18, (255, 200, 130), 0.4)
+        return img
+    if t < CHARGE:
+        cv2.rectangle(img, (14, 170), (84, 240), (110, 74, 52), -1)                         # ev
+        cv2.fillPoly(img, [np.array([(8, 172), (90, 172), (49, 146)])], (70, 46, 34))
+        cv2.rectangle(img, (24, 194), (52, 222), (255, 200, 130), -1)                       # pencere: beşik
+        cv2.ellipse(img, (38, 216), (10, 5), 0, 0, 180, WOOD, -1)
+        cv2.circle(img, (38, 211), 3, SKIN, -1)
+        glow(img, 38, 208, 28, (255, 200, 130), 0.3)
+        nene(img, 110, 238, t, axe=t > BABY + 1.2)
+        tabya(img)
+        return img
+    u = t - CHARGE
+    tabya(img, 'tr' if t >= N_ST else None, t)
+    if t < N_ST:
+        x = int(40 + u * 28)
+        for k in range(5):                                                                # köylüler arkada
+            fx = x - 22 - k * 12
+            figure(img, fx, 240 - (k % 2) * 3, 30, [(110, 74, 52), (60, 64, 76), (120, 130, 70)][k % 3], 'fez' if k % 2 else None, ph=t * 12 + k)
+            cv2.line(img, (fx + 5, 222), (fx + 9, 204), WOOD, 1)
+        nene(img, x, 240, t, run=True)
+        for k in range(4):
+            figure(img, 132 + k * 12, 156 + int(u * 6), 20, (60, 64, 76), 'cap', legs=(40, 40, 52))
+        if u < 0.18:
+            flash(img, CREAM, 0.55 * (1 - u / 0.18))
+        img = np.roll(img, shake(t, CHARGE, 0.4, 5), 1)
+        return img
+    nene(img, 120, 152, t)
+    for k in range(4):
+        figure(img, 40 + k * 16, 240, 30, [(110, 74, 52), (60, 64, 76), (120, 130, 70)][k % 3], 'fez' if k % 2 else None, arms='none')
+    stamp(img, t, N_ST)
+    return img
+
+
+# ================================================================= 3) SULLY
+def plane(img, x, y, ang=0.0, s=1.0, smoke=False, t=0):
+    c, sn = math.cos(ang), math.sin(ang)
+    def R(px, py): return (int(x + (px * c - py * sn) * s), int(y + (px * sn + py * c) * s))
+    body = np.array([R(-40, -5), R(30, -5), R(42, 0), R(30, 5), R(-36, 5), R(-44, -2)])
+    cv2.fillPoly(img, [body], (246, 242, 232)); cv2.polylines(img, [body], True, OUT, 1)
+    cv2.fillPoly(img, [np.array([R(-38, -5), R(-46, -18), R(-40, -18), R(-30, -5)])], (60, 120, 160))   # kuyruk
+    cv2.fillPoly(img, [np.array([R(-6, 2), R(14, 2), R(-2, 14), R(-10, 14)])], (210, 214, 222))           # kanat
+    cv2.ellipse(img, R(2, 9), (int(6 * s), int(3 * s)), math.degrees(ang), 0, 360, (100, 106, 118), -1)  # motor
+    cv2.line(img, R(-30, 0), R(26, 0), (60, 120, 160), 1)
+    for k in range(10):
+        img[min(CH - 1, max(0, R(-28 + k * 5, -2)[1])), min(CW - 1, max(0, R(-28 + k * 5, -2)[0]))] = (20, 16, 40)
+    if smoke:
+        for k in range(6):
+            px, py = R(-10 - k * 9, 10 + k * 2)
+            cv2.circle(img, (px, py - int(k * 1.5)), 2 + k, (100, 106, 118), -1)
+            if k < 2: cv2.circle(img, R(2, 9), 3, (255, 120, 40), -1)
+
+
+def skyline(img, base, col=(60, 64, 76)):
+    rng = np.random.default_rng(9); x = 0
+    while x < CW:
+        w = int(rng.uniform(8, 18)); h = int(rng.uniform(16, 60))
+        cv2.rectangle(img, (x, base - h), (x + w, base), col, -1)
+        for wy in range(base - h + 4, base - 2, 6):
+            for wx in range(x + 2, x + w - 2, 4):
+                if rng.random() < 0.3: img[wy, wx] = (255, 214, 60)
+        x += w + 1
+
+
+def s_sully(t):
+    img = new([(60, 120, 160), (120, 180, 210), (150, 156, 168), (210, 214, 222)], 210)
+    skyline(img, 210)
+    sea(img, 210, t, (60, 90, 120), (30, 50, 84), (210, 214, 222))
+    if t < GLIDE:
+        u = t - SULLY
+        x = int(40 + u * 12); y = int(120 - u * 4 if t < DEAD else 108 + (t - DEAD) * 4)
+        plane(img, x, y, -0.08 if t < DEAD else 0.06, 1.2, smoke=t > SULLY + 0.6, t=t)
+        if t < SULLY + 0.8:                                                                # kuş sürüsü
+            for k in range(9):
+                bx = int(150 - u * 120 + (k % 3) * 8); by = int(100 + (k // 3) * 7 + 3 * math.sin(t * 20 + k))
+                cv2.line(img, (bx - 2, by), (bx, by + 2), OUT, 1); cv2.line(img, (bx, by + 2), (bx + 2, by), OUT, 1)
+        if t >= DEAD:
+            press_text(img, "0 MOTOR", 90, 70, 10, RED)
+        return img
+    if t < WINGS:
+        e = ss((t - GLIDE) / (WINGS - GLIDE - 0.4))
+        x = int(30 + e * 70); y = int(150 + e * 64)
+        plane(img, x, y, 0.12 * (1 - e), 1.2)
+        if e >= 0.98:
+            for k in range(10):
+                a = k * 0.6; cv2.circle(img, (int(x + 10 + math.cos(a) * 26), int(216 - abs(math.sin(a)) * 10)), 2, (230, 246, 250), -1)
+        return img
+    plane(img, 100, 216, 0.0, 1.2)
+    for k in range(8):                                                                     # kanatta yolcular
+        figure(img, 86 + k * 4, 228 + (k % 2), 10, [(150, 26, 30), (60, 64, 76), (120, 130, 70), (44, 40, 60)][k % 4], arms='none')
+    for k, fx in enumerate((20, 160)):                                                     # feribotlar
+        bx = int(fx + (1 - 2 * k) * (t - WINGS) * 6)
+        cv2.rectangle(img, (bx - 14, 226), (bx + 14, 234), (246, 242, 232), -1); cv2.rectangle(img, (bx - 8, 218), (bx + 8, 226), (255, 200, 130), -1)
+    if t >= ALL:
+        press_text(img, "155/155", 90, 90, 12, CREAM)
+    if t >= S_ST:
+        stamp(img, t, S_ST, col=CREAM, y=60)
+    return img
+
+
+# ================================================================= 4) HEZARFEN
+def bosphorus(img, t):
+    vgrad(img, [(60, 26, 50), (130, 44, 60), (220, 90, 70), (250, 150, 90), (255, 196, 120)], 0, 200)
+    cv2.circle(img, (110, 190), 14, (255, 214, 140), -1); glow(img, 110, 190, 50, (255, 200, 130), 0.3)
+    sea(img, 200, t, (60, 90, 120), (20, 30, 54), (255, 200, 130))
+    cv2.fillPoly(img, [np.array([(0, 150), (40, 160), (52, 200), (0, 200)])], (60, 42, 96))           # Galata yakası
+    cv2.rectangle(img, (14, 60), (32, 200), (150, 140, 120), -1); cv2.rectangle(img, (14, 60), (32, 200), OUT, 1)   # kule
+    for y in range(80, 196, 14):
+        cv2.rectangle(img, (20, y), (25, y + 6), (20, 16, 40), -1)
+    cv2.rectangle(img, (11, 56), (35, 62), (170, 160, 140), -1)
+    cv2.fillPoly(img, [np.array([(12, 56), (34, 56), (23, 32)])], (60, 64, 76))                       # külah
+    cv2.fillPoly(img, [np.array([(150, 196), (CW, 186), (CW, 204), (140, 204)])], (60, 42, 96))      # Üsküdar
+    for mx, w in ((160, 10), (172, 7)):
+        cv2.ellipse(img, (mx, 190), (w, w - 2), 0, 180, 360, (100, 60, 120), -1)
+    for mx in (150, 180):
+        cv2.line(img, (mx, 196), (mx, 172), (100, 60, 120), 2)
+        cv2.fillPoly(img, [np.array([(mx - 2, 172), (mx + 2, 172), (mx, 166)])], (100, 60, 120))
+
+
+def hezarfen(img, x, y, t, spread=1.0, flap=0.0):
+    w = int(26 * spread); f = int(4 * math.sin(flap))
+    cv2.fillPoly(img, [np.array([(x, y - 14), (x - w, y - 22 + f), (x - w + 6, y - 10), (x, y - 8)])], (246, 242, 232))
+    cv2.fillPoly(img, [np.array([(x, y - 14), (x + w, y - 22 + f), (x + w - 6, y - 10), (x, y - 8)])], (246, 242, 232))
+    cv2.line(img, (x - w, y - 22 + f), (x + w, y - 22 + f), WOOD_D, 1)
+    figure(img, x, y, 26, (60, 120, 160), None, arms='none', legs=(110, 70, 50))
+    cv2.ellipse(img, (x, y - 24), (4, 3), 0, 180, 360, (246, 242, 232), -1)               # sarık
+
+
+def s_hez(t):
+    img = np.zeros((CH, CW, 3), np.uint8); bosphorus(img, t)
+    if t < JUMP:
+        hezarfen(img, 23, 56, t, 0.6)
+        return img
+    if t < H_ST:
+        u = (t - JUMP) / (H_ST - JUMP)
+        x = int(23 + u * 140); y = int(56 + u * 120 - 26 * math.sin(u * math.pi))
+        hezarfen(img, x, y, t, 1.0, t * 10)
+        if t >= FLY and t < FLY + 0.15:
+            flash(img, CREAM, 0.4)
+        for k in range(6):                                                                 # izleyen kalabalık (kıyı)
+            figure(img, 4 + k * 7, 160, 12, [(150, 26, 30), (60, 64, 76)][k % 2], 'fez' if k % 2 else None, arms='none')
+        return img
+    hezarfen(img, 165, 186, t, 0.7)
+    for k in range(5):
+        man_up(img, 190 + k * 0, 186, 12, (150, 26, 30), 'fez') if False else figure(img, 176 + k * 8, 190, 12, [(150, 26, 30), (60, 64, 76), (120, 130, 70)][k % 3], 'fez', arms='none')
+    stamp(img, t, H_ST)
+    return img
+
+
+# ================================================================= SON
+def s_end(t):
+    img = new(NIGHT + [(100, 60, 120), (220, 110, 120)], 230); stars(img, t, 200)
+    img[230:] = (20, 16, 40)
+    press_text(img, "SENCE?", 90, 40, 12, GOLD)
+    for i, (txt, col) in enumerate((("1 JOHN LEE", CREAM), ("2 NENE HATUN", GOLD), ("3 SULLY", CREAM), ("4 HEZARFEN", CREAM))):
+        if t - END > i * 0.12:
+            press_text(img, txt, 90, 80 + i * 22, 9, col)
+    return img
+
+
+def frame_at(t):
+    if t < NENE:
+        img = s_john(t)
+    elif t < SULLY:
+        img = s_nene(t)
+    elif t < HEZ:
+        img = s_sully(t)
+    elif t < END:
+        img = s_hez(t)
+    else:
+        img = s_end(t)
+    img = pal8(img)
+    fr = np.ascontiguousarray(cv2.resize(img, (1080, 1920), interpolation=cv2.INTER_NEAREST))
+    if t > SIG_T - 0.3:
+        k = min(1.0, (t - SIG_T + 0.3) / 0.6); yy = np.arange(1920)[:, None, None]
+        fr[:] = (fr * (1 - 0.55 * k * np.clip((yy - 1250) / 300, 0, 1))).astype(np.uint8)
+    captions(fr, t, CAPS)
+    signature(fr, t, SIG_T)
+    return fr
