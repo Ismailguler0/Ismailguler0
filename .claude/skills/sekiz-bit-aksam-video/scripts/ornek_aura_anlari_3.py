@@ -14,7 +14,7 @@ TWIST, DROP, FREE, LEGEND = 1.8, 3.99, 6.18, 8.35
 NENE, BABY, CHARGE, N_ST = 10.53, 12.7, 14.88, 17.06
 SULLY, DEAD, GLIDE, WINGS, ALL, S_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
 HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
-TRIES = (3.99, 4.81, 5.63)
+TRIES = (0.25, 0.85, 1.45)
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
 CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #3", 230),
@@ -55,12 +55,19 @@ WOOD, WOOD_D = (150, 96, 70), (110, 70, 50)
 
 # ================================================================= 1) JOHN LEE
 def gallows(img, t, shake_x=0):
-    vgrad(img, [(60, 64, 76), (100, 106, 118), (150, 156, 168), (210, 214, 222)], 0, 200)
-    cv2.rectangle(img, (0, 120), (CW, 200), (110, 106, 100), -1)                          # hapishane duvarı
+    vgrad(img, [(10, 8, 20), (36, 28, 66), (100, 60, 120), (160, 80, 130), (220, 110, 120)], 0, 200)   # fırtınalı akşam
+    for k in range(3):
+        cv2.ellipse(img, (int((k * 70 + t * 6) % 260) - 40, 40 + k * 22), (40, 4), 0, 0, 360, (60, 42, 96), -1)
+    cv2.rectangle(img, (0, 120), (CW, 200), (70, 64, 70), -1)                             # hapishane duvarı
     for y in range(120, 200, 8):
         off = 0 if (y // 8) % 2 else 6
         for x in range(off, CW, 12):
-            cv2.rectangle(img, (x, y), (x + 11, y + 7), (100, 106, 118), 1)
+            cv2.rectangle(img, (x, y), (x + 11, y + 7), (60, 54, 62), 1)
+    for tx in (20, 46, 118, 166):                                                         # meşaleler
+        cv2.line(img, (tx, 150), (tx, 162), (70, 46, 34), 2)
+        fl = 2 + int(2 * math.sin(t * 17 + tx))
+        cv2.circle(img, (tx, 147), 3 + fl // 2, (255, 120, 40), -1); cv2.circle(img, (tx, 147), 2, (255, 214, 60), -1)
+        glow(img, tx, 150, 36, (255, 160, 80), 0.35)
     for x in (30, 150):
         cv2.rectangle(img, (x, 132), (x + 8, 146), (20, 16, 40), -1)
         for k in range(3): cv2.line(img, (x + 2 + k * 3, 132), (x + 2 + k * 3, 146), (100, 106, 118), 1)
@@ -105,12 +112,28 @@ def s_john(t):
             hx = 8 + i * 18; hy = 262 + (i % 2) * 6
             cv2.circle(img, (hx, hy), 6, (44, 40, 60), -1)
             cv2.ellipse(img, (hx, hy + 16), (8, 11), 0, 180, 360, (44, 40, 60), -1)
+            if t >= DROP and i % 2 == 0:                                                  # şaşkın kalabalık: eller havada
+                cv2.line(img, (hx - 6, hy + 8), (hx - 9, hy - 8 - int(2 * abs(math.sin(t * 8 + i)))), (44, 40, 60), 2)
+                cv2.line(img, (hx + 6, hy + 8), (hx + 9, hy - 8 - int(2 * abs(math.sin(t * 8 + i + 1)))), (44, 40, 60), 2)
         img[270:] = (30, 22, 20)
-        if t < TWIST:
-            press_text(img, "x3", 150, 60, 16, RED)
         n = sum(1 for tr in TRIES if t >= tr)
+        if t < DROP:                                                                      # YAKIN ÇEKİM (2x): ilk saniyeden aksiyon
+            if t >= TWIST:                                                                # aura ışınları
+                for j in range(14):
+                    a = j / 14 * 6.28 + t * 0.8; r0, r1 = 26, 34 + 6 * math.sin(t * 6 + j)
+                    cv2.line(img, (int(90 + math.cos(a) * r0), int(170 + math.sin(a) * r0)), (int(90 + math.cos(a) * r1), int(170 + math.sin(a) * r1)), (255, 214, 60), 1)
+            z = 1.0 + 0.04 * t
+            cw, ch = int(90 / z), int(160 / z)
+            x0, y0 = 95 - cw // 2, 182 - ch // 2
+            crop = img[y0:y0 + ch, x0:x0 + cw]
+            img = cv2.resize(crop, (CW, CH), interpolation=cv2.INTER_NEAREST)
+            for tr in TRIES:                                                              # her çekişte kırmızı çerçeve vuruşu
+                if tr <= t < tr + 0.12:
+                    img[:6] = RED; img[-6:] = RED; img[:, :6] = RED; img[:, -6:] = RED
         if n:
-            press_text(img, str(n), 30, 60, 24, RED if n < 3 else GOLD)
+            press_text(img, str(n), 90, 70, 40, RED if n < 3 else GOLD)
+        if t >= DROP:
+            press_text(img, "x3", 150, 60, 16, GOLD)
         return img
     img[:] = 0; vgrad(img, DUSK + [(250, 150, 110)], 0, 210); stars(img, t, 30)           # serbest
     cv2.circle(img, (130, 190), 16, (255, 200, 130), -1); glow(img, 130, 190, 50, (255, 200, 130), 0.3)
