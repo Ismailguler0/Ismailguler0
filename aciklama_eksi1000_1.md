@@ -5,10 +5,12 @@
 
 ## Kanca kontrolü
 - **Kapak:** ters köşe + sonuç ("Makineli tüfekle... kuşlara yenildiler!")
-- **0 sn:** ciddi asker, makineli tüfek, karşıda emular. "1932. Avustralya ordusu..."
-- **1 sn:** ters köşe: "...kuşlara savaş açıyor!" (Bölüm 1 kuralı)
-- **4 sn (drop):** "10.000" mermi; **8,35 sn:** kırmızı "AURA -1000" + ekran çatlağı
-- **16 sn:** tavşanlar Napolyon'a saldırıyor, kırmızı flaş + sarsıntı
+- **0 sn:** "AVUSTRALYA ORDUSU" etiketli makineli tüfekli asker, karşıda "EMULAR". "1932. Avustralya ordusu..."
+- **1 sn:** ters köşe: "...kuşlara savaş açıyor!" + dev emular yakın planda, "DÜŞMAN: EMU" (Bölüm 1 kuralı)
+- **4 sn (drop):** "10.000 MERMİ / İSABET: 0"; **6,9 sn:** güneş gözlüklü emu; **8,35 sn:** skor tabelası "EMU 1 – 0 ORDU" + kırmızı "AURA -1000" + ekran çatlağı, ardından ağlayan asker
+- **16 sn:** tavşanlar Napolyon'a atlıyor, kırmızı flaş, çığlık atan Napolyon yakın planı + sarsıntı
+- **25 sn:** iki grup birbirine giriyor, ikisinin üstünde de "AVUSTURYA" ("İKİSİ DE AYNI ORDU"); **27,4 sn:** kafası karışık asker + "0 TÜRK"
+- **34,5 sn:** haritada kırmızı ok Maginot'nun etrafından dolaşıp Paris'e iniyor; **36,65 sn:** gözleri kayan Fransız asker + "6 HAFTA"
 - **Son kart:** "Sence en çok aura kaybeden hangisi? 1-2-3-4"
 
 ## Sahneler
