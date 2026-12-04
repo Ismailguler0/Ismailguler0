@@ -15,6 +15,7 @@ NENE, BABY, CHARGE, N_ST = 10.53, 12.7, 14.88, 17.06
 SULLY, DEAD, GLIDE, WINGS, ALL, S_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
 HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
 TRIES = (0.25, 0.85, 1.45)
+MEME0, MEME_END = 1.85, 3.1                                                            # 'giga chad' yakın plan
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
 CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
@@ -39,7 +40,7 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (END, DUR, "Bence en aura [2]'dir.", 1150),
         (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
         (END + 0.5, DUR, "Bölüm 5 için [takip et]", 1330)]
-SFX = ([(0.0, 'whoosh'), (TWIST, 'glare')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
+SFX = ([(0.0, 'whoosh'), (TWIST, 'glare'), (TWIST + 0.05, 'whoosh'), (MEME_END, 'whoosh')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
        [(FREE, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
         (NENE, 'farboom'), (NENE + 0.2, 'rumble'), (BABY, 'wind'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (CHARGE + 0.4, 'crash'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
         (SULLY, 'whoosh'), (SULLY + 0.6, 'crash'), (DEAD, 'wind'), (GLIDE, 'whoosh'), (24.0, 'crash'), (ALL, 'chime'), (S_ST, 'chime'),
@@ -95,8 +96,60 @@ def john(img, x, yb, t, free=False):
             cv2.line(img, (int(x + sx * 7 * k), hy + 8), (int(x + sx * 10 * k), hy - 4), (246, 242, 232), 2)
 
 
+def meme_face(t):
+    """Yakın plan: John Lee'nin 'giga chad' ifadesi (bir kaş yukarı, bir kaş çatık, bir göz kısık, büzük dudak)."""
+    img = np.zeros((CH, CW, 3), np.uint8)
+    gallows(img, t, 0)
+    john(img, 90, 200, t)
+    figure(img, 128, 200, 40, (20, 16, 40), 'cap', arms='none')
+    u = t - MEME0
+    z = 3.2 if u > 0.12 else 1.0 + 2.2 * (u / 0.12)                                            # anlık yaklaşma
+    cw, ch = int(CW / z), int(CH / z)
+    crop = img[158 - ch // 2:158 - ch // 2 + ch, 90 - cw // 2:90 - cw // 2 + cw]
+    img = cv2.resize(crop, (CW, CH), interpolation=cv2.INTER_NEAREST)
+    if u < 0.12:
+        return img
+    g = img.mean(-1, keepdims=True)                                                             # siyah-beyaz, karanlık arka plan
+    img[:] = (np.repeat(g, 3, -1) * 0.45).astype(np.uint8)
+    for jj in range(18):                                                                        # altın aura ışınları
+        a = jj / 18 * 6.28 + t * 0.7; r0, r1 = 58, 80 + 8 * math.sin(t * 6 + jj)
+        cv2.line(img, (int(90 + math.cos(a) * r0), int(132 + math.sin(a) * r0)), (int(90 + math.cos(a) * r1), int(132 + math.sin(a) * r1)), GOLD, 2)
+    x, y = 90, 132
+    L1, L2, M, D1, D2 = (246, 242, 232), (210, 214, 222), (150, 156, 168), (100, 106, 118), (44, 40, 60)
+    cv2.fillPoly(img, [np.array([(x - 22, y + 40), (x + 22, y + 40), (x + 28, y + 76), (x - 28, y + 76)])], M)          # kalın boyun
+    cv2.fillPoly(img, [np.array([(x + 4, y + 40), (x + 22, y + 40), (x + 28, y + 76), (x + 6, y + 76)])], D1)
+    cv2.fillPoly(img, [np.array([(x - 70, CH), (x - 60, y + 76), (x + 60, y + 76), (x + 70, CH)])], L1)               # beyaz gömlek
+    cv2.fillPoly(img, [np.array([(x + 10, y + 76), (x + 60, y + 76), (x + 70, CH), (x + 14, CH)])], L2)
+    cv2.ellipse(img, (x, y + 62), (22, 7), 0, 0, 360, (200, 166, 106), 3); cv2.line(img, (x, y + 55), (x + 2, 0), (200, 166, 106), 3)   # ilmek + ip
+    head = np.array([(x - 27, y - 36), (x + 27, y - 36), (x + 31, y - 10), (x + 33, y + 6), (x + 30, y + 30),
+                     (x + 13, y + 50), (x - 13, y + 50), (x - 30, y + 30), (x - 33, y + 6), (x - 31, y - 10)])          # köşeli kafa, kare çene
+    cv2.fillPoly(img, [head], L2)
+    cv2.fillPoly(img, [np.array([(x + 2, y - 36), (x + 27, y - 36), (x + 31, y - 10), (x + 33, y + 6), (x + 30, y + 30),
+                                 (x + 13, y + 50), (x + 2, y + 50), (x + 6, y + 20), (x + 4, y)])], M)                 # sağ yarı gölgede (yandan sert ışık)
+    cv2.ellipse(img, (x - 34, y + 2), (5, 9), 0, 0, 360, M, -1); cv2.ellipse(img, (x + 34, y + 2), (5, 9), 0, 0, 360, D1, -1)   # kulaklar
+    cv2.line(img, (x - 30, y + 10), (x - 18, y + 24), M, 2); cv2.line(img, (x + 30, y + 10), (x + 18, y + 24), D2, 2)              # elmacık altı ince gölge
+    cv2.fillPoly(img, [np.array([(x - 30, y + 30), (x - 13, y + 50), (x + 13, y + 50), (x + 30, y + 30), (x + 14, y + 47), (x - 14, y + 47)])], D1)   # çene altı
+    cv2.line(img, (x - 1, y + 43), (x - 1, y + 49), D1, 2)                                      # çene gamzesi
+    cv2.fillPoly(img, [np.array([(x - 29, y - 30), (x - 20, y - 50), (x + 10, y - 54), (x + 30, y - 44), (x + 30, y - 26), (x + 12, y - 38), (x - 14, y - 36)])], D2)   # geriye taranmış saç
+    for k in range(5):
+        cv2.line(img, (x - 18 + k * 9, y - 48 + k), (x - 4 + k * 9, y - 40 + k), (70, 64, 80), 1)
+    cv2.line(img, (x - 26, y - 14), (x - 14, y - 22), D2, 4); cv2.line(img, (x - 14, y - 22), (x - 4, y - 18), D2, 4)    # sol kaş: kalkık
+    cv2.line(img, (x + 4, y - 13), (x + 25, y - 14), D2, 4)                                     # sağ kaş: düz, alçak
+    cv2.ellipse(img, (x - 15, y - 7), (10, 5), 0, 0, 360, D1, -1); cv2.ellipse(img, (x + 15, y - 7), (10, 5), 0, 0, 360, D2, -1)   # derin göz çukurları
+    cv2.line(img, (x - 21, y - 8), (x - 9, y - 8), L1, 1); img[y - 8, x - 14] = (20, 16, 30)      # kısık bakış
+    cv2.line(img, (x + 9, y - 7), (x + 21, y - 7), D1, 1); img[y - 7, x + 14] = (20, 16, 30)
+    cv2.line(img, (x, y - 4), (x - 2, y + 16), M, 2); cv2.fillPoly(img, [np.array([(x, y - 2), (x + 6, y + 16), (x - 2, y + 18)])], D1)   # keskin burun
+    cv2.line(img, (x - 8, y + 21), (x + 10, y + 21), D2, 2)                                     # kısa bıyık
+    cv2.line(img, (x - 9, y + 30), (x + 6, y + 30), D2, 2); cv2.line(img, (x + 6, y + 30), (x + 12, y + 27), D2, 2)      # tek taraflı yarım gülümseme
+    cv2.line(img, (x - 6, y + 33), (x + 6, y + 33), M, 1)
+    cv2.polylines(img, [np.array([(x - 31, y - 10), (x - 33, y + 6), (x - 30, y + 30), (x - 13, y + 50)])], False, L1, 2)     # sol kenar ışığı (havalı)
+    return img
+
+
 def s_john(t):
     img = np.zeros((CH, CW, 3), np.uint8)
+    if MEME0 <= t < MEME_END:
+        return meme_face(t)
     if t < FREE:
         sx = 0
         for tr in TRIES:
