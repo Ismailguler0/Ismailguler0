@@ -290,41 +290,115 @@ def s_nene(t):
 
 # ================================================================= 2b) ŞAHİN BEY (Antep, 1920) – saygılı, dimdik
 def pass_bg(img, t):
-    vgrad(img, [(40, 18, 30), (110, 44, 50), (220, 110, 80), (250, 160, 100)], 0, 200)
-    cv2.circle(img, (40, 180), 16, (255, 214, 140), -1); glow(img, 40, 180, 50, (255, 200, 130), 0.3)
-    cv2.fillPoly(img, [np.array([(0, 200), (40, 150), (80, 180), (120, 140), (CW, 170), (CW, 230), (0, 230)])], (110, 74, 60))   # tepeler
-    img[220:] = (140, 100, 70)
-    cv2.fillPoly(img, [np.array([(0, 236), (CW, 226), (CW, 246), (0, 258)])], (180, 140, 100))                          # yol
-    cv2.fillPoly(img, [np.array([(120, 150), (150, 120), (CW, 130), (CW, CH), (128, CH), (136, 240)])], (90, 60, 50))   # sağda kayalık geçit
-    for k in range(6):
-        cv2.line(img, (140 + k * 7, 150 + k * 9), (CW, 160 + k * 12), (70, 46, 40), 1)
+    """Antep, gün batımı: tepeler, fıstık ağaçları, taş kemerli köprü ve dere, toz ve duman."""
+    vgrad(img, [(40, 18, 30), (110, 44, 50), (220, 110, 80), (250, 160, 100), (255, 200, 130)], 0, 196)
+    cv2.circle(img, (34, 176), 18, (255, 214, 140), -1); glow(img, 34, 176, 60, (255, 200, 130), 0.35)
+    cv2.fillPoly(img, [np.array([(0, 186), (30, 160), (70, 176), (110, 150), (CW, 168), (CW, 214), (0, 214)])], (150, 96, 70))   # uzak tepeler
+    cv2.fillPoly(img, [np.array([(0, 200), (50, 180), (100, 196), (CW, 184), (CW, 222), (0, 222)])], (120, 80, 60))
+    rng = np.random.default_rng(11)
+    for k in range(14):                                                                   # fıstık ağaçları
+        tx = int(rng.uniform(4, 120)); ty = int(190 + rng.uniform(0, 20))
+        cv2.line(img, (tx, ty), (tx, ty + 5), (70, 46, 34), 1)
+        cv2.circle(img, (tx, ty - 1), 3 + k % 2, (80, 88, 50), -1); cv2.circle(img, (tx - 1, ty - 2), 1, (120, 130, 70), -1)
+    img[218:] = (150, 110, 76)
+    cv2.fillPoly(img, [np.array([(0, 262), (CW, 252), (CW, 268), (0, 280)])], (60, 90, 120))                        # dere
+    for k in range(10):
+        x = int((k * 23 + t * 12) % CW); cv2.line(img, (x, 266 - k % 3), (x + 5, 266 - k % 3), (150, 180, 210), 1)
+    for k in range(4):                                                                    # taş kemerli köprü
+        bx = 10 + k * 26
+        cv2.rectangle(img, (bx, 244), (bx + 26, 264), (176, 150, 120), -1)
+        cv2.ellipse(img, (bx + 13, 264), (9, 12), 0, 180, 360, (40, 46, 60), -1)
+        for yy in range(246, 262, 5):
+            cv2.line(img, (bx, yy), (bx + 26, yy), (150, 126, 100), 1)
+    cv2.rectangle(img, (6, 240), (114, 244), (200, 176, 140), -1)
+    cv2.fillPoly(img, [np.array([(0, 232), (CW, 222), (CW, 240), (0, 248)])], (196, 156, 112))                      # yol
+    cv2.fillPoly(img, [np.array([(118, 152), (148, 118), (CW, 126), (CW, CH), (126, CH), (134, 238)])], (100, 66, 52))   # sağda kayalık geçit
+    for k in range(7):
+        cv2.line(img, (138 + k * 6, 150 + k * 9), (CW, 158 + k * 12), (76, 50, 42), 1)
+    for k in range(5):                                                                    # kum torbası siper
+        cv2.ellipse(img, (140 + k * 9, 156 + k * 6), (6, 3), 0, 0, 360, (200, 176, 130), -1)
+        cv2.ellipse(img, (140 + k * 9, 156 + k * 6), (6, 3), 0, 0, 360, (110, 84, 56), 1)
+    m = (np.arange(CH)[:, None] > 200) & (np.arange(CH)[:, None] < 236) & (BAY < 0.18)     # toz pusu
+    img[m] = (img[m] * 0.6 + np.array((230, 200, 150)) * 0.4).astype(np.uint8)
 
 
 def column(img, t, x0, stop=False):
-    for k in range(22):                                                                   # yürüyen kalabalık ordu (iki sıra, soldan)
+    """Kalabalık ordu: iki sıra piyade, atlı subay, top arabası, arkalarında toz bulutu."""
+    for k in range(5):                                                                    # toz bulutu
+        cx = int(x0 - 120 + k * 16 + 4 * math.sin(t * 2 + k)); cy = 216 - (k % 2) * 4
+        mm = np.zeros((CH, CW), np.uint8); cv2.ellipse(mm, (cx, cy), (14, 7), 0, 0, 360, 1, -1)
+        mm = (mm > 0) & (BAY < 0.5)
+        img[mm] = (img[mm] * 0.4 + np.array((220, 190, 140)) * 0.6).astype(np.uint8)
+    for k in range(22):
         row = k % 2; x = int(x0 + (k // 2) * 10 - 100 - (0 if stop else (t * 6) % 10)) + row * 5; y = 226 + row * 12
         if x < -10 or x > 118: continue
-        figure(img, x, y, 22, (60, 80, 120), 'cap', legs=(40, 50, 80), ph=0 if stop else t * 10 + k)
-        cv2.line(img, (x + 4, y - 18), (x + 8, y - 28), (150, 156, 168), 1)
-    cx = int(x0 - 30)                                                                     # top arabası
-    cv2.rectangle(img, (cx - 12, 232), (cx + 6, 238), (60, 64, 76), -1); cv2.line(img, (cx + 4, 233), (cx + 18, 228), (44, 40, 60), 3)
-    cv2.circle(img, (cx - 6, 242), 4, (70, 46, 34), -1)
+        figure(img, x, y, 22, (50, 70, 120), 'cap', legs=(150, 26, 30), ph=0 if stop else t * 10 + k)   # mavi ceket, kırmızı pantolon
+        cv2.line(img, (x + 4, y - 18), (x + 8, y - 28), (200, 204, 212), 1)
+    hx = int(x0 - 6)                                                                      # atlı subay
+    if -20 < hx < 118:
+        cv2.ellipse(img, (hx, 222), (10, 5), 0, 0, 360, (70, 46, 34), -1)
+        cv2.line(img, (hx + 8, 220), (hx + 13, 212), (70, 46, 34), 3); cv2.circle(img, (hx + 14, 211), 2, (70, 46, 34), -1)
+        for lx in (-7, -3, 4, 8):
+            cv2.line(img, (hx + lx, 225), (hx + lx + (1 if int(t * 8) % 2 else -1) * (0 if stop else 1), 233), (60, 40, 30), 1)
+        figure(img, hx, 220, 18, (50, 70, 120), 'cap', arms='none', legs=(150, 26, 30))
+        cv2.line(img, (hx + 4, 206), (hx + 10, 200), (220, 224, 230), 1)                  # kılıç
+    cx = int(x0 - 40)                                                                     # top arabası
+    if -20 < cx < 118:
+        cv2.rectangle(img, (cx - 12, 228), (cx + 6, 234), (60, 64, 76), -1); cv2.line(img, (cx + 4, 229), (cx + 20, 223), (44, 40, 60), 3)
+        cv2.circle(img, (cx - 6, 238), 5, (70, 46, 34), -1); cv2.circle(img, (cx - 6, 238), 5, OUT, 1)
 
 
 def sahin(img, x, yb, t, raise_rifle=False):
     figure(img, x, yb, 50, (110, 96, 70), None, must=True, arms='none', legs=(80, 70, 50))
     k = 50 / 40; hy = int(yb - 50 + 5 * k)
-    cv2.rectangle(img, (x - 6, hy - 13), (x + 6, hy - 3), (40, 30, 26), -1)               # siyah kalpak
+    cv2.rectangle(img, (x - 6, hy - 13), (x + 6, hy - 3), (40, 30, 26), -1)
     for j in range(4): img[hy - 12 + j * 3, x - 5:x + 6:2] = (70, 56, 46)
-    cv2.line(img, (x - 7, hy + 9), (x + 7, hy + 27), (200, 160, 80), 2)                   # çapraz fişeklik
+    cv2.line(img, (x - 7, hy + 9), (x + 7, hy + 27), (200, 160, 80), 2)
     cv2.line(img, (x + 7, hy + 9), (x - 7, hy + 27), (200, 160, 80), 2)
     if raise_rifle:
-        cv2.line(img, (x + 7, hy + 10), (x + 12, hy - 6), (110, 96, 70), 4)
-        cv2.line(img, (x + 8, hy - 2), (x + 20, hy - 30), (70, 46, 34), 3)                 # havaya kalkan tüfek
+        cv2.line(img, (x + 7, hy + 10), (x + 12, hy - 6), (110, 96, 70), 4); cv2.line(img, (x + 8, hy - 2), (x + 20, hy - 30), (70, 46, 34), 3)
     else:
-        cv2.line(img, (x + 7, hy + 10), (x + 10, hy + 24), (110, 96, 70), 4)
-        cv2.line(img, (x + 2, hy + 30), (x + 18, hy + 2), (70, 46, 34), 3)
+        cv2.line(img, (x + 7, hy + 10), (x + 10, hy + 24), (110, 96, 70), 4); cv2.line(img, (x + 2, hy + 30), (x + 18, hy + 2), (70, 46, 34), 3)
     cv2.line(img, (x - 7, hy + 10), (x - 9, hy + 24), (110, 96, 70), 4)
+
+
+def sahin_bust(img, x, y, t):
+    """Yakın plan Şahin Bey (saygılı, dimdik): siyah kalpak, gür bıyık, çapraz fişeklikler, yelek, tüfek."""
+    SK, SKD, SKL = (222, 170, 128), (186, 128, 92), (240, 196, 156)
+    JACKET, JACKET_D = (60, 64, 76), (44, 40, 60)
+    cv2.ellipse(img, (x, y + 44), (52, 22), 0, 180, 360, JACKET, -1); cv2.rectangle(img, (x - 52, y + 44), (x + 52, CH), JACKET, -1)   # koyu ceket
+    cv2.fillPoly(img, [np.array([(x - 12, y + 30), (x + 12, y + 30), (x, y + 60)])], (246, 242, 232))                                 # beyaz gömlek yakası
+    cv2.line(img, (x, y + 60), (x, CH), JACKET_D, 1)
+    cv2.fillPoly(img, [np.array([(x - 52, y + 44), (x - 60, y + 64), (x - 62, CH), (x - 44, CH), (x - 40, y + 60)])], JACKET_D)    # kollar
+    cv2.fillPoly(img, [np.array([(x + 52, y + 44), (x + 60, y + 64), (x + 62, CH), (x + 44, CH), (x + 40, y + 60)])], JACKET_D)
+    for a, b in (((x - 40, y + 40), (x + 30, y + 120)), ((x + 40, y + 40), (x - 30, y + 120))):              # çapraz fişeklikler
+        cv2.line(img, a, b, (140, 100, 60), 8)
+        for q in range(9):
+            px = int(a[0] + (b[0] - a[0]) * q / 9); py = int(a[1] + (b[1] - a[1]) * q / 9)
+            cv2.rectangle(img, (px - 2, py - 3), (px + 2, py + 3), (220, 180, 80), -1)
+    cv2.line(img, (x + 70, y + 130), (x + 30, y - 40), (70, 46, 34), 6)                      # tüfek (dik tutulmuş)
+    cv2.line(img, (x + 34, y - 30), (x + 26, y - 56), (60, 64, 76), 3)
+    cv2.circle(img, (x + 52, y + 60), 8, SK, -1)                                              # tüfeği tutan el
+    cv2.rectangle(img, (x - 7, y + 18), (x + 7, y + 30), SKD, -1)                              # boyun
+    fp = np.array([(x - 16, y - 12), (x + 16, y - 12), (x + 17, y + 2), (x + 14, y + 13), (x + 7, y + 21), (x - 7, y + 21), (x - 14, y + 13), (x - 17, y + 2)])
+    cv2.fillPoly(img, [fp], SK)
+    cv2.fillPoly(img, [np.array([(x + 8, y + 2), (x + 15, y + 2), (x + 12, y + 12), (x + 6, y + 18)])], SKD)
+    cv2.line(img, (x - 10, y - 9), (x + 6, y - 9), SKL, 1)
+    cv2.ellipse(img, (x - 17, y + 1), (3, 5), 0, 0, 360, SKD, -1); cv2.ellipse(img, (x + 17, y + 1), (3, 5), 0, 0, 360, SKD, -1)
+    for sx in (-1, 1):                                                                        # kararlı, keskin bakış
+        gx = x + sx * 7
+        cv2.line(img, (gx + 5 * sx, y - 5), (gx - 4 * sx, y - 4), (40, 28, 24), 2)
+        cv2.rectangle(img, (gx - 3, y - 1), (gx + 3, y), (250, 246, 236), -1); cv2.rectangle(img, (gx - 1, y - 1), (gx + 1, y), (60, 40, 30), -1)
+    cv2.line(img, (x, y - 1), (x - 1, y + 7), SKD, 1); cv2.line(img, (x - 2, y + 8), (x + 2, y + 8), SKD, 1)
+    cv2.ellipse(img, (x, y + 12), (11, 4), 0, 0, 360, (40, 28, 24), -1)                        # gür bıyık
+    cv2.ellipse(img, (x - 9, y + 14), (4, 2), 30, 0, 360, (40, 28, 24), -1); cv2.ellipse(img, (x + 9, y + 14), (4, 2), -30, 0, 360, (40, 28, 24), -1)
+    cv2.line(img, (x - 3, y + 17), (x + 3, y + 17), (150, 90, 70), 1)
+    kp = np.array([(x - 17, y - 11), (x + 17, y - 11), (x + 18, y - 34), (x - 18, y - 34)])    # siyah kalpak
+    cv2.fillPoly(img, [kp], (34, 26, 24))
+    for jj in range(7):
+        for ii in range(9):
+            img[y - 32 + jj * 3, x - 15 + ii * 4 + (jj % 2) * 2] = (66, 52, 44)
+    cv2.line(img, (x - 18, y - 12), (x + 18, y - 12), (20, 16, 14), 2)
 
 
 def s_sahin(t):
@@ -338,21 +412,30 @@ def s_sahin(t):
             fx = 140 + k * 9; figure(img, fx, 150 + k * 6, 20, (110, 96, 70), 'fez' if k % 2 else None, legs=(80, 70, 50))
         sahin(img, 150, 226, t)
         return img
-    u = t - CHARGE                                                                        # 16. sn: "Ben ölmeden..."
-    column(img, t, 108, stop=True)
+    u = t - CHARGE
+    if t < N_ST:                                                                          # 16. sn: yakın plan portre
+        img[:] = 0; vgrad(img, [(40, 18, 30), (110, 44, 50), (220, 110, 80), (250, 160, 100)], 0, CH)
+        glow(img, 90, 120, 80, (255, 200, 130), 0.35)
+        B.flagpole(img, 150, 200, t, 1.6)
+        for jj in range(16):
+            a = jj / 16 * 6.28 + t * 0.6; r0, r1 = 40, 58 + 8 * math.sin(t * 5 + jj)
+            cv2.line(img, (int(84 + math.cos(a) * r0), int(112 + math.sin(a) * r0)), (int(84 + math.cos(a) * r1), int(112 + math.sin(a) * r1)), GOLD, 1)
+        for k in range(14):                                                               # uçuşan kıvılcım/toz
+            px = int((k * 31 + t * 30) % CW); py = int(260 - ((t * 25 + k * 17) % 240)); img[py, px] = (255, 214, 140)
+        sahin_bust(img, 84, 124, t)
+        if u < 0.18:
+            flash(img, CREAM, 0.5 * (1 - u / 0.18))
+        return img
+    column(img, t, 108, stop=True)                                                        # ordu durdu
     for k in range(4):
         fx = 140 + k * 9; fy = 150 + k * 6
         figure(img, fx, fy, 20, (110, 96, 70), 'fez' if k % 2 else None, legs=(80, 70, 50))
         if (int(t * 6) + k) % 3 == 0:
-            cv2.circle(img, (fx - 6, fy - 14), 2, (255, 236, 190), -1)                     # ateş
+            cv2.circle(img, (fx - 6, fy - 14), 2, (255, 236, 190), -1)
+            cv2.circle(img, (fx - 10, fy - 16), 3, (200, 196, 190), -1)
     sahin(img, 150, 226, t, raise_rifle=True)
-    glow(img, 150, 190, 34, GOLD, 0.25 + 0.1 * math.sin(t * 6))
-    if u < 0.18:
-        flash(img, CREAM, 0.5 * (1 - u / 0.18))
-    img = np.roll(img, shake(t, CHARGE, 0.4, 4), 1)
-    if t >= N_ST:
-        press_text(img, "GÜNLERCE", 60, 120, 10, CREAM)
-        stamp(img, t, N_ST)
+    press_text(img, "GÜNLERCE", 60, 120, 10, CREAM)
+    stamp(img, t, N_ST)
     return img
 
 
