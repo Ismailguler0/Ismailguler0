@@ -65,6 +65,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   Kural: ilk karede net görüntü + ters köşe cümlesi HEMEN ("Bu adam İKİ atom bombasından kurtuldu"), flaşla açma; tanınan/Türk kahramanlar paylaşılıyor.
 - **Aura #3 (Atatürk'ün saati açılışlı / Sullivan / Vesna / Onoda): 17.348 görüntüleme** (son 10 içeriğin 2.'si), 12.908 kişi, ort. izlenme 22,9 sn, **geçme oranı %21 (serinin en iyisi)**, beğenme %4,7 (en iyi), kaydetme %0,7, paylaşım %0,6, yorum %0,2 (hâlâ düşük), 15 takip. İzleyenlerin %99,7'si takipçi değil (keşfetten geliyor).
   Ders: saygılı Mustafa Kemal açılışı + "+1000 AURA"lı kapak + ilk karede ters köşe ÇALIŞIYOR. Türk kahramanıyla açmak en düşük geçme oranını verdi. Zayıf nokta yorum → "Sence kim kazanır?" gibi yorum odaklı format denenmeli.
+- **Aura #4 (John Lee "asılamayan adam" açılışlı + giga chad meme / Şahin Bey / Sully / Hezarfen): ~birkaç saatte 1.597 görüntülemede takıldı** (son 10 içeriğin 4.'sü), 1.193 kişi, ort. izlenme 19,2 sn, geçme oranı %28,2, beğenme %1,0 (B3: %4,7), paylaşım %0,2, kaydetme %0,5, 1 takip. **Yorum oranı %0,7 = serinin en iyisi** ("Bence en AURA 1 sence hangisi?" son kartı işe yaradı → bu kalıp kalsın).
+  İzleme eğrisi: ilk ~5 sn'de ~%40 kayıp (B2 ile aynı), ~10. sn'de %50'nin altı.
+  Ders: tanınmayan yabancı kahramanla açmak yine tutmadı (B2 ve B4 ortak noktası). Ters köşe + meme 2. sn'de verildi ama hemen ardından "1885, cezası değişti" sakin sonuç sahnesi gelince enerji düştü. Kanca sonrası tırmanmalı, sonuç/epilog sahnesiyle devam etmemeli.
+  Kural: Bölüm 5 tanınan/Türk kahramanla açılsın (B1 ve B3 tuttu); ilk 5 sn'de iki vuruş arka arkaya; son kartta tartışmalı "Bence en AURA X" sorusu kalsın.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
