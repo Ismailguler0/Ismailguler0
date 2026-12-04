@@ -17,7 +17,7 @@ HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
 TRIES = (0.25, 0.85, 1.45)
 MEME0, MEME_END = 1.85, 3.1
 import os as _os
-MEME_STYLE = _os.environ.get('MEME_STYLE', 'gigachad')                                     # 'gigachad' (siyah-beyaz) / 'gozluk' (renkli + inen gözlük)                                                            # 'giga chad' yakın plan
+MEME_STYLE = _os.environ.get('MEME_STYLE', 'gozluk')                                     # 'gigachad' (siyah-beyaz) / 'gozluk' (renkli + inen gözlük)                                                            # 'giga chad' yakın plan
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
 CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
