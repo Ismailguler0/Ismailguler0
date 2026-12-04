@@ -12,7 +12,7 @@ DUR, FPS = 16.5, 30
 SHOW, SIT, RISE, R1, R2, BEND, R3, DRINK, R4, LOOP = 0.7, 2.7, 7.0, 8.3, 9.0, 9.7, 11.3, 12.3, 14.7, 16.0
 MUSIC = dict(style='yok'); CAPS = []
 SFX = [(0.05, 'crash'), (0.4, 'crash'), (SHOW, 'whoosh'), (SIT, 'whoosh'), (RISE + 0.4, 'whoosh'), (R1, 'boom'), (R1 + 0.05, 'glare'), (R2, 'farboom'),
-       (BEND, 'wind'), (R3, 'boom'), (R3 + 0.05, 'glare'), (DRINK + 0.8, 'flutter'), (R4, 'farboom'), (R4 + 0.05, 'crash'), (LOOP + 0.05, 'crash')]
+       (BEND, 'wind'), (BEND + 0.7, 'whoosh'), (R3, 'boom'), (R3 + 0.05, 'glare'), (R4, 'farboom'), (R4 + 0.05, 'crash'), (LOOP + 0.05, 'crash')]
 TOP = "Bu adam bir daha kampa gitmez"
 SUBS = [(0.0, SHOW, "İşte bu kadar."), (SHOW, 1.7, "Kamp sandalyesi."), (1.7, SIT + 0.9, "Plastiğe niye para vereyim?"),
         (SIT + 0.9, 5.6, "Bu varken?"), (5.6, RISE, "Ha, bir şey daha var."), (DRINK + 0.6, R4, "Şimdi keyfini çıkar."), (LOOP, DUR, "İşte bu kadar.")]
@@ -122,11 +122,6 @@ def camp_bg(img, c, t):
     for a, b in (((132, 140), (104, 204)), ((182, 148), (186, 204))):
         cv2.line(img, c.p(*a), c.p(*b), (220, 210, 180), c.d(0.5))
     cv2.polylines(img, [np.array([c.p(*q) for q in tent])], True, OUT, c.d(0.6))
-    # soğutucu
-    cv2.rectangle(img, c.p(122, 202), c.p(144, 216), (236, 236, 240), -1)
-    cv2.rectangle(img, c.p(122, 202), c.p(144, 206), (80, 124, 196), -1)
-    cv2.rectangle(img, c.p(128, 200), c.p(138, 202), (60, 60, 66), -1)
-    cv2.rectangle(img, c.p(122, 200), c.p(144, 216), OUT, c.d(0.6))
 
 
 def campfire(img, c, t, x=46, y=216):
@@ -173,8 +168,51 @@ def disc_flat(img, c, x, yb):
     cv2.ellipse(img, c.p(x, yb), (c.d(9), c.d(2.5)), 0, 0, 360, WOODL, c.d(0.5))
 
 
+# ---------------------------------------------------------------- çay seti
+TEAX, TEAY = 132, 226
+
+
+def tea_glass(img, c, x, yb, t, k=1.0, steam=True):
+    P = lambda u, v: c.p(x + u * k, yb + v * k)
+    cv2.ellipse(img, P(0, 0), (c.d(3.8 * k), c.d(1.1 * k)), 0, 0, 360, (236, 232, 222), -1)           # tabak
+    cv2.ellipse(img, P(0, 0.4), (c.d(3.8 * k), c.d(0.8 * k)), 0, 0, 180, (180, 176, 170), -1)
+    gl = [P(-1.8, -0.7), P(1.8, -0.7), P(1.0, -3.2), P(2.0, -6.8), P(-2.0, -6.8), P(-1.0, -3.2)]
+    cv2.fillPoly(img, [np.array(gl)], (178, 44, 22))                                                    # çay
+    cv2.fillPoly(img, [np.array([P(-2.0, -6.8), P(2.0, -6.8), P(1.8, -6.0), P(-1.8, -6.0)])], (232, 226, 220))
+    cv2.line(img, P(-1.2, -5.6), P(-0.6, -3.6), (236, 140, 100), c.d(0.4))                              # parıltı
+    cv2.polylines(img, [np.array(gl)], True, (90, 30, 20), c.d(0.3))
+    if steam:
+        for j in range(2):
+            ph = t * 4 + j * 2
+            pts = [P(-0.8 + j * 1.6 + math.sin(ph + q * 0.9) * 0.9, -8 - q * 1.6) for q in range(5)]
+            cv2.polylines(img, [np.array(pts)], False, (250, 250, 250), c.d(0.35))
+
+
+def tea_set(img, c, t, glass=True):
+    x, y = TEAX, TEAY
+    cv2.rectangle(img, c.p(x - 15, y - 2), c.p(x + 15, y + 13), (236, 236, 240), -1)                   # soğutucu (önde)
+    cv2.rectangle(img, c.p(x - 15, y - 2), c.p(x + 15, y + 2.5), (80, 124, 196), -1)
+    cv2.rectangle(img, c.p(x - 4, y + 5), c.p(x + 4, y + 7), (60, 60, 66), -1)
+    cv2.rectangle(img, c.p(x - 15, y - 2), c.p(x + 15, y + 13), OUT, c.d(0.6))
+    tx = x - 7                                                                                          # çaydanlık
+    cv2.ellipse(img, c.p(tx, y - 6.5), (c.d(6), c.d(4.8)), 0, 0, 360, (196, 52, 36), -1)
+    cv2.ellipse(img, c.p(tx, y - 13), (c.d(4), c.d(3.4)), 0, 0, 360, (214, 70, 46), -1)
+    cv2.circle(img, c.p(tx, y - 16.6), c.d(1), (40, 30, 30), -1)
+    cv2.line(img, c.p(tx + 5, y - 7), c.p(tx + 9, y - 11), (196, 52, 36), c.d(1.4))
+    cv2.ellipse(img, c.p(tx - 6, y - 7), (c.d(2.6), c.d(3)), 0, 90, 270, (40, 30, 30), c.d(0.8))
+    cv2.circle(img, c.p(tx - 2, y - 8), c.d(0.8), (250, 220, 200), -1); cv2.circle(img, c.p(tx - 1.4, y - 14), c.d(0.6), (250, 220, 200), -1)
+    for j in range(2):
+        ph = t * 3 + j
+        pts = [c.p(tx + 0.5 + math.sin(ph + q) * 1.0, y - 18 - q * 2) for q in range(4)]
+        cv2.polylines(img, [np.array(pts)], False, (250, 250, 250), c.d(0.4))
+    if glass:
+        tea_glass(img, c, x + 7, y - 2.4, t)
+
+
 # ---------------------------------------------------------------- kampçı (önden, detaylı)
-def bush_man(img, c, x, yb, k, t, lower=0.0, bend=False, arm='down', talk=False, can=False):
+def bush_man(img, c, x, yb, k, t, lower=0.0, bend=False, arm='down', talk=False, can=False, b=None, hold=False):
+    if b is None:
+        b = 1.0 if bend else 0.0
     P = lambda u, v: c.p(x + u * k, yb + v * k)
     D = lambda v: c.d(v * k)
     hip = -(40 - 12 * lower)
@@ -191,71 +229,79 @@ def bush_man(img, c, x, yb, k, t, lower=0.0, bend=False, arm='down', talk=False,
         sx_end = (sx * (4 + (kx - 4) * 0.55), hip + (ky - hip) * 0.55)                     # şort paçası
         cv2.line(img, P(sx * 4, hip), P(*sx_end), SHORTS, D(8.4))
         cv2.line(img, P(sx_end[0] - 3, sx_end[1] + 1.5), P(sx_end[0] + 3, sx_end[1] + 1.5), SHORTSD, D(1))
-    tl = 16 if bend else 34
+    tl = 34 - 12 * b
     top = hip - tl
-    cv2.rectangle(img, P(-12, top), P(12, hip + 1), SHIRT, -1)                              # gömlek
+    cv2.rectangle(img, P(-12 - 2 * b, top), P(12 + 2 * b, hip + 1), SHIRT, -1)                    # gömlek
     cv2.rectangle(img, P(-12, hip - 2), P(12, hip + 1), (94, 70, 46), -1)                   # kemer
     cv2.rectangle(img, P(-1.6, hip - 2.2), P(1.6, hip + 1.2), (214, 180, 80), -1)
     cv2.line(img, P(0, top + 3), P(0, hip - 2), SHIRTD, D(0.8))
     for by in range(I(top + 6), I(hip - 3), 6):
         cv2.circle(img, P(0.9, by), D(0.5), (240, 240, 230), -1)
+    if b < 0.6:
+        for sx in (-1, 1):
+            cv2.rectangle(img, P(sx * 7 - 3.2, top + 6), P(sx * 7 + 3.2, top + 12), SHIRTD, D(0.6))   # cepler
+            cv2.line(img, P(sx * 7 - 3.2, top + 8), P(sx * 7 + 3.2, top + 8), SHIRTD, D(0.6))
     for sx in (-1, 1):
-        cv2.rectangle(img, P(sx * 7 - 3.2, top + 6), P(sx * 7 + 3.2, top + 12), SHIRTD, D(0.6))   # cepler
-        cv2.line(img, P(sx * 7 - 3.2, top + 8), P(sx * 7 + 3.2, top + 8), SHIRTD, D(0.6))
         cv2.fillPoly(img, [np.array([P(0, top + 4), P(sx * 5, top - 1), P(sx * 2, top)])], SHIRTL)   # yaka
-    hy = top - (9 if not bend else 2)
+    hy = top - (9 - 6 * b)
     cv2.rectangle(img, P(-3, top - 4), P(3, top), SKIND, -1)
     for sx in (-1, 1):
         cv2.ellipse(img, P(sx * 8, hy + 1), (D(1.8), D(2.6)), 0, 0, 360, SKIND, -1)        # kulak
     cv2.ellipse(img, P(0, hy), (D(8), D(9)), 0, 0, 360, SKIN, -1)
     jaw = np.zeros(img.shape[:2], np.uint8); cv2.ellipse(jaw, P(0, hy + 4), (D(7.4), D(5)), 0, 0, 180, 1, -1)
-    yy, xx = np.nonzero(jaw); sel = (xx + yy) % 2 == 0; img[yy[sel], xx[sel]] = (178, 124, 94)   # sakal (dither)
-    if not bend:
+    yy, xx = np.nonzero(jaw); sel = (xx + yy) % 2 == 0; img[yy[sel], xx[sel]] = (178, 124, 94)   # sakal
+    if b < 0.45:
         for sx in (-1, 1):
-            cv2.line(img, P(sx * 5.6, hy - 3.4), P(sx * 1.8, hy - 3.8), (80, 54, 40), D(1.1))     # kaş
+            cv2.line(img, P(sx * 5.6, hy - 3.4), P(sx * 1.8, hy - 3.8), (80, 54, 40), D(1.1))
             cv2.circle(img, P(sx * 3.5, hy - 0.6), D(1.1), (24, 18, 18), -1)
-        cv2.line(img, P(0.6, hy), P(1.2, hy + 2.4), SKIND, D(0.9))                          # burun
-        if talk and I(t * 8) % 2:
-            cv2.ellipse(img, P(0, hy + 5), (D(2.4), D(1.8)), 0, 0, 360, (96, 40, 40), -1)
-        else:
-            cv2.line(img, P(-2.6, hy + 5), P(2.6, hy + 5), (120, 66, 54), D(0.9))
-    cv2.ellipse(img, P(0, hy - 6), (D(17), D(4)), 0, 0, 360, HAT, -1)                       # şapka kenarı
-    cv2.ellipse(img, P(0, hy - 5), (D(17), D(3.4)), 0, 0, 180, HATD, -1)
-    cv2.ellipse(img, P(0, hy - 8), (D(9), D(8)), 0, 180, 360, HAT, -1)
-    cv2.line(img, P(-2, hy - 15), P(2, hy - 13), HATD, D(1))                                # tepe çukuru
-    cv2.ellipse(img, P(-3, hy - 11), (D(3), D(2)), 0, 180, 300, HATL, D(0.8))
-    cv2.rectangle(img, P(-9, hy - 10), P(9, hy - 7.5), HATD, -1)                            # bant
+        cv2.line(img, P(0.6, hy), P(1.2, hy + 2.4), SKIND, D(0.9))
+    if talk and I(t * 8) % 2:
+        cv2.ellipse(img, P(0, hy + 5), (D(2.4), D(1.8)), 0, 0, 360, (96, 40, 40), -1)
+    else:
+        cv2.line(img, P(-2.6, hy + 5), P(2.6, hy + 5), (120, 66, 54), D(0.9))
+    bry = 4 + 3.5 * b                                                                         # eğildikçe şapkanın üstü görünür
+    cv2.ellipse(img, P(0, hy - 6 + 2 * b), (D(17), D(bry)), 0, 0, 360, HAT, -1)
+    cv2.ellipse(img, P(0, hy - 5 + 2 * b), (D(17), D(bry * 0.85)), 0, 0, 180, HATD, -1)
+    if b < 0.5:
+        cv2.ellipse(img, P(0, hy - 8), (D(9), D(8)), 0, 180, 360, HAT, -1)
+        cv2.line(img, P(-2, hy - 15), P(2, hy - 13), HATD, D(1))
+        cv2.ellipse(img, P(-3, hy - 11), (D(3), D(2)), 0, 180, 300, HATL, D(0.8))
+        cv2.rectangle(img, P(-9, hy - 10), P(9, hy - 7.5), HATD, -1)
+    else:
+        cy_ = hy - 6 + 2 * b - (8 - 6 * b)
+        cv2.ellipse(img, P(0, cy_), (D(9), D(6 * b)), 0, 0, 360, HATD, -1)                   # bant (yukarıdan)
+        cv2.ellipse(img, P(0, cy_ - 1), (D(8), D(5.4 * b)), 0, 0, 360, HAT, -1)                # tepe
+        cv2.line(img, P(-3, cy_ - 1), P(3, cy_ - 1), HATD, D(1))
+        cv2.ellipse(img, P(-3, cy_ - 3), (D(3), D(2)), 0, 180, 300, HATL, D(0.8))
     sh = top + 3
-    for sx in (-1, 1):
-        if bend:
-            cv2.line(img, P(sx * 11, sh), P(sx * 13, sh + 10), SHIRT, D(5.4))
-            cv2.line(img, P(sx * 13, sh + 10), P(sx * 14, -8), SKIN, D(4.2))
-            cv2.circle(img, P(sx * 14, -7), D(3), SKIN, -1)
-        elif sx == 1 and arm in ('talk', 'finger', 'can', 'drink'):
-            ex, ey = 17, sh + 14
-            cv2.line(img, P(11, sh), P(14, sh + 8), SHIRT, D(5.4)); cv2.line(img, P(14, sh + 8), P(15.5, sh + 9.5), SHIRTD, D(5.8))
+
+    def hand_for(sx):
+        if sx == 1 and arm in ('talk', 'finger', 'can', 'drink'):
             if arm == 'talk':
-                hx, hy2 = 12 + 4 * math.sin(t * 9), sh + 4
+                h = (12 + 4 * math.sin(t * 9), sh + 4)
             elif arm == 'finger':
-                hx, hy2 = 18, sh - 6
+                h = (18, sh - 6)
             elif arm == 'drink':
-                hx, hy2 = 5, hy + 6
+                h = (5, hy + 7)
             else:
-                hx, hy2 = 8, sh + 8
-            cv2.line(img, P(15.5, sh + 9.5), P(ex, ey), SKIN, D(4.2)); cv2.line(img, P(ex, ey), P(hx, hy2), SKIN, D(4))
-            cv2.circle(img, P(hx, hy2), D(2.8), SKIN, -1)
-            if arm == 'finger':
-                cv2.line(img, P(hx, hy2), P(hx, hy2 - 5), SKIN, D(1.6))
-            if arm in ('can', 'drink'):
-                cv2.rectangle(img, P(hx - 2.6, hy2 - 5.5), P(hx + 2.6, hy2 + 2), (206, 36, 40), -1)
-                cv2.rectangle(img, P(hx - 2.6, hy2 - 5.5), P(hx + 2.6, hy2 - 4.4), (222, 222, 228), -1)
-                cv2.line(img, P(hx - 1.6, hy2 - 3), P(hx - 1.6, hy2 + 1), (240, 120, 120), D(0.6))
+                h = (9, sh + 9)
         else:
-            cv2.line(img, P(sx * 11, sh), P(sx * 13, sh + 10), SHIRT, D(5.4))
-            cv2.line(img, P(sx * 13, sh + 10), P(sx * 14, hip + 2), SKIN, D(4.2))
-            cv2.circle(img, P(sx * 14, hip + 3), D(3), SKIN, -1)
-    if bend and can:
-        cv2.rectangle(img, P(12, -14), P(16, -7), (206, 36, 40), -1)
+            h = (sx * 14, hip + 3)
+        if b > 0:
+            tr = (7 if sx > 0 else -8, -3)                                                  # öndeki soğutucuya uzanır
+            h = (h[0] + (tr[0] - h[0]) * b, h[1] + (tr[1] - h[1]) * b)
+        return h
+    for sx in (-1, 1):
+        hx, hy2 = hand_for(sx)
+        ex, ey = (sx * 11 + hx) / 2 + sx * 4, (sh + hy2) / 2 + 2
+        cv2.line(img, P(sx * 11, sh), P(ex, ey), SHIRT, D(5.4))
+        cv2.circle(img, P(ex, ey), D(2.9), SHIRTD, -1)                                      # kıvrık kol
+        cv2.line(img, P(ex, ey), P(hx, hy2), SKIN, D(4.2))
+        cv2.circle(img, P(hx, hy2), D(2.8), SKIN, -1)
+        if sx == 1 and arm == 'finger' and b == 0:
+            cv2.line(img, P(hx, hy2), P(hx, hy2 - 5), SKIN, D(1.6))
+        if sx == 1 and (hold or arm in ('can', 'drink')):
+            tea_glass(img, c, x + (hx + 0.5) * k, yb + (hy2 + 2.6) * k, t, k * 1.15, steam=arm != 'drink')
     return c.p(x, yb + hip * k)[1]
 
 
@@ -317,6 +363,48 @@ def show_close(img, t):
 CAM_WIDE = (95, 182, 1.6)
 
 
+def tea_close(img, t, p):
+    """Yakın plan: el yukarıdan iner, ince belli bardağı kavrar, kaldırır. p: 0..1"""
+    f = 10.0
+    c = Cam(f, TEAX + 1 - (W / 2) / f, TEAY - 7 - (WY0 + WY1) / 2 / f)
+    img[:] = (176, 112, 80)                                                     # toprak (yakından)
+    rng = np.random.default_rng(7)
+    for _ in range(140):
+        u, v = rng.uniform(TEAX - 22, TEAX + 22), rng.uniform(TEAY - 30, TEAY + 20)
+        cv2.circle(img, c.p(u, v), c.d(rng.uniform(0.15, 0.4)), (150, 92, 64) if rng.random() < .7 else (196, 136, 100), -1)
+    glow = np.zeros(img.shape[:2], np.float32); cv2.circle(glow, c.p(TEAX - 30, TEAY - 10), c.d(30), 1.0, -1)
+    glow = cv2.GaussianBlur(glow, (0, 0), c.d(8))[..., None]                     # ateşin turuncu ışığı
+    img[:] = np.clip(img * (1 - 0.25 * glow) + np.array((250, 150, 70)) * 0.25 * glow, 0, 255).astype(np.uint8)
+    gx, gy = TEAX + 7, TEAY - 2.4
+    down = min(1.0, p / 0.4)                                                    # iniş
+    lift = max(0.0, (p - 0.6) / 0.4)                                            # kaldırış
+    hx, hy = gx + 0.6 + (1 - down) * 6, gy - 4 - (1 - down) * 14 - lift * 12
+    tea_set(img, c, t, glass=p < 0.6)
+
+    def hand(img, c):
+        P = lambda u, v: c.p(u, v)
+        cv2.line(img, P(hx + 9, hy - 22), P(hx + 2.6, hy - 2), SHIRT, c.d(5.4))                     # kol
+        cv2.line(img, P(hx + 7.4, hy - 13), P(hx + 4.2, hy - 4), SHIRTD, c.d(0.4))
+        cv2.ellipse(img, P(hx + 2.4, hy - 1.2), (c.d(2.6), c.d(1.4)), -20, 0, 360, SHIRTD, -1)    # kol ağzı
+        cv2.line(img, P(hx + 2.2, hy - 1), P(hx + 0.6, hy + 1.2), SKIN, c.d(2.4))                  # bilek
+        grip = p >= 0.45
+        if p >= 0.6:
+            tea_glass(img, c, hx - 0.6, hy + 6.4, t, 1.0, steam=True)
+        cv2.ellipse(img, P(hx, hy + 2.2), (c.d(2.6), c.d(2.2)), 0, 0, 360, SKIN, -1)               # avuç
+        for i in range(3):                                                                          # parmaklar
+            yy = hy + 2.0 + i * 1.0
+            x2 = hx - (2.4 if grip else 1.4) - (0 if grip else i * 0.3)
+            cv2.line(img, P(hx - 0.4, yy), P(x2, yy + (0.2 if grip else 0.9)), SKIN, c.d(0.9))
+            cv2.line(img, P(hx - 0.4, yy + 0.45), P(x2, yy + 0.6), SKIND, c.d(0.15))
+        cv2.line(img, P(hx + 1.2, hy + 2.6), P(hx + 2.2, hy + 4.4), SKIN, c.d(0.9))                 # başparmak
+    layer(img, hand, c)
+    if 0.45 <= p < 0.6:                                                                             # "tık" parıltısı
+        for a in range(6):
+            ang = a / 6 * 6.28
+            cv2.line(img, c.p(gx - 4 + math.cos(ang) * 3.5, gy - 4 + math.sin(ang) * 3.5),
+                     c.p(gx - 4 + math.cos(ang) * 5, gy - 4 + math.sin(ang) * 5), (255, 255, 255), c.d(0.3))
+
+
 def wide(t):
     cx, cy, z = CAM_WIDE
     f = 2.0 * z
@@ -326,6 +414,7 @@ def wide(t):
         stool(img, c, STX, 224)
         shadow(img, c, STX, 226, 18, 3)
         layer(img, bush_man, c, STX, 226, 1.0, t, lower=1.0, arm='finger' if t >= 5.6 else 'talk', talk=True)
+        tea_set(img, c, t)
         return img
     if t < R1:
         u = t - RISE
@@ -335,22 +424,36 @@ def wide(t):
         mx = STX + max(0, u - 0.3) * 30
         shadow(img, c, mx, 227, 16, 3)
         layer(img, bush_man, c, mx, 226, 1.0, t, lower=max(0.0, 1 - u / 0.3))
+        tea_set(img, c, t)
         return img
     if t < DRINK:
+        u = t - BEND
+        if 0.7 <= u < 1.15:                                                  # yakın plan: bardağı al
+            tea_close(img, t, (u - 0.7) / 0.45)
+            return img
         stool(img, c, STX, 224, disc=False); disc_flat(img, c, 44, 228)
-        shadow(img, c, 130, 231, 18, 3)
-        layer(img, bush_man, c, 130, 230, 1.0, t, bend=True, can=t > BEND + 0.9)
+        x = 100 + min(1.0, u / 0.4) * (TEAX - 100)
+        if u < 0.4:
+            bb = 0.0
+        elif u < 0.7:
+            bb = (u - 0.4) / 0.3
+        else:
+            bb = max(0.0, 1 - (u - 1.15) / 0.3)
+        got = u >= 1.15
+        yb = 226 - (abs(math.sin(u * 14)) * 1.2 if u < 0.4 else 0)
+        shadow(img, c, x, 227, 16, 3)
+        layer(img, bush_man, c, x, yb, 1.0, t, lower=0.22 * bb, b=bb, arm='can' if got else 'down', hold=got)
+        tea_set(img, c, t, glass=not got)
         return img
     u = t - DRINK
     stool(img, c, STX, 224, disc=False); disc_flat(img, c, 44, 228)
-    x = 130 - min(1.0, u / 0.5) * (130 - STX)
+    x = TEAX - min(1.0, u / 0.5) * (TEAX - STX)
     low = 0.0 if u < 1.7 else min(0.6, (u - 1.7) * 0.85)
     shadow(img, c, x, 227, 16, 3)
     hip = layer(img, bush_man, c, x, 226, 1.0, t, lower=low, arm='drink' if 1.0 < u < 1.6 else 'can', talk=u > 0.6)
     if abs(x - STX) < 3:
         stake_front(img, c, STX, 224, hip, t)
-    if 0.8 < u < 1.0:
-        cv2.circle(img, c.p(x + 8, 150), c.d(2.4), WHITE, -1)
+    tea_set(img, c, t, glass=False)
     return img
 
 
