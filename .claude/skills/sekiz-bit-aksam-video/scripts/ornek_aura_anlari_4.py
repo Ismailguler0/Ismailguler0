@@ -10,12 +10,12 @@ from pix8 import signature, captions
 from ymotor import CW, CH, BAY, pal8, glow, press_text, vgrad, flash, shake
 
 DUR, FPS, SIG_T = 41.5, 30, 39.3
-TWIST, DROP, FREE, LEGEND = 1.8, 3.99, 6.18, 8.35
+TWIST, DROP, FREE, LEGEND = 1.8, 3.99, 3.99, 8.35                                     # darağacına dönmeden doğrudan 'serbest'
 NENE, BABY, CHARGE, N_ST = 10.53, 12.7, 14.88, 17.06
 SULLY, DEAD, GLIDE, WINGS, ALL, S_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
 HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
 TRIES = (0.25, 0.85, 1.45)
-MEME0, MEME_END = 1.85, 3.1
+MEME0, MEME_END = 1.85, 3.99
 import os as _os
 MEME_STYLE = _os.environ.get('MEME_STYLE', 'gozluk')                                     # 'gigachad' (siyah-beyaz) / 'gozluk' (renkli + inen gözlük)                                                            # 'giga chad' yakın plan
 MUSIC = dict(style='yok')
@@ -23,8 +23,8 @@ CY1, CY2 = A.CY1, A.CY2
 CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (-0.2, TWIST, "Onu [3 kez] astılar...", CY1),
         (TWIST, DROP, "...[3'ünde de] ölmedi!", CY1),
-        (DROP, FREE, "[1885]. Kapak bir türlü [açılmadı]", CY1),
-        (FREE, LEGEND, "Cezası değişti, [22 yıl] sonra serbest", CY1),
+        (FREE, 6.18, "[1885]. Cezası [değişti]...", CY1),
+        (6.18, LEGEND, "...[22 yıl] sonra serbest!", CY1),
         (LEGEND, NENE, "Adı: [asılamayan adam]", CY1),
         (NENE, BABY, "[1920]. Antep. Dev bir ordu [geliyor]", CY1),
         (BABY, CHARGE, "Karşısında [Şahin Bey]... ve avuç dolusu adam", CY1),
@@ -42,8 +42,8 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (END, DUR, "Bence en aura [2]'dir.", 1150),
         (END + 0.2, DUR, "Peki sence [hangisi]?", 1240),
         (END + 0.5, DUR, "Bölüm 5 için [takip et]", 1330)]
-SFX = ([(0.0, 'whoosh'), (TWIST, 'glare'), (TWIST + 0.05, 'whoosh'), (MEME_END, 'whoosh')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
-       [(FREE, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
+SFX = ([(0.0, 'whoosh'), (TWIST, 'glare'), (TWIST + 0.05, 'whoosh')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
+       [(FREE, 'boom'), (FREE + 0.05, 'chime'), (6.18, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
         (NENE, 'farboom'), (NENE + 0.2, 'rumble'), (BABY, 'wind'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (CHARGE + 0.4, 'crash'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
         (SULLY, 'whoosh'), (SULLY + 0.6, 'crash'), (DEAD, 'wind'), (GLIDE, 'whoosh'), (24.0, 'crash'), (ALL, 'chime'), (S_ST, 'chime'),
         (HEZ, 'boom'), (HEZ, 'wind'), (JUMP, 'whoosh'), (FLY, 'boom'), (FLY + 0.1, 'flutter'), (H_ST, 'boom'), (H_ST + 0.05, 'sparkle'),
