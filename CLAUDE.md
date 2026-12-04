@@ -4,6 +4,7 @@
 - Yazılımcı değil. Her şeyi sade Türkçe ile, teknik terimleri açıklayarak anlat.
 - EŞİK kanalı için YouTube Shorts, TikTok ve Instagram Reels videoları üretiyor (Türkçe, 9:16, 60 sn altı).
 - Seslendirmeyi kullanıcı kendisi yapar ve mp3 olarak yükler.
+- **ElevenLabs'i HİÇBİR İŞ İÇİN KULLANMA** (ses, görsel, video; kredi/para harcıyor, kullanıcının bütçesi yok). Ücretli üretim servisi kullanmadan önce mutlaka sor.
 - **ElevenLabs bağlantısıyla ses ÜRETME.** Metni ElevenLabs'e uygun şekilde yazıp vermek yeterli; ses gelene kadar bekle.
   Test/deneme videoları seslendirmesiz yapılır (bilgiler ekranda yazı, arkada müzik ve efekt).
 
@@ -45,6 +46,40 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - Efsaneleri, şehir efsanelerini, çözülmemiş gizemleri videolardan ÇIKARMA; kancada kullan.
 - Tek şart: efsane gerçek gibi sunulmaz. "Anlatılır ki / efsaneye göre / iddia edildi ki" kalıplarıyla anlatılır.
 - Teknikler: gizemle aç, gerçeği sona sakla ("Peki gerçekte ne oldu?") ya da cevabı açık bırak ("Sen ne düşünüyorsun? Yorumlara yaz").
+
+## Kancalar her yerde (kullanıcı kuralı, Aralık 2026)
+- Hangi video yapılırsa yapılsın (Aura, korku, tarih, bilim), **kapakta, videonun içinde (0, 2-5, 16. sn, son kart), açıklamada ve sabit yorumda** uygun kancaları kendiliğinden kullan; kullanıcının istemesini bekleme.
+- Kalıplar ve teslim öncesi kontrol listesi: `.claude/kanca-kutuphanesi.md`. Her videodan önce oku, teslimde hangi kancaları nereye koyduğunu kısaca söyle.
+
+## Video süresi ve kancalar (kullanıcı kuralı)
+- Hikâye metinleri **35–45 saniye** seslendirilecek uzunlukta yazılır (yaklaşık 90–100 kelime).
+- **0–2. saniye:** en güçlü kanca (ilk cümle tek başına merak uyandırmalı).
+- **16. saniye:** ikinci kanca. İzleyiciler genelde 16. saniyede kaydırıyor; metinde bu ana yeni bir sır/ters köşe cümlesi, videoda aynı ana görsel bir patlama (ani değişim, flaş, yeni sahne, ses efekti) konur.
+
+## Kanal verisi: ne tutuyor (Aralık 2026)
+- "Sakın Cevap Verme" korku/gerilim hikâye dizisi: Bölüm 1 → 3.100, Bölüm 5 → 1.100 izlenme (başka sohbette yapılıyor).
+- Ansiklopedik tarih videosu (Nusret): 4 izlenme.
+- **"Tarihin En Aura Anları #1" (8-bit, seslendirmesiz, Aura Farming şarkısı) Instagram Reels: 6 saatte 21.918, ~8 saatte 34.571 görüntüleme** (947 beğeni, 175 kaydetme, 127 paylaşım, ama yalnız 17 takip → sona "Bölüm 2 için takip et" çağrısı ekle), ort. izlenme 25 sn / 41 sn, geçme oranı %27 (düşük = iyi), paylaşım/kaydetme ortalamanın üstü, yorum oranı düşük.
+  İzleme eğrisi: ilk 2 sn'de ~%20 kayıp, sonra yavaş düşüş, son kartta (son 4-5 sn) sert düşüş.
+  Ders: akım şarkısı + kısa yazı + vuruşa oturan kesme + "tarih ama havalı" çalışıyor. Sonraki bölümlerde: ilk olay 0.5 sn içinde, son kart en fazla 2-3 sn (başa dönen döngü), yorum için daha tartışmalı soru.
+- **Aura #2 (Yamaguchi/Jack/Ulubatlı/Barbaros): ~10 saatte 4.018 görüntüleme.** İlk 3 saatte 3 bine çıkıp düzleşti (Instagram ilk deneme kitlesinden ileri itmedi).
+  İzleme eğrisi: ilk ~5 sn'de %40 kayıp (Bölüm 1'de %20-25), geçme oranı %30 (B1: %26). AMA paylaşım oranı %2,0 (B1: %0,7).
+  Ders: video içeriği beğenildi, kanca zayıftı. Açılış beyaz flaş + yabancı isim + ters köşe 6. sn'de geldi. Bölüm 1'de ilk karede bilinen bir durum (adam kürsüde) ve kapak = ters köşe ("Vuruldu ama durmadı") vardı.
+  Kullanıcı kararı: Bölüm 2 silinmedi, yeniden kesilmeyecek ("4 bin de iyi"). Şarkı her bölümde Instagram'ın kendi müzik listesinden ekleniyor (doğrulandı).
+  Kural: ilk karede net görüntü + ters köşe cümlesi HEMEN ("Bu adam İKİ atom bombasından kurtuldu"), flaşla açma; tanınan/Türk kahramanlar paylaşılıyor.
+- **Aura #3 (Atatürk'ün saati açılışlı / Sullivan / Vesna / Onoda): 17.348 görüntüleme** (son 10 içeriğin 2.'si), 12.908 kişi, ort. izlenme 22,9 sn, **geçme oranı %21 (serinin en iyisi)**, beğenme %4,7 (en iyi), kaydetme %0,7, paylaşım %0,6, yorum %0,2 (hâlâ düşük), 15 takip. İzleyenlerin %99,7'si takipçi değil (keşfetten geliyor).
+  Ders: saygılı Mustafa Kemal açılışı + "+1000 AURA"lı kapak + ilk karede ters köşe ÇALIŞIYOR. Türk kahramanıyla açmak en düşük geçme oranını verdi. Zayıf nokta yorum → "Sence kim kazanır?" gibi yorum odaklı format denenmeli.
+- **Aura #4 (John Lee "asılamayan adam" açılışlı + giga chad meme / Şahin Bey / Sully / Hezarfen): ~birkaç saatte 1.597 görüntülemede takıldı** (son 10 içeriğin 4.'sü), 1.193 kişi, ort. izlenme 19,2 sn, geçme oranı %28,2, beğenme %1,0 (B3: %4,7), paylaşım %0,2, kaydetme %0,5, 1 takip. **Yorum oranı %0,7 = serinin en iyisi** ("Bence en AURA 1 sence hangisi?" son kartı işe yaradı → bu kalıp kalsın).
+  İzleme eğrisi: ilk ~5 sn'de ~%40 kayıp (B2 ile aynı), ~10. sn'de %50'nin altı.
+  Ders: tanınmayan yabancı kahramanla açmak yine tutmadı (B2 ve B4 ortak noktası). Ters köşe + meme 2. sn'de verildi ama hemen ardından "1885, cezası değişti" sakin sonuç sahnesi gelince enerji düştü. Kanca sonrası tırmanmalı, sonuç/epilog sahnesiyle devam etmemeli.
+  Kural: Bölüm 5 tanınan/Türk kahramanla açılsın (B1 ve B3 tuttu); ilk 5 sn'de iki vuruş arka arkaya; son kartta tartışmalı "Bence en AURA X" sorusu kalsın.
+- Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
+  Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
+- Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
+  her bölüm cevapsız bir merak cümlesiyle biter ("Ama kapıyı açan… o değildi."). Bölüm başlığında numara olsun.
+- **"Tarihin En Aura Anları" serisi SESLENDİRMESİZ** (kullanıcı kararı, Aralık 2026): sadece ekran yazısı + efekt; şarkıyı (Aura Farming, 1:14'ten) kullanıcı uygulamada ekler. Her bölüm 2 versiyon: müziksiz (efektli) + müzikli (yalnız kullanıcıya, repoya koyma: telif). Sahne geçişleri şarkı vuruşlarına oturur (aura.py zamanlaması). Hikâye/korku videoları ise seslendirmeli kalır.
+- **Mustafa Kemal / Atatürk tasviri (kullanıcı kuralı):** saygılı, kahraman gibi; karikatür, acı/şaşkın/öfkeli abartılı ifade, açık ağız, sendeleme YOK. Sakin, dimdik, keskin mavi gözler, kalpak, düzgün bıyık. Sosyal medyada tepki çekmesin (5816 sayılı kanun hassasiyeti).
+- Her yeni video metnini yazmadan önce kontrol: "sen" dili var mı, bir tehdit/gerilim var mı, başlık emir/uyarı mı?
 
 ## Yeni repo / skill önerirken kırmızı çizgiler
 - MIT lisanslı, çok yıldızlı, aktif olarak güncelleniyor.

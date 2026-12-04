@@ -2,7 +2,7 @@
 """Sakin 8-bit müzik + efektler.  Kullanım: chipaudio.py <sahne.py> <çıktı.wav> [ses.mp3]
 
 Sahne dosyası şunları tanımlar: DUR, CAPS [(baş, son, metin, y)], SFX [(zaman, tür)],
-isteğe bağlı MUSIC = dict(bpm=..., root=...).  Türler: chirp whoosh tick sparkle flutter chime blip.
+isteğe bağlı MUSIC = dict(bpm=..., root=...); korku/gerilim için style='gerilim', parts, hits (bkz. gerilim()).  Türler: chirp whoosh tick sparkle flutter chime blip.
 Ses kaydı verilirse müzik konuşma sırasında ~2 dB kısılır ve ses ~14 dB altında tutulur.
 """
 import importlib.util, sys, wave, subprocess
@@ -41,26 +41,86 @@ def env(t, a=0.006, d=0.15, s=0.35):
     return e * np.clip((t[-1] - t) / 0.04, 0, 1)
 
 
+def gerilim():
+    """Gerilim müziği: MUSIC['parts'] = [(saniye, seviye), ...]  seviye 0-3, -1 = sessizlik (vuruş öncesi boşluk).
+    0: karanlık drone   1: + kalp atışı ve tik-tak   2: + 16'lık bas ostinatosu, trampet   3: + yarım ton melodi, yükselen riser.
+    MUSIC['hits'] = [saniye, ...] vurgu darbeleri (ani patlama)."""
+    parts = sorted(M.get('parts', [(0, 2)]))
+    def lvl(t):
+        v = parts[0][1]
+        for a, b in parts:
+            if t >= a: v = b
+        return v
+    bpm = M.get('bpm', 96); B = 60 / bpm; S16 = B / 4; BR = B * 4; r = M['root']
+    st = lambda k: r * 2 ** (k / 12)
+    CH = [(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)]     # i  VI  iv  V (minör, V majör: gerilim)
+    OST = [0, 0, 2, 0, 1, 0, 2, 1, 0, 0, 2, 0, 1, 2, 1, 0]
+    for b in range(int(np.ceil(DUR / BR)) + 1):
+        t0 = b * BR; ch = CH[b % 4]
+        # drone pad (her zaman, sessizlik hariç) — iki ton, yavaş titreşim
+        t = tt(BR)
+        if lvl(t0) >= 0:
+            pad = sum(np.sin(2 * np.pi * st(ch[k] - 12) * t * (1 + 0.002 * k)) for k in range(3)) / 3
+            pad += 0.5 * sq(st(ch[0] - 24), t, 0.5) * 0.4
+            g = (0.10 if lvl(t0) == 0 else 0.07) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t))
+            add(music, t0, g * pad * np.clip(t / 0.3, 0, 1) * np.clip((BR - t) / 0.3, 0, 1))
+        for i in range(16):
+            tn = t0 + i * S16; L = lvl(tn)
+            if L < 0: continue
+            if L >= 2:   # bas ostinato
+                t = tt(S16 * 0.9); f = st(ch[OST[i]] - 12)
+                add(music, tn, 0.07 * sq(f, t, 0.5 if i % 2 else 0.25) * env(t, d=0.06, s=0.3))
+            if L >= 1 and i % 4 == 0:   # tik-tak
+                t = tt(0.02); add(music, tn, (0.05 if i % 8 == 0 else 0.03) * np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t / 0.006))
+            if L >= 1 and i in (0, 3):  # kalp atışı (güm-güm)
+                t = tt(0.18); f = 70 * np.exp(-t / 0.04) + 38
+                add(music, tn, (0.32 if i == 0 else 0.22) * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.08))
+            if L >= 2 and i in (4, 12):  # trampet
+                t = tt(0.14); add(music, tn, 0.07 * rng.standard_normal(len(t)) * np.exp(-t / 0.04))
+            if L >= 3 and i % 2 == 0:   # hi-hat 8'lik
+                t = tt(0.03); add(music, tn, 0.02 * np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t / 0.008))
+        if lvl(t0) >= 3:  # yarım ton gerilim melodisi (ör. D - Eb ... A - Bb)
+            mel = [(0, 12, 1.0), (2, 13, 0.5), (3, 12, 1.0), (6, 7, 0.5), (7, 8, 1.5)] if b % 2 == 0 else [(0, 15, 1.0), (2, 14, 1.0), (4, 13, 1.0), (6, 12, 2.0)]
+            for pos, k, ln in mel:
+                t = tt(B * ln * 0.95); vib = st(k + ch[0] * 0) * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * t) * np.clip(t / 0.2, 0, 1))
+                add(music, t0 + pos * B / 2, 0.055 * sq(vib, t, 0.125) * env(t, d=0.5, s=0.6))
+    # riser: seviye yükselmeden önceki 1.6 sn ve sessizlikten önce
+    for (a, la), (c, lc) in zip(parts, parts[1:]):
+        if lc > la or lc < 0:
+            d = min(1.6, c - a); t = tt(d)
+            f = 300 * 2 ** (2.5 * t / d)
+            add(music, c - d, 0.05 * (t / d) ** 2 * (sq(f, t, 0.5) * 0.4 + rng.standard_normal(len(t)) * 0.6))
+    for h in M.get('hits', []):   # ani darbe: alçak boom + akor vuruşu
+        t = tt(1.6); f = 60 * np.exp(-t / 0.15) + 32
+        add(music, h, 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.5))
+        t = tt(1.2); add(music, h, 0.08 * sum(sq(st(k), t, 0.5) for k in (-12, -9, -5, 0)) / 4 * np.exp(-t / 0.4))
+
+
 # ---- müzik: A minör pentatonik, yumuşak kare melodi + üçgen bas + hafif davul
-BEAT = 60 / M['bpm']; EI = BEAT / 2; BAR = BEAT * 4; r = M['root']
-SC = [r * 2 ** (k / 12) for k in (12, 15, 17, 19, 22, 24, 27)]
-PATS = [[0, -1, 2, 3, 4, -1, 3, 2], [1, 2, -1, 0, 1, -1, -1, -1], [4, -1, 5, 4, 3, 2, 3, -1], [2, 1, 0, -1, 0, -1, -1, -1]]
-ROOTS = [r / 2, r / 2 * 2 ** (8 / 12), r / 2 * 2 ** (3 / 12), r / 2 * 2 ** (10 / 12)]   # Am F C G
-for b in range(int(np.ceil(DUR / BAR))):
-    t0 = b * BAR
-    for i, n in enumerate(PATS[b % 4]):
-        if n >= 0:
-            t = tt(EI * 0.95); add(music, t0 + i * EI, 0.075 * sq(SC[n], t, 0.25) * env(t, d=0.18, s=0.25))
-    for i in range(4):
-        t = tt(BEAT * 0.95); add(music, t0 + i * BEAT, 0.18 * tri(ROOTS[b % 4], t) * env(t, d=0.4, s=0.6))
-    if b >= 1:
-        for i in range(8):
-            t = tt(0.03); add(music, t0 + i * EI, 0.022 * np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t / 0.01))
-        for bt in (1, 3):
-            t = tt(0.12); add(music, t0 + bt * BEAT, 0.06 * rng.standard_normal(len(t)) * np.exp(-t / 0.035))
-        for bt in (0, 2):
-            t = tt(0.14); f = 110 * np.exp(-t / 0.05) + 45
-            add(music, t0 + bt * BEAT, 0.28 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.07))
+if M.get('style') == 'gerilim':
+    gerilim()
+elif M.get('style') == 'yok':   # müziksiz: yalnız efektler (müzik uygulamada eklenecekse)
+    pass
+else:
+    BEAT = 60 / M['bpm']; EI = BEAT / 2; BAR = BEAT * 4; r = M['root']
+    SC = [r * 2 ** (k / 12) for k in (12, 15, 17, 19, 22, 24, 27)]
+    PATS = [[0, -1, 2, 3, 4, -1, 3, 2], [1, 2, -1, 0, 1, -1, -1, -1], [4, -1, 5, 4, 3, 2, 3, -1], [2, 1, 0, -1, 0, -1, -1, -1]]
+    ROOTS = [r / 2, r / 2 * 2 ** (8 / 12), r / 2 * 2 ** (3 / 12), r / 2 * 2 ** (10 / 12)]   # Am F C G
+    for b in range(int(np.ceil(DUR / BAR))):
+        t0 = b * BAR
+        for i, n in enumerate(PATS[b % 4]):
+            if n >= 0:
+                t = tt(EI * 0.95); add(music, t0 + i * EI, 0.075 * sq(SC[n], t, 0.25) * env(t, d=0.18, s=0.25))
+        for i in range(4):
+            t = tt(BEAT * 0.95); add(music, t0 + i * BEAT, 0.18 * tri(ROOTS[b % 4], t) * env(t, d=0.4, s=0.6))
+        if b >= 1:
+            for i in range(8):
+                t = tt(0.03); add(music, t0 + i * EI, 0.022 * np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t / 0.01))
+            for bt in (1, 3):
+                t = tt(0.12); add(music, t0 + bt * BEAT, 0.06 * rng.standard_normal(len(t)) * np.exp(-t / 0.035))
+            for bt in (0, 2):
+                t = tt(0.14); f = 110 * np.exp(-t / 0.05) + 45
+                add(music, t0 + bt * BEAT, 0.28 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.07))
 fade = np.ones(N); a, z = int(0.5 * SR), int(1.0 * SR)
 fade[:a] = np.linspace(0, 1, a); fade[-z:] = np.linspace(1, 0, z); music *= fade
 
