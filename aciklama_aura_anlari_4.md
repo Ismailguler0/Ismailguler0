@@ -33,7 +33,7 @@
 Onu 3 kez astılar… 3'ünde de ölmedi. 😳
 Darağacının kapağı bir türlü açılmadı. Ona "asılamayan adam" dediler.
 
-"Ben ölmeden Antep'e giremezsiniz!" diyen Şahin Bey. İki motoru da duran uçağı nehre indiren Kaptan Sully. Galata Kulesi'nden Üsküdar'a uçan Hezarfen.
+"Ben ölmeden Antep'e giremezsiniz!" diyen Şahin Bey. İki motoru da duran uçağı nehre indiren Kaptan Sully. Ve anlatılır ki Galata Kulesi'nden Üsküdar'a uçan Hezarfen.
 
 Tarihin en "aura" anları, Bölüm 4 🔥
 Bence en AURA 1. Peki sence hangisi? 1-2-3-4 yorumlara yaz 👇
