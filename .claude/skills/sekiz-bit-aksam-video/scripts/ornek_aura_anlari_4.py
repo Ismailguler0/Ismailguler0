@@ -606,13 +606,54 @@ def s_hez(t):
 
 
 # ================================================================= SON
+def _g(sb, c0, c1, y0, y1):
+    for y in range(y0, y1):
+        f = (y - y0) / max(1, y1 - y0); sb[y] = [int(c0[i] + (c1[i] - c0[i]) * f) for i in range(3)]
+
+
+def _ic_john(sb):
+    _g(sb, (60, 42, 96), (160, 80, 130), 0, 60)
+    cv2.line(sb, (20, 56), (20, 10), (150, 96, 70), 3); cv2.line(sb, (20, 10), (46, 10), (150, 96, 70), 3)
+    cv2.line(sb, (40, 10), (40, 22), (200, 166, 106), 1)
+    cv2.circle(sb, (40, 26), 4, SKIN, -1); cv2.rectangle(sb, (36, 30), (44, 44), (246, 242, 232), -1)
+    cv2.rectangle(sb, (34, 22), (46, 25), (10, 8, 12), -1)                                  # gözlük
+    cv2.rectangle(sb, (10, 50), (60, 56), (110, 70, 50), -1)
+
+
+def _ic_sahin(sb):
+    _g(sb, (110, 44, 50), (250, 160, 100), 0, 60)
+    cv2.rectangle(sb, (28, 26), (42, 56), (60, 64, 76), -1)
+    cv2.line(sb, (28, 28), (42, 46), (220, 180, 80), 2); cv2.line(sb, (42, 28), (28, 46), (220, 180, 80), 2)
+    cv2.circle(sb, (35, 20), 6, (222, 170, 128), -1); cv2.rectangle(sb, (29, 8), (41, 15), (34, 26, 24), -1)
+    cv2.line(sb, (31, 23), (39, 23), (40, 28, 24), 2)
+    cv2.line(sb, (46, 56), (52, 8), (70, 46, 34), 2)
+    cv2.rectangle(sb, (54, 12), (66, 20), RED, -1); cv2.circle(sb, (59, 16), 2, (246, 242, 232), -1)
+
+
+def _ic_sully(sb):
+    _g(sb, (120, 180, 210), (210, 214, 222), 0, 36)
+    sb[36:] = (30, 78, 118)
+    cv2.fillPoly(sb, [np.array([(10, 36), (58, 36), (62, 39), (58, 42), (12, 42)])], (246, 242, 232))
+    cv2.fillPoly(sb, [np.array([(14, 36), (8, 26), (14, 26), (20, 36)])], (60, 120, 160))
+    for k in range(6): sb[38, 20 + k * 6] = (60, 120, 160)
+    for k in range(5): cv2.circle(sb, (28 + k * 5, 34), 2, (150, 26, 30) if k % 2 else (60, 64, 76), -1)
+
+
+def _ic_hez(sb):
+    _g(sb, (130, 44, 60), (250, 150, 90), 0, 46)
+    sb[46:] = (60, 90, 120)
+    cv2.rectangle(sb, (8, 14), (18, 50), (170, 160, 140), -1); cv2.fillPoly(sb, [np.array([(6, 14), (20, 14), (13, 2)])], (60, 64, 76))
+    cv2.fillPoly(sb, [np.array([(44, 22), (26, 16), (30, 26)])], (246, 242, 232)); cv2.fillPoly(sb, [np.array([(44, 22), (62, 16), (58, 26)])], (246, 242, 232))
+    cv2.circle(sb, (44, 22), 3, SKIN, -1); cv2.rectangle(sb, (42, 25), (46, 32), (60, 120, 160), -1)
+    cv2.ellipse(sb, (56, 46), (8, 4), 0, 180, 360, (110, 106, 118), -1)
+
+
 def s_end(t):
     img = new(NIGHT + [(100, 60, 120), (220, 110, 120)], 230); stars(img, t, 200)
     img[230:] = (20, 16, 40)
-    press_text(img, "SENCE?", 90, 40, 12, GOLD)
-    for i, (txt, col) in enumerate((("1 JOHN LEE", CREAM), ("2 ŞAHİN BEY", GOLD), ("3 SULLY", CREAM), ("4 HEZARFEN", CREAM))):
+    for i, (dx, dy, fn) in enumerate([(14, 40, _ic_john), (96, 40, _ic_sahin), (14, 112, _ic_sully), (96, 112, _ic_hez)]):
         if t - END > i * 0.12:
-            press_text(img, txt, 90, 80 + i * 22, 9, col)
+            A.icon_box(img, dx, dy, i + 1, fn)
     return img
 
 
