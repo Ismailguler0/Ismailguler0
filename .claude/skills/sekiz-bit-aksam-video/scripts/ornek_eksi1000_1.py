@@ -23,7 +23,7 @@ CAPS = [(0.0, END, "Tarihin En [-1000 Aura] Anları #1", 230),
         (0.0, TWIST, "[1932]. Avustralya ordusu...", CY1),
         (TWIST, DROP, "...[kuşlara] savaş açıyor!", CY1),
         (DROP, JAM, "Makineli tüfekle [binlerce] mermi", CY1),
-        (JAM, RETREAT, "Emular [dağılıp] kaçıyor...", CY1),
+        (JAM, RETREAT, "Emular [hepsinden] kaçıyor", CY1),
         (RETREAT, NAP, "Ordu [kuşlara] yeniliyor", CY1),
         (NAP, RELEASE, "[1807]. Napolyon [tavşan avı] istiyor", CY1),
         (RELEASE, NOTRUN, "Yüzlerce tavşan [salınıyor]...", CY1),
@@ -592,6 +592,485 @@ def _s_mag(t):
     return minus_stamp(img, t, FALL)
 
 
+# ================================================================= NET SAHNELER (v3): büyük figürler + isim etiketleri
+# Aşağıdaki s_emu / s_nap / s_kar / s_mag, yukarıdaki eski sürümlerin yerine geçer.
+from pix8 import pill, blit
+KHAKI, KHAKID = (150, 130, 80), (110, 94, 56)
+I = int
+
+# --- tam çözünürlükte isim etiketleri: (başla, bitir, yazı, x, y, ok)
+TAGS = [(0.0, TWIST, "AVUSTRALYA [ORDUSU]", 790, 712, True),
+        (0.0, TWIST, "[EMULAR]", 300, 770, True),
+        (TWIST + 0.15, DROP, "DÜŞMAN: [EMU]", 540, 400, False),
+        (NAP, NOTRUN + 0.4, "[NAPOLYON]", 336, 560, True),
+        (RELEASE + 0.5, ATTACK, "[TAVŞANLAR]", 760, 960, True),
+        (KAR + 0.15, DRINK, "AVUSTURYA [ORDUSU]", 540, 790, False),
+        (DRINK + 0.1, SHOUT, "[İÇKİ]", 186, 1010, True),
+        (DRINK + 0.1, SHOUT, "[İÇKİ]", 894, 1010, True),
+        (SHOUT + 0.1, CHAOS, "\"[TÜRKLER GELİYOR!]\"", 540, 700, True),
+        (CHAOS, NOTURK, "AVUSTURYA", 240, 830, True),
+        (CHAOS, NOTURK, "AVUSTURYA", 840, 830, True),
+        (CHAOS + 0.7, NOTURK, "İKİSİ DE [AYNI ORDU]", 540, 640, False),
+        (MAG + 0.2, FALL, "[FRANSA]", 300, 1180, False),
+        (MAG + 0.2, FALL, "[ALMANYA]", 900, 1060, False),
+        (MAG + 0.2, FALL, "BELÇİKA", 300, 620, False),
+        (MAG + 0.8, FALL, "MAGINOT [HATTI]", 680, 790, True),
+        (AROUND, FALL, "ALMAN [ORDUSU]", 840, 560, False)]
+_TAGC = {}
+
+
+def draw_tags(fr, t):
+    for a, b, text, x, y, ptr in TAGS:
+        if not (a <= t < b):
+            continue
+        if text not in _TAGC:
+            _TAGC[text] = pill(text, size=44, alpha=0.92, pad=(26, 10))
+        p = _TAGC[text]; al = min(1.0, (t - a) / 0.1, (b - t) / 0.1)
+        if ptr and al > 0.5:
+            h = p.shape[0]
+            cv2.fillPoly(fr, [np.array([(x - 16, y + h // 2 - 3), (x + 16, y + h // 2 - 3), (x, y + h // 2 + 20)])], (30, 26, 26))
+        blit(fr, p, x, y, al)
+
+
+# --- büyük emu
+def big_emu(img, x, yb, s, t, ph=0.0, run=False, d=1, tilt=0):
+    st = I(5 * s * math.sin(t * 16 + ph)) if run else 0
+    yb2 = yb - (I(2 * s * abs(math.sin(t * 16 + ph))) if run else 0)
+    LEG = (128, 118, 104); BODY, DARK, LIGHT = (110, 70, 50), (70, 46, 34), (150, 96, 70); NECK = (100, 122, 160)
+    hip = yb2 - I(22 * s)
+    for sx, o in ((-1, st), (1, -st)):
+        kx = x + sx * I(3 * s)
+        cv2.line(img, (kx, hip), (kx + o, yb), LEG, max(2, I(2.2 * s)))
+        cv2.line(img, (kx + o, yb), (kx + o + d * I(5 * s), yb), LEG, max(1, I(1.4 * s)))
+    by = hip - I(8 * s)
+    cv2.ellipse(img, (x, by), (I(17 * s), I(12 * s)), 0, 0, 360, BODY, -1)
+    for k in range(9):                                                                    # sarkan tüyler
+        fx = x - I(15 * s) + I(k * 3.6 * s)
+        cv2.line(img, (fx, by), (fx - d * I(2 * s), by + I(13 * s)), DARK if k % 2 else LIGHT, max(1, I(1.2 * s)))
+    cv2.ellipse(img, (x - d * I(2 * s), by - I(5 * s)), (I(12 * s), I(5 * s)), 0, 180, 360, LIGHT, max(1, I(1.2 * s)))
+    nx0, ny0 = x + d * I(11 * s), by - I(6 * s)
+    hx, hy = x + d * I(16 * s), by - I(30 * s) + I(tilt * s)
+    cv2.line(img, (nx0, ny0), (hx, hy + I(4 * s)), NECK, max(2, I(4 * s)))
+    cv2.line(img, (nx0 - d * I(2 * s), ny0), (hx - d * I(2 * s), hy + I(4 * s)), DARK, max(1, I(1.4 * s)))
+    cv2.circle(img, (hx, hy), max(2, I(5 * s)), NECK, -1)
+    cv2.circle(img, (hx - d * I(1.5 * s), hy - I(2.5 * s)), max(1, I(3 * s)), DARK, -1)
+    cv2.fillPoly(img, [np.array([(hx + d * I(3 * s), hy - I(1 * s)), (hx + d * I(10 * s), hy + I(1 * s)), (hx + d * I(3 * s), hy + I(2.5 * s))])], (64, 54, 46))
+    ex, ey = hx + d * I(1.5 * s), hy
+    cv2.circle(img, (ex, ey), max(1, I(1.8 * s)), (240, 130, 40), -1)
+    cv2.circle(img, (ex + d * I(0.5 * s), ey), max(1, I(0.8 * s)), (10, 8, 12), -1)
+
+
+# --- makineli tüfekli Avustralyalı asker (sola bakar)
+def gunner(img, x, yb, k, t, firing=False, jam=False, scared=False):
+    gx, gy = x - I(2 * k), yb - I(22 * k)
+    bx, by = x + I(13 * k), yb - I(8 * k)
+    cv2.rectangle(img, (bx - I(8 * k), by - I(22 * k)), (bx + I(8 * k), by), KHAKI, -1)
+    cv2.line(img, (bx - I(8 * k), by - I(10 * k)), (bx + I(8 * k), by - I(10 * k)), KHAKID, max(1, I(1.5 * k)))
+    hx, hy = bx - I(1 * k), by - I(29 * k)
+    cv2.rectangle(img, (hx - I(2 * k), hy + I(4 * k)), (hx + I(2 * k), by - I(21 * k)), SKIN, -1)
+    cv2.circle(img, (hx, hy), I(6.5 * k), SKIN, -1)
+    HAT, HATL = (116, 100, 62), (140, 122, 76)
+    cv2.ellipse(img, (hx, hy - I(5 * k)), (I(13 * k), I(3 * k)), 0, 0, 360, HAT, -1)
+    cv2.ellipse(img, (hx, hy - I(7 * k)), (I(7.5 * k), I(6.5 * k)), 0, 180, 360, HATL, -1)
+    cv2.fillPoly(img, [np.array([(hx + I(6 * k), hy - I(6 * k)), (hx + I(12 * k), hy - I(16 * k)), (hx + I(14 * k), hy - I(5 * k))])], HAT)   # katlı kenar
+    cv2.line(img, (hx - I(7 * k), hy - I(6 * k)), (hx + I(7 * k), hy - I(6 * k)), (70, 52, 36), max(1, I(1.4 * k)))
+    if scared:
+        cv2.circle(img, (hx - I(3.5 * k), hy), max(2, I(2 * k)), WHITE, -1); cv2.circle(img, (hx - I(3.5 * k), hy), max(1, I(0.8 * k)), (10, 8, 12), -1)
+        cv2.circle(img, (hx - I(3 * k), hy + I(4 * k)), max(1, I(1.4 * k)), (110, 50, 50), -1)
+    else:
+        cv2.circle(img, (hx - I(3.5 * k), hy), max(1, I(1 * k)), (10, 8, 12), -1)
+        cv2.line(img, (hx - I(6 * k), hy - I(3 * k)), (hx - I(1 * k), hy - I(2 * k)), (60, 40, 30), max(1, I(1.2 * k)))
+        cv2.line(img, (hx - I(5 * k), hy + I(4 * k)), (hx - I(2 * k), hy + I(4 * k)), (120, 70, 60), 1)
+    cv2.line(img, (gx, gy + I(2 * k)), (gx - I(9 * k), yb - I(6 * k)), (50, 50, 56), max(1, I(1.3 * k)))       # üçayak
+    cv2.line(img, (gx, gy + I(2 * k)), (gx + I(7 * k), yb - I(6 * k)), (50, 50, 56), max(1, I(1.3 * k)))
+    cv2.rectangle(img, (gx - I(30 * k), gy - I(3 * k)), (gx + I(6 * k), gy + I(2 * k)), (66, 68, 62), -1)       # soğutma gövdesi
+    cv2.line(img, (gx - I(39 * k), gy), (gx - I(30 * k), gy), (40, 40, 44), max(1, I(1.6 * k)))
+    cv2.circle(img, (gx - I(6 * k), gy - I(6 * k)), I(5.5 * k), (44, 44, 48), -1)                               # tambur şarjör
+    cv2.circle(img, (gx - I(6 * k), gy - I(6 * k)), I(2 * k), (100, 100, 106), -1)
+    cv2.line(img, (bx - I(6 * k), by - I(18 * k)), (gx + I(3 * k), gy), KHAKI, max(2, I(3.5 * k)))
+    for i in range(4):                                                                    # kum torbaları
+        sx = x - I(22 * k) + i * I(13 * k)
+        cv2.ellipse(img, (sx, yb - I(4 * k)), (I(7.5 * k), I(4.5 * k)), 0, 0, 360, (176, 156, 104), -1)
+        cv2.ellipse(img, (sx, yb - I(4 * k)), (I(7.5 * k), I(4.5 * k)), 0, 0, 360, (120, 104, 70), 1)
+    if firing and not jam and I(t * 16) % 2 == 0:
+        fx = gx - I(42 * k)
+        cv2.circle(img, (fx, gy), I(4 * k), (255, 230, 140), -1); glow(img, fx, gy, I(16 * k), (255, 200, 120), 0.6)
+    if jam:
+        for i in range(3):
+            cv2.circle(img, (gx - I(6 * k), gy - I(14 * k) - i * I(6 * k)), I((3 + i * 2 + (t * 12) % 3) * k * 0.6), (160, 160, 170), -1)
+    return gx - I(42 * k), gy                                                             # namlu ucu
+
+
+def sad_soldier_icon(img, x, y, k=1.0):
+    cv2.circle(img, (x, y), I(9 * k), SKIN, -1)
+    cv2.ellipse(img, (x, y - I(7 * k)), (I(17 * k), I(4 * k)), 0, 0, 360, (116, 100, 62), -1)
+    cv2.ellipse(img, (x, y - I(9 * k)), (I(10 * k), I(8 * k)), 0, 180, 360, (140, 122, 76), -1)
+    for sx in (-1, 1):
+        cv2.circle(img, (x + sx * I(4 * k), y), max(1, I(1.4 * k)), (10, 8, 12), -1)
+        cv2.line(img, (x + sx * I(6 * k), y - I(3 * k)), (x + sx * I(2 * k), y - I(5 * k)), (60, 40, 30), 1)
+    cv2.ellipse(img, (x, y + I(6 * k)), (I(3 * k), I(2 * k)), 0, 180, 360, (110, 50, 50), 1)
+    cv2.line(img, (x + I(4 * k), y + I(2 * k)), (x + I(5 * k), y + I(7 * k)), (120, 180, 240), 1)
+
+
+def scoreboard(img, t, u):
+    meme_bg(img, BAD, t, 0.35)
+    cv2.rectangle(img, (12, 100), (168, 208), (20, 16, 24), -1); cv2.rectangle(img, (12, 100), (168, 208), GOLD, 2)
+    press_text(img, "SKOR", 90, 113, 8, GOLD)
+    big_emu(img, 40, 178, 0.62, t, 0, d=1)
+    sad_soldier_icon(img, 140, 152, 1.1)
+    press_text(img, "1", 74, 152, 22, GOLD); press_text(img, "-", 90, 152, 14, CREAM); press_text(img, "0", 108, 152, 22, BAD)
+    press_text(img, "EMU", 44, 196, 8, CREAM); press_text(img, "ORDU", 140, 196, 8, CREAM)
+
+
+def s_emu(t):
+    img = np.zeros((CH, CW, 3), np.uint8); outback(img, t)
+    if t < TWIST:                                                                         # ilk kare: ordu vs emular
+        gunner(img, 142, 208, 1.25, t)
+        for k, (ex, ey) in enumerate(((20, 206), (48, 214), (74, 204))):
+            big_emu(img, ex, ey, 0.95, t, k, d=1)
+        return img
+    if t < DROP:                                                                          # ters köşe: düşman = emu (yakın plan)
+        u = t - TWIST
+        big_emu(img, 128, 204, 1.45, t, 1, d=-1, tilt=I(3 * math.sin(t * 3 + 1)))
+        big_emu(img, 50, 216, 1.8, t, 0, d=1, tilt=I(4 * math.sin(t * 2.4)))
+        qmark(img, 80, 92, t, WHITE); qmark(img, 104, 100, t, GOLD)
+        if u < 0.12:
+            flash(img, CREAM, 0.4 * (1 - u / 0.12))
+        return img
+    if t < JAM:                                                                           # 10.000 mermi, hepsi ıska
+        u = t - DROP
+        mx, my = gunner(img, 152, 208, 1.15, t, firing=True)
+        rng = np.random.default_rng(I(t * 20))
+        for k in range(3):
+            ex = I(18 + k * 30 + 9 * math.sin(t * 5 + k * 2)); big_emu(img, ex, 208 + (k % 2) * 6, 1.0, t, k * 2, run=True, d=-1)
+        for i in range(5):                                                                # mermi izleri
+            p = ((t * 6 + i * 0.2) % 1.0); tx = I(mx - p * 100); ty = I(my + p * (10 + i * 5))
+            cv2.line(img, (tx, ty), (tx + 8, ty - 1), (255, 230, 120), 1)
+        for _ in range(5):                                                                # ıska: toz
+            cv2.circle(img, (I(rng.uniform(4, 110)), I(rng.uniform(214, 226))), 3, (230, 200, 150), -1)
+        press_text(img, "10.000 MERMİ", 90, 70, 12, CREAM)
+        if u > 0.7:
+            press_text(img, "İSABET: 0", 90, 90, 9, BAD)
+        return np.roll(img, shake(t, DROP, 0.35, 3), 1)
+    if t < JAM + 0.8:                                                                     # tüfek tutukluk, emular dağılıyor
+        u = t - JAM
+        gunner(img, 142, 208, 1.25, t, jam=True, scared=True)
+        for k in range(3):
+            big_emu(img, I(40 - u * 90 + k * 26), 210 + (k % 2) * 6, 1.0, t, k, run=True, d=-1)
+        qmark(img, 150, 120, t, GOLD)
+        press_text(img, "İSABET: 0", 90, 80, 10, BAD)
+        return img
+    if t < RETREAT:
+        face_emu(img, t, t - JAM - 0.8); return img
+    if t < RETREAT + 1.1:
+        scoreboard(img, t, t - RETREAT); return minus_stamp(img, t, RETREAT)
+    face_cry(img, t, t - RETREAT); return minus_stamp(img, t, RETREAT)
+
+
+# --- büyük Napolyon (iki köşeli şapka yana, gri palto, el paltoda)
+def big_nap(img, x, yb, k, t, scared=False):
+    BOOT, BRE, COAT, COATD, BLUE = (30, 26, 30), (236, 232, 222), (122, 118, 130), (88, 84, 96), (40, 56, 110)
+    for sx in (-1, 1):
+        lx = x + sx * I(6 * k)
+        cv2.rectangle(img, (lx - I(4 * k), yb - I(40 * k)), (lx + I(4 * k), yb - I(20 * k)), BRE, -1)
+        cv2.rectangle(img, (lx - I(5 * k), yb - I(22 * k)), (lx + I(5 * k), yb), BOOT, -1)
+    top = yb - I(78 * k)
+    cv2.fillPoly(img, [np.array([(x - I(14 * k), top), (x + I(14 * k), top), (x + I(21 * k), yb - I(30 * k)), (x - I(21 * k), yb - I(30 * k))])], COAT)
+    cv2.fillPoly(img, [np.array([(x - I(5 * k), top), (x + I(5 * k), top), (x + I(7 * k), yb - I(34 * k)), (x - I(7 * k), yb - I(34 * k))])], BLUE)
+    cv2.rectangle(img, (x - I(3 * k), top + I(4 * k)), (x + I(3 * k), yb - I(44 * k)), (236, 232, 222), -1)
+    for sx in (-1, 1):
+        cv2.ellipse(img, (x + sx * I(14 * k), top + I(2 * k)), (I(6 * k), I(2.5 * k)), 0, 0, 360, GOLD, -1)
+    hy = top - I(9 * k)
+    cv2.rectangle(img, (x - I(3 * k), top - I(4 * k)), (x + I(3 * k), top), SKIN, -1)
+    cv2.ellipse(img, (x, hy), (I(8 * k), I(9 * k)), 0, 0, 360, SKIN, -1)
+    cv2.ellipse(img, (x - I(1 * k), hy - I(5 * k)), (I(8.5 * k), I(4 * k)), 0, 180, 360, (60, 44, 36), -1)
+    if scared:
+        for sx in (-1, 1):
+            cv2.circle(img, (x + sx * I(3.5 * k), hy), max(2, I(2.6 * k)), WHITE, -1); cv2.circle(img, (x + sx * I(3.5 * k), hy), max(1, I(1 * k)), (10, 8, 12), -1)
+        cv2.ellipse(img, (x, hy + I(5 * k)), (I(2.5 * k), I(3 * k)), 0, 0, 360, (90, 30, 34), -1)
+        for sx in (-1, 1):
+            cv2.line(img, (x + sx * I(14 * k), top + I(5 * k)), (x + sx * I(23 * k), top - I(16 * k)), COATD, max(2, I(5 * k)))
+            cv2.circle(img, (x + sx * I(23 * k), top - I(18 * k)), max(2, I(3 * k)), SKIN, -1)
+    else:
+        for sx in (-1, 1):
+            cv2.circle(img, (x + sx * I(3.5 * k), hy), max(1, I(1.1 * k)), (10, 8, 12), -1)
+            cv2.line(img, (x + sx * I(6 * k), hy - I(3 * k)), (x + sx * I(1.5 * k), hy - I(2 * k)), (60, 40, 30), max(1, I(1.2 * k)))
+        cv2.line(img, (x - I(2 * k), hy + I(5 * k)), (x + I(2 * k), hy + I(5 * k)), (120, 70, 60), 1)
+        cv2.line(img, (x + I(14 * k), top + I(5 * k)), (x + I(11 * k), top + I(22 * k)), COATD, max(2, I(5 * k)))   # el paltonun içinde
+        cv2.line(img, (x + I(11 * k), top + I(22 * k)), (x + I(3 * k), top + I(16 * k)), COATD, max(2, I(5 * k)))
+        cv2.line(img, (x - I(14 * k), top + I(5 * k)), (x - I(18 * k), top + I(34 * k)), COATD, max(2, I(5 * k)))
+    by_ = hy - I(8 * k)                                                                   # yana takılı iki köşeli şapka
+    cv2.ellipse(img, (x, by_), (I(19 * k), I(8 * k)), 0, 180, 360, (24, 20, 26), -1)
+    cv2.rectangle(img, (x - I(19 * k), by_ - I(1 * k)), (x + I(19 * k), by_ + I(2 * k)), (24, 20, 26), -1)
+    cv2.line(img, (x - I(19 * k), by_ + I(1 * k)), (x + I(19 * k), by_ + I(1 * k)), GOLD, 1)
+    cv2.circle(img, (x + I(4 * k), by_ - I(3 * k)), max(1, I(2.6 * k)), (40, 70, 150), -1)
+    cv2.circle(img, (x + I(4 * k), by_ - I(3 * k)), max(1, I(1.2 * k)), RED, -1)
+    return hy
+
+
+def big_rabbit(img, x, yb, s, t, ph=0.0, hop=True, d=1, angry=False):
+    y = yb - (I(6 * s * abs(math.sin(t * 10 + ph))) if hop else 0)
+    FUR, FURD, PINK = (238, 234, 228), (196, 190, 184), (240, 160, 170)
+    cv2.ellipse(img, (x, y - I(5 * s)), (I(7 * s), I(5 * s)), 0, 0, 360, FUR, -1)
+    cv2.ellipse(img, (x - d * I(1 * s), y - I(2 * s)), (I(6 * s), I(2 * s)), 0, 0, 360, FURD, -1)
+    cv2.circle(img, (x - d * I(7 * s), y - I(6 * s)), max(1, I(2 * s)), WHITE, -1)
+    hx, hy = x + d * I(6 * s), y - I(10 * s)
+    cv2.circle(img, (hx, hy), max(2, I(3.8 * s)), FUR, -1)
+    for o in (-1, 1):
+        ex = hx + o * I(1.4 * s) - d * I(1 * s)
+        cv2.line(img, (ex, hy - I(2 * s)), (ex - d * I(1 * s) + o * I(1 * s), hy - I(11 * s)), FUR, max(2, I(2.3 * s)))
+        cv2.line(img, (ex, hy - I(4 * s)), (ex - d * I(1 * s) + o * I(1 * s), hy - I(9 * s)), PINK, max(1, I(0.8 * s)))
+    cv2.circle(img, (hx + d * I(1.5 * s), hy - I(0.5 * s)), max(1, I(1.1 * s)), (210, 30, 40) if angry else (10, 8, 12), -1)
+    if angry:
+        cv2.line(img, (hx, hy - I(3 * s)), (hx + d * I(3 * s), hy - I(1.5 * s)), (40, 30, 30), max(1, I(0.8 * s)))
+    cv2.circle(img, (hx + d * I(3.6 * s), hy + I(1 * s)), max(1, I(0.8 * s)), PINK, -1)
+
+
+def crate(img, x, yb, w, h, op=0.0):
+    W2 = w // 2
+    cv2.rectangle(img, (x - W2, yb - h), (x + W2, yb), (156, 104, 58), -1)
+    cv2.rectangle(img, (x - W2, yb - h), (x + W2, yb), (90, 60, 30), 1)
+    for i in (1, 2):
+        cv2.line(img, (x - W2, yb - h * i // 3), (x + W2, yb - h * i // 3), (110, 74, 40), 1)
+    cv2.line(img, (x - W2, yb - h), (x + W2, yb), (110, 74, 40), 1)
+    a = op * 1.9                                                                          # kapak açılıyor
+    lx, ly = x - W2, yb - h
+    cv2.line(img, (lx, ly), (I(lx + math.cos(-a) * w), I(ly + math.sin(-a) * w)), (130, 86, 46), 3)
+    if op > 0.2:
+        cv2.rectangle(img, (x - W2 + 2, yb - h + 1), (x + W2 - 2, yb - h + 4), (30, 20, 16), -1)
+
+
+def coach(img, x, y, k, t):
+    cv2.rectangle(img, (x - I(22 * k), y - I(28 * k)), (x + I(18 * k), y - I(6 * k)), (40, 60, 110), -1)
+    cv2.rectangle(img, (x - I(22 * k), y - I(30 * k)), (x + I(18 * k), y - I(27 * k)), GOLD, -1)
+    cv2.rectangle(img, (x - I(14 * k), y - I(24 * k)), (x + I(2 * k), y - I(13 * k)), (150, 190, 210), -1)
+    cv2.circle(img, (x - I(6 * k), y - I(18 * k)), I(4 * k), SKIN, -1)                     # pencerede korkmuş Napolyon
+    cv2.ellipse(img, (x - I(6 * k), y - I(22 * k)), (I(8 * k), I(3 * k)), 0, 180, 360, (24, 20, 26), -1)
+    cv2.circle(img, (x - I(7 * k), y - I(17 * k)), max(1, I(1.2 * k)), (90, 30, 34), -1)
+    for wx in (x - I(14 * k), x + I(10 * k)):
+        cv2.circle(img, (wx, y), I(7 * k), (90, 60, 40), -1); cv2.circle(img, (wx, y), I(7 * k), (40, 30, 24), 1)
+        a = t * 20; cv2.line(img, (I(wx - math.cos(a) * 6 * k), I(y - math.sin(a) * 6 * k)), (I(wx + math.cos(a) * 6 * k), I(y + math.sin(a) * 6 * k)), (40, 30, 24), 1)
+    for i in range(3):                                                                    # hız çizgileri
+        cv2.line(img, (x - I((30 + i * 6) * k), y - I((22 - i * 7) * k)), (x - I((44 + i * 6) * k), y - I((22 - i * 7) * k)), WHITE, 1)
+
+
+_RAB = [(92 + (k % 4) * 20 + (k // 4) * 8, 204 + (k // 4) * 9) for k in range(12)]
+
+
+def s_nap(t):
+    img = np.zeros((CH, CW, 3), np.uint8); meadow(img, t)
+    if t < RELEASE:                                                                       # Napolyon ava hazır, tavşan sandığı
+        big_nap(img, 56, 212, 1.0, t)
+        crate(img, 140, 212, 46, 34)
+        return img
+    if t < NOTRUN:                                                                        # tavşanlar salınıyor
+        u = t - RELEASE
+        big_nap(img, 56, 212, 1.0, t)
+        crate(img, 150, 216, 40, 30, min(1.0, u / 0.3))
+        for k, (rx, ry) in enumerate(_RAB):
+            p = min(1.0, max(0.0, (u - 0.2 - k * 0.1) / 0.5))
+            if p > 0:
+                big_rabbit(img, I(150 + (rx - 150) * p), I(196 + (ry - 196) * p), 1.25, t, k, d=1 if p < 1 else -1)
+        if u < 0.15:
+            flash(img, CREAM, 0.3 * (1 - u / 0.15))
+        return img
+    if t < ATTACK:                                                                        # tavşanlar kaçmıyor: Napolyon'a dönüyor
+        u = t - NOTRUN
+        hy = big_nap(img, 56, 212, 1.0, t, scared=u > 0.45)
+        for k, (rx, ry) in enumerate(_RAB):
+            big_rabbit(img, I(rx - u * 14), ry, 1.25, t * 1.6, k, d=-1, angry=True)
+        qmark(img, 56, hy - 34, t, GOLD)
+        return img
+    if t < ATTACK + 0.35:                                                                 # üstüne atlıyorlar
+        u = t - ATTACK
+        big_nap(img, 56, 212, 1.0, t, scared=True)
+        for k, (rx, ry) in enumerate(_RAB):
+            p = min(1.0, u / 0.3)
+            big_rabbit(img, I(rx - 14 - (rx - 60) * p), I(ry - math.sin(p * 3.14) * 40 - p * (k % 4) * 18), 1.25, t, k, hop=False, d=-1, angry=True)
+        flash(img, BAD, 0.45 * (1 - u / 0.35))
+        return np.roll(img, shake(t, ATTACK, 0.35, 5), 1)
+    if t < FLEE:                                                                          # 16. sn: dehşet yüzü
+        face_scream(img, t, t - ATTACK)
+        return np.roll(img, shake(t, ATTACK + 0.35, 0.5, 4), 1)
+    u = t - FLEE                                                                          # arabasıyla kaçıyor, tavşanlar peşinde
+    cx = I(70 + u * 30)
+    coach(img, cx, 206, 1.6, t)
+    for k in range(9):
+        big_rabbit(img, I(cx - 60 - (k % 3) * 18 - (k // 3) * 8 + 4 * math.sin(t * 8 + k)), 214 + (k // 3) * 4, 1.1, t * 1.5, k, d=1, angry=True)
+    return minus_stamp(img, t, FLEE)
+
+
+# --- büyük Avusturya askeri (beyaz üniforma, siyah miğfer)
+def big_aus(img, x, yb, k, t, ph=0.0, d=1, mode='stand'):
+    WH, WHD = (234, 232, 224), (194, 192, 184)
+    x = x + (I(3 * k * math.sin(t * 4 + ph)) if mode == 'drunk' else 0)
+    st = I(4 * k * math.sin(t * 10 + ph)) if mode in ('march', 'fight') else 0
+    for sx, o in ((-1, -st), (1, st)):
+        cv2.line(img, (x + sx * I(3 * k), yb - I(20 * k)), (x + sx * I(3 * k) + o, yb - I(2 * k)), WHD, max(2, I(3.5 * k)))
+        cv2.rectangle(img, (x + sx * I(3 * k) + o - I(2 * k), yb - I(3 * k)), (x + sx * I(3 * k) + o + I(2 * k), yb), (30, 26, 30), -1)
+    cv2.rectangle(img, (x - I(7 * k), yb - I(42 * k)), (x + I(7 * k), yb - I(20 * k)), WH, -1)
+    cv2.line(img, (x - I(7 * k), yb - I(40 * k)), (x + I(7 * k), yb - I(24 * k)), (200, 40, 50), max(1, I(1.5 * k)))
+    cv2.rectangle(img, (x - I(7 * k), yb - I(43 * k)), (x + I(7 * k), yb - I(40 * k)), (200, 40, 50), -1)
+    hx, hy = x + d * I(1 * k), yb - I(49 * k)
+    cv2.circle(img, (hx, hy), I(6.5 * k), SKIN, -1)
+    cv2.ellipse(img, (hx, hy - I(4 * k)), (I(7.5 * k), I(6 * k)), 0, 180, 360, (24, 20, 26), -1)
+    cv2.rectangle(img, (hx - I(7.5 * k), hy - I(11 * k)), (hx + I(7.5 * k), hy - I(4 * k)), (24, 20, 26), -1)
+    cv2.circle(img, (hx, hy - I(8 * k)), max(1, I(1.6 * k)), GOLD, -1)
+    cv2.circle(img, (hx + d * I(3 * k), hy), max(1, I(1.1 * k)), (10, 8, 12), -1)
+    cv2.line(img, (hx + d * I(1 * k), hy + I(3 * k)), (hx + d * I(5 * k), hy + I(3 * k)), (60, 40, 30), max(1, I(1.2 * k)))
+    sh = (x, yb - I(38 * k)); GUN = (104, 70, 42)
+    if mode == 'fight':
+        mx = x + d * I((8 + 5 * math.sin(t * 14 + ph)) * k)
+        cv2.line(img, (x - d * I(8 * k), yb - I(32 * k)), (mx + d * I(14 * k), yb - I(34 * k)), GUN, max(1, I(2.2 * k)))
+        cv2.line(img, (mx + d * I(14 * k), yb - I(34 * k)), (mx + d * I(22 * k), yb - I(34 * k)), (220, 220, 230), max(1, I(1 * k)))
+        cv2.line(img, sh, (mx, yb - I(33 * k)), WHD, max(2, I(3 * k)))
+    elif mode == 'drunk':
+        cv2.line(img, sh, (x + d * I(9 * k), yb - I(46 * k)), WHD, max(2, I(3 * k)))
+        cv2.rectangle(img, (x + d * I(8 * k) - I(3 * k), yb - I(53 * k)), (x + d * I(8 * k) + I(3 * k), yb - I(46 * k)), (170, 110, 50), -1)
+        cv2.rectangle(img, (x + d * I(8 * k) - I(3 * k), yb - I(54 * k)), (x + d * I(8 * k) + I(3 * k), yb - I(52 * k)), WHITE, -1)
+        cv2.circle(img, (hx + d * I(4 * k), hy - I(1 * k)), max(1, I(1.4 * k)), (230, 110, 110), -1)    # kızarmış yanak
+    elif mode == 'shout':
+        for sx in (-1, 1):
+            cv2.line(img, (x + sx * I(6 * k), yb - I(40 * k)), (x + sx * I(14 * k), yb - I(60 * k)), WHD, max(2, I(3 * k)))
+        cv2.ellipse(img, (hx + d * I(2 * k), hy + I(3 * k)), (I(2.5 * k), I(3 * k)), 0, 0, 360, (90, 30, 34), -1)
+    else:
+        cv2.line(img, (x + d * I(6 * k), yb - I(22 * k)), (x + d * I(8 * k), yb - I(66 * k)), GUN, max(1, I(2 * k)))
+        cv2.line(img, (x + d * I(8 * k), yb - I(66 * k)), (x + d * I(8 * k), yb - I(72 * k)), (220, 220, 230), 1)
+        cv2.line(img, sh, (x + d * I(6 * k), yb - I(30 * k)), WHD, max(2, I(3 * k)))
+
+
+def barrel(img, x, yb, s):
+    cv2.ellipse(img, (x, yb - I(12 * s)), (I(10 * s), I(12 * s)), 0, 0, 360, (132, 84, 44), -1)
+    cv2.ellipse(img, (x - I(3 * s), yb - I(12 * s)), (I(3 * s), I(10 * s)), 0, 0, 360, (160, 106, 60), -1)
+    for dy in (-7, 7):
+        cv2.line(img, (x - I(10 * s), yb - I(12 * s) + I(dy * s)), (x + I(10 * s), yb - I(12 * s) + I(dy * s)), (60, 50, 40), max(1, I(1.6 * s)))
+
+
+def campfire(img, x, y, t):
+    fl = 7 + I(2 * math.sin(t * 14))
+    cv2.line(img, (x - 9, y + 2), (x + 9, y - 1), (90, 60, 40), 3); cv2.line(img, (x - 9, y - 1), (x + 9, y + 2), (90, 60, 40), 3)
+    cv2.ellipse(img, (x, y - fl // 2), (6, fl), 0, 0, 360, (255, 140, 50), -1); cv2.ellipse(img, (x, y - fl // 3), (3, fl // 2), 0, 0, 360, (255, 230, 150), -1)
+    glow(img, x, y, 70, (255, 170, 90), 0.35)
+
+
+def s_kar(t):
+    if t >= NOTURK:
+        img = np.zeros((CH, CW, 3), np.uint8); night_camp(img, t); face_confused(img, t, t - NOTURK)
+        if NOTURK <= t < K_ST:
+            press_text(img, "0 TÜRK", 90, 70, 16, CREAM)
+        return minus_stamp(img, t, K_ST)
+    img = np.zeros((CH, CW, 3), np.uint8); night_camp(img, t)
+    if t < DRINK:                                                                         # ordu gece yürüyor
+        u = t - KAR
+        for i in range(4):
+            x = I(-22 + u * 14 + i * 44)
+            big_aus(img, x, 214, 1.05, t, i, d=1, mode='march')
+        fx = I(-22 + u * 14 + 3 * 44) + 14                                                # Avusturya bayrağı
+        cv2.line(img, (fx, 214 - 40), (fx, 214 - 96), (90, 70, 50), 2)
+        for j, c in enumerate(((200, 40, 50), (240, 240, 236), (200, 40, 50))):
+            cv2.rectangle(img, (fx + 1, 118 + j * 6 + I(math.sin(t * 6 + j))), (fx + 26, 124 + j * 6 + I(math.sin(t * 6 + j))), c, -1)
+        return img
+    campfire(img, 90, 212, t)
+    if t < SHOUT:                                                                         # içki
+        barrel(img, 31, 214, 1.4); barrel(img, 149, 214, 1.4)
+        big_aus(img, 62, 216, 0.95, t, 0, d=1, mode='drunk'); big_aus(img, 118, 216, 0.95, t, 2, d=-1, mode='drunk')
+        return img
+    if t < CHAOS:                                                                         # "Türkler geliyor!"
+        u = t - SHOUT
+        if I(u * 6) % 2 == 0:
+            img[:] = np.clip(img.astype(int) + np.array([40, 0, 0]), 0, 255).astype(np.uint8)
+        barrel(img, 90, 216, 1.3)
+        big_aus(img, 90, 186, 1.15, t, 0, d=1, mode='shout')
+        for k, (x, d) in enumerate(((26, 1), (150, -1))):
+            big_aus(img, x, 218, 0.95, t, k, d=d, mode='stand')
+            qmark(img, x, 140, t, CREAM)
+        return img
+    u = t - CHAOS                                                                         # ordu kendi kendine savaşıyor
+    rng = np.random.default_rng(I(t * 10))
+    for i, x in enumerate((22, 46, 70)):
+        big_aus(img, x, 214 + (i % 2) * 4, 1.0, t, i, d=1, mode='fight')
+    for i, x in enumerate((110, 134, 158)):
+        big_aus(img, x, 214 + (i % 2) * 4, 1.0, t, i + 3, d=-1, mode='fight')
+    for _ in range(4):
+        fx, fy = I(rng.uniform(70, 110)), I(rng.uniform(160, 190))
+        cv2.circle(img, (fx, fy), 2, (255, 220, 120), -1); glow(img, fx, fy, 10, (255, 200, 120), 0.5)
+    return np.roll(img, shake(t, CHAOS, 0.35, 4), 1)
+
+
+# --- Maginot: harita
+def europe_map(img):
+    img[:] = (40, 70, 110)
+    BEL, GER, FRA, EDGE = (214, 184, 90), (130, 124, 112), (78, 106, 178), (24, 20, 30)
+    bel = np.array([(0, 84), (112, 84), (104, 124), (60, 132), (0, 126)])
+    ger = np.array([(112, 84), (CW, 84), (CW, 216), (148, 216), (126, 170), (104, 124)])
+    fra = np.array([(0, 126), (60, 132), (104, 124), (126, 170), (148, 216), (0, 216)])
+    for poly, c in ((bel, BEL), (ger, GER), (fra, FRA)):
+        cv2.fillPoly(img, [poly], c)
+    for poly in (bel, ger, fra):
+        cv2.polylines(img, [poly], True, EDGE, 1)
+    img[216:] = (30, 26, 36)
+    cv2.line(img, (0, 84), (CW, 84), EDGE, 1)
+
+
+WALL = [(104, 124), (126, 170), (148, 216)]
+ARROW = [(162, 102), (120, 96), (76, 104), (50, 136), (46, 162)]
+
+
+def polyline_part(pts, p):
+    seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]; L = sum(seg) * p; out = [pts[0]]
+    for i, sl in enumerate(seg):
+        if L >= sl:
+            out.append(pts[i + 1]); L -= sl
+        else:
+            a = L / sl; out.append((I(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * a), I(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * a))); break
+    return out
+
+
+def s_mag(t):
+    if t >= FALL:
+        img = np.zeros((CH, CW, 3), np.uint8); vgrad(img, [(90, 120, 160), (150, 170, 190)], 0, CH)
+        face_sideeye(img, t, t - FALL)
+        img = np.roll(img, 18, 0); img[:18] = img[18]
+        if t < FALL + 0.9:
+            press_text(img, "6 HAFTA", 90, 70, 16, CREAM)
+        return minus_stamp(img, t, FALL + 0.9)
+    img = np.zeros((CH, CW, 3), np.uint8); europe_map(img)
+    pw = min(1.0, (t - MAG) / 1.4)
+    wl = polyline_part([(x - 4, y) for x, y in WALL], pw)                                 # dev duvar (sınır boyunca)
+    cv2.polylines(img, [np.array(wl)], False, (60, 60, 64), 9)
+    cv2.polylines(img, [np.array(wl)], False, (176, 176, 168), 6)
+    for j in range(0, 12):                                                                # kuleler
+        q = j / 11
+        if q <= pw:
+            px, py = polyline_part([(x - 4, y) for x, y in WALL], q)[-1]
+            cv2.circle(img, (px, py), 3, (110, 110, 106), -1); cv2.circle(img, (px, py), 1, (40, 40, 44), -1)
+    cv2.drawMarker(img, (46, 168), (255, 230, 120), cv2.MARKER_STAR, 9, 2)              # Paris
+    press_text(img, "PARİS", 46, 182, 6, CREAM)
+    if BUILD <= t < AROUND:                                                               # yıllar ve paralar
+        u = t - BUILD
+        press_text(img, str(min(1939, 1930 + I(u * 4.5))), 90, 66, 14, CREAM)
+        for k in range(5):
+            p = ((u * 0.9 + k * 0.2) % 1.0); sx, sy = 20, 200; ex, ey = 118, 160
+            bx, by = I(sx + (ex - sx) * p), I(sy + (ey - sy) * p - math.sin(p * 3.14) * 30)
+            cv2.circle(img, (bx, by), 5, (200, 168, 80), -1); press_text(img, "F", bx, by + 1, 6, (90, 70, 30))
+    if t >= AROUND:                                                                       # Almanlar etrafından dolaşıyor
+        u = t - AROUND; p = min(1.0, u / 1.4)
+        pts = polyline_part(ARROW, p)
+        if len(pts) > 1:
+            cv2.polylines(img, [np.array(pts)], False, WHITE, 7)
+            cv2.polylines(img, [np.array(pts)], False, BAD, 4)
+            (ax, ay), (bx, by) = pts[-2], pts[-1]
+            ang = math.atan2(by - ay, bx - ax)
+            tri = np.array([(I(bx + math.cos(ang) * 8), I(by + math.sin(ang) * 8)), (I(bx + math.cos(ang + 2.3) * 7), I(by + math.sin(ang + 2.3) * 7)), (I(bx + math.cos(ang - 2.3) * 7), I(by + math.sin(ang - 2.3) * 7))])
+            cv2.fillPoly(img, [tri], BAD)
+        if u > 0.6:
+            for x, y in ((118, 150), (130, 182)):
+                qmark(img, x, y - 14, t, GOLD)
+        if p >= 1.0:
+            glow(img, 46, 168, 26, BAD, 0.5)
+    return img
+
+
 # ================================================================= SON KART
 _THUMBS = {}
 
@@ -640,5 +1119,6 @@ def frame_at(t):
         k = min(1.0, (t - SIG_T + 0.3) / 0.6); yy = np.arange(1920)[:, None, None]
         fr[:] = (fr * (1 - 0.55 * k * np.clip((yy - 1250) / 300, 0, 1))).astype(np.uint8)
     captions(fr, t, CAPS)
+    draw_tags(fr, t)
     signature(fr, t, SIG_T)
     return fr
