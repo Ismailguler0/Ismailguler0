@@ -50,7 +50,7 @@ def campfire(img, t, x=46, y=216):
 
 
 def stool(img, x, yb, k=1.0, disc=True):
-    top = yb - I(30 * k)
+    top = yb - I(22 * k)
     cv2.line(img, (x, yb), (x, top), (64, 44, 30), max(2, I(3 * k)))
     cv2.line(img, (x - 1, yb), (x - 1, top), (150, 116, 80), 1)
     if disc:
@@ -68,7 +68,7 @@ def Z(img):
 
 def stake_front(img, x, yb, hip, t, k=1.0):
     """Kazığı adamın bacaklarının arasında, kalçanın altında görünür çiz (+ ucunda parıltı)."""
-    top = yb - I(30 * k); tmp = img.copy(); stool(tmp, x, yb, k, disc=False)
+    top = yb - I(22 * k); tmp = img.copy(); stool(tmp, x, yb, k, disc=False)
     img[hip + 2:] = tmp[hip + 2:]
     if I(t * 6) % 2:
         tx, ty = x, top - I(7 * k)
@@ -304,3 +304,255 @@ def frame_at(t):
                 w = N.F_SUB.getlength(txt)
                 d.text((540 - w / 2, WY1 * 6 - 130), txt, font=N.F_SUB, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
     return np.array(im)
+
+
+# ================================================================= v2: YANDAN GÖRÜNÜM (olay net anlaşılsın)
+K2, YB2, STX2 = 1.5, 232, 104                                                             # geniş plan ölçeği, zemin, kazık
+RED_HI = (235, 30, 30)
+
+
+def side_stool(img, x, yb, k, disc=True):
+    top = yb - I(26 * k)
+    cv2.line(img, (x, yb), (x, top), (64, 44, 30), max(2, I(3 * k)))
+    cv2.line(img, (x - 1, yb), (x - 1, top), (150, 116, 80), 1)
+    if disc:
+        cv2.rectangle(img, (x - I(14 * k), top - I(5 * k)), (x + I(14 * k), top), WOOD, -1)
+        cv2.rectangle(img, (x - I(14 * k), top - I(5 * k)), (x + I(14 * k), top), WOODD, 1)
+        cv2.line(img, (x - I(14 * k), top - I(4 * k)), (x + I(14 * k), top - I(4 * k)), WOODL, 1)
+    else:
+        cv2.fillPoly(img, [np.array([(x - I(2 * k), top), (x + I(2 * k), top), (x, top - I(8 * k))])], (64, 44, 30))
+    return top - I(8 * k) if not disc else top - I(5 * k)
+
+
+def red_ring(img, x, y, t, r=9):
+    rr = r + I(2 * math.sin(t * 12))
+    cv2.circle(img, (x, y), rr, RED_HI, 2)
+
+
+def red_arrow(img, x0, y0, x1, y1, t, dashed=False):
+    if dashed:
+        n = 6
+        for i in range(n):
+            if (i + I(t * 8)) % 2 == 0:
+                a, b = i / n, (i + 0.6) / n
+                cv2.line(img, (I(x0 + (x1 - x0) * a), I(y0 + (y1 - y0) * a)), (I(x0 + (x1 - x0) * b), I(y0 + (y1 - y0) * b)), RED_HI, 2)
+        ang = math.atan2(y1 - y0, x1 - x0)
+        cv2.fillPoly(img, [np.array([(x1, y1), (I(x1 - math.cos(ang - 0.5) * 7), I(y1 - math.sin(ang - 0.5) * 7)), (I(x1 - math.cos(ang + 0.5) * 7), I(y1 - math.sin(ang + 0.5) * 7))])], RED_HI)
+    else:
+        cv2.arrowedLine(img, (x0, y0), (x1, y1), RED_HI, 2, tipLength=0.35)
+
+
+def side_man(img, fx, yb, k, t, squat=0.0, bend=0.0, d=-1, arm='down', talk=False, walk=False, can=False, hip=None):
+    """Yandan kampçı. fx: ayak x, d: baktığı yön (-1 sol, +1 sağ). squat 0 ayakta .. 1 oturmuş."""
+    hipx = fx - d * 12 * k * squat; hipy = yb - (44 - 10 * squat) * k
+    if hip is not None:
+        hipx, hipy = hip
+    L = 21 * k
+    for leg in (0, 1):
+        off = (math.sin(t * 10) if leg == 0 else -math.sin(t * 10)) * 7 * k if walk else 0
+        footx, footy = fx + off, yb - 3 * k
+        dx, dy = footx - hipx, footy - hipy; dist = min(math.hypot(dx, dy), 2 * L - 0.01)
+        a = math.atan2(dy, dx); b = math.acos(dist / (2 * L))
+        c1 = (hipx + L * math.cos(a + b), hipy + L * math.sin(a + b)); c2 = (hipx + L * math.cos(a - b), hipy + L * math.sin(a - b))
+        kn = c1 if (c1[0] - hipx) * d > (c2[0] - hipx) * d else c2
+        sk = SKIN if leg == 1 else (196, 140, 104)
+        H, KN, F = (I(hipx), I(hipy)), (I(kn[0]), I(kn[1])), (I(footx), I(footy))
+        cv2.line(img, KN, F, sk, max(2, I(5 * k)))
+        cv2.line(img, H, KN, sk, max(2, I(6 * k)))
+        cv2.line(img, H, (I(hipx + (kn[0] - hipx) * 0.6), I(hipy + (kn[1] - hipy) * 0.6)), SHORTS if leg == 1 else (90, 88, 78), max(3, I(8 * k)))
+        cv2.rectangle(img, (I(footx - 4 * k + d * 2 * k), yb - I(5 * k)), (I(footx + 4 * k + d * 3 * k), yb), BOOT, -1)
+    cv2.circle(img, (I(hipx - d * 3 * k), I(hipy)), I(7 * k), SHORTS, -1)                   # kalça (şort)
+    lean = bend * 1.25 + squat * 0.12
+    shx, shy = hipx + d * math.sin(lean) * 30 * k, hipy - math.cos(lean) * 30 * k
+    cv2.line(img, (I(hipx), I(hipy - 3 * k)), (I(shx), I(shy)), SHIRT, max(4, I(14 * k)))
+    cv2.line(img, (I(hipx + d * 3 * k), I(hipy - 6 * k)), (I(shx + d * 3 * k), I(shy + 2 * k)), SHIRTD, 1)
+    hx, hy = shx + d * math.sin(lean) * 11 * k + d * 1 * k, shy - math.cos(lean) * 11 * k
+    HX, HY = I(hx), I(hy)
+    cv2.ellipse(img, (HX, HY), (I(7.5 * k), I(9 * k)), 0, 0, 360, SKIN, -1)
+    cv2.circle(img, (I(hx + d * 7.5 * k), I(hy + 1 * k)), max(1, I(2 * k)), SKIN, -1)          # burun
+    cv2.ellipse(img, (HX, I(hy + 5 * k)), (I(7 * k), I(4 * k)), 0, 0, 180, (180, 128, 98), -1)
+    cv2.circle(img, (I(hx + d * 4 * k), I(hy - 1 * k)), max(1, I(1.1 * k)), (20, 16, 20), -1)
+    if talk and I(t * 8) % 2:
+        cv2.circle(img, (I(hx + d * 5 * k), I(hy + 5 * k)), max(1, I(1.6 * k)), (90, 40, 40), -1)
+    cv2.line(img, (I(hx - 17 * k), I(hy - 6 * k)), (I(hx + 17 * k), I(hy - 6 * k)), HAT, max(2, I(3 * k)))   # şapka
+    cv2.ellipse(img, (HX, I(hy - 7 * k)), (I(9 * k), I(8 * k)), 0, 180, 360, HAT, -1)
+    cv2.line(img, (I(hx - 9 * k), I(hy - 8 * k)), (I(hx + 9 * k), I(hy - 8 * k)), HATD, max(1, I(2 * k)))
+    S = (I(shx), I(shy + 2 * k))
+    if bend > 0.5:
+        hand = (I(shx + d * 4 * k), yb - I(8 * k))
+    elif arm == 'talk':
+        hand = (I(shx + d * (12 + 3 * math.sin(t * 9)) * k), I(shy + 6 * k))
+    elif arm == 'drink':
+        hand = (I(hx + d * 6 * k), I(hy + 4 * k))
+    elif arm == 'can':
+        hand = (I(shx + d * 10 * k), I(shy + 10 * k))
+    else:
+        hand = (I(hipx + d * 3 * k), I(hipy + 2 * k))
+    el = (I((S[0] + hand[0]) / 2 + d * 2 * k), I((S[1] + hand[1]) / 2 + 3 * k))
+    cv2.line(img, S, el, SHIRT, max(2, I(5 * k))); cv2.line(img, el, hand, SKIN, max(2, I(4 * k)))
+    cv2.circle(img, hand, max(2, I(2.6 * k)), SKIN, -1)
+    if can or arm in ('can', 'drink'):
+        cv2.rectangle(img, (hand[0] - I(2.5 * k), hand[1] - I(6 * k)), (hand[0] + I(2.5 * k), hand[1] + I(1 * k)), (210, 40, 44), -1)
+        cv2.rectangle(img, (hand[0] - I(2.5 * k), hand[1] - I(6 * k)), (hand[0] + I(2.5 * k), hand[1] - I(5 * k)), (220, 220, 226), -1)
+    return I(hipx - d * 3 * k), I(hipy + 7 * k)                                           # kalçanın alt noktası
+
+
+def side_bg(img, t):
+    vgrad(img, [(226, 232, 226), (238, 236, 222)], 0, 150)
+    rng = np.random.default_rng(4)
+    for _ in range(22):
+        cx, cy, r = I(rng.uniform(0, CW)), I(rng.uniform(96, 146)), I(rng.uniform(8, 16))
+        cv2.circle(img, (cx, cy), r, (70 + I(rng.uniform(0, 30)), 104, 56), -1)
+    img[150:] = (184, 118, 86)
+    for _ in range(140):
+        img[I(rng.uniform(152, CH)), I(rng.uniform(0, CW))] = (160, 98, 70)
+    cv2.fillPoly(img, [np.array([(0, 150), (40, 150), (56, 200), (0, 200)])], (50, 92, 72))     # çadır (solda)
+    cv2.rectangle(img, (150, 214), (176, 232), (232, 232, 236), -1); cv2.rectangle(img, (150, 214), (176, 218), (90, 130, 200), -1)   # soğutucu (sağda)
+    campfire(img, t, 30, 234)
+
+
+def hammer_close(img, t):
+    img[:] = SHIRT
+    for x in range(0, CW, 30):
+        cv2.line(img, (x + 10, WY0), (x + 14, 160), SHIRTD, 1)
+    cv2.ellipse(img, (96, 214), (86, 34), 0, 0, 360, WOODD, -1)
+    cv2.ellipse(img, (96, 206), (86, 32), 0, 0, 360, WOOD, -1)
+    for r in (20, 40, 60, 78):
+        cv2.ellipse(img, (96, 206), (r, I(r * 0.37)), 0, 0, 360, WOODL, 1)
+    sw = abs(math.sin(t * 9)); peg = 6 - I(4 * min(1.0, t / 0.6)) if t < 1 else 2
+    cv2.ellipse(img, (96, 206 - peg), (8, 4), 0, 0, 360, (90, 64, 44), -1)                 # kazık başı (diske gömülüyor)
+    cv2.rectangle(img, (88, 206 - peg), (104, 206), (90, 64, 44), -1)
+    ang = -0.4 - 1.1 * sw; px, py = 150, 200
+    hx, hy = I(px + math.cos(ang + 3.14) * 56), I(py + math.sin(ang + 3.14) * 56)
+    cv2.line(img, (px, py), (hx, hy), (110, 80, 50), 6)
+    cv2.line(img, (I(hx - math.sin(ang) * 14), I(hy + math.cos(ang) * 14)), (I(hx + math.sin(ang) * 14), I(hy - math.cos(ang) * 14)), (90, 92, 98), 10)
+    cv2.ellipse(img, (px + 6, py + 6), (20, 14), 0, 0, 360, SKIN, -1)
+    if sw < 0.15:
+        flash(img, WHITE, 0.25)
+
+
+def show_close(img, t, u):
+    side_bg(img, t)
+    bush_man(img, 64, 330, 2.6, t, arm='down', talk=True)
+    cx, cy = 118, 170                                                                     # disk + altındaki kazık bacak
+    cv2.line(img, (cx, cy), (cx, cy + 58), (64, 44, 30), 6); cv2.line(img, (cx - 2, cy), (cx - 2, cy + 58), (150, 116, 80), 1)
+    cv2.fillPoly(img, [np.array([(cx - 3, cy + 58), (cx + 3, cy + 58), (cx, cy + 68)])], (64, 44, 30))
+    cv2.ellipse(img, (cx, cy + 4), (44, 12), 0, 0, 360, WOODD, -1); cv2.ellipse(img, (cx, cy), (44, 11), 0, 0, 360, WOOD, -1)
+    for r in (12, 24, 36):
+        cv2.ellipse(img, (cx, cy), (r, I(r * 0.25)), 0, 0, 360, WOODL, 1)
+    cv2.ellipse(img, (cx - 44, cy + 2), (8, 6), 0, 0, 360, SKIN, -1); cv2.ellipse(img, (cx + 44, cy + 2), (8, 6), 0, 0, 360, SKIN, -1)
+
+
+def fall_close(img, t, u):
+    """Yakın plan: kalkıyor, disk kazıktan kayıp düşüyor, sivri uç açıkta."""
+    side_bg(img, t)
+    k = 3.0; x, yb = 96, 262
+    top = yb - I(26 * k)
+    cv2.line(img, (x, yb), (x, top), (64, 44, 30), 9); cv2.line(img, (x - 3, yb), (x - 3, top), (150, 116, 80), 2)
+    cv2.fillPoly(img, [np.array([(x - 5, top), (x + 5, top), (x, top - 22)])], (64, 44, 30))
+    if u < 0.3:                                                                           # adam kalkıyor (şort + bacaklar)
+        by = I(top - 15 - (u / 0.3) * 170)
+        for lx in (-30, -10):
+            cv2.line(img, (x + lx, by - 20), (x + lx - 40, by + 40), SKIN, 16)
+        cv2.rectangle(img, (x - 50, by - 70), (x + 46, by - 2), SHORTS, -1)
+        cv2.rectangle(img, (x - 50, by - 92), (x + 46, by - 70), SHIRT, -1)
+    if u < 0.35:
+        cv2.rectangle(img, (x - 42, top - 15), (x + 42, top), WOOD, -1); cv2.rectangle(img, (x - 42, top - 15), (x + 42, top), WOODD, 2)
+    else:                                                                                 # disk devriliyor ve düşüyor
+        p = min(1.0, (u - 0.35) / 0.35)
+        cx, cy = x - p * 60, top - 8 + p * (yb - 20 - top + 8) - math.sin(p * 3.14) * 20
+        ang = -p * 1.4
+        pts = [(-42, -8), (42, -8), (42, 8), (-42, 8)]
+        poly = np.array([(I(cx + px_ * math.cos(ang) - py_ * math.sin(ang)), I(cy + px_ * math.sin(ang) + py_ * math.cos(ang))) for px_, py_ in pts])
+        cv2.fillPoly(img, [poly], WOOD); cv2.polylines(img, [poly], True, WOODD, 2)
+        if p >= 1.0 and u < 0.8:
+            cv2.ellipse(img, (I(cx), yb - 8), (40, 4), 0, 0, 360, (210, 170, 130), -1)    # toz
+    if u > 0.75:
+        red_ring(img, x, top - 16, t, 20)
+        if I(t * 6) % 2:
+            cv2.line(img, (x - 6, top - 22), (x + 6, top - 22), (255, 255, 240), 1); cv2.line(img, (x, top - 28), (x, top - 16), (255, 255, 240), 1)
+
+
+def scene(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < SHOW or t >= LOOP:
+        hammer_close(img, t); return img
+    if t < SIT:
+        show_close(img, t, t - SHOW); return img
+    if RISE <= t < R1:
+        fall_close(img, t, t - RISE); return img
+    side_bg(img, t)
+    if t < RISE:                                                                          # yandan: tabureye oturmuş
+        side_stool(img, STX2, YB2, K2)
+        side_man(img, I(STX2 - 18), YB2, K2, t, squat=1.0, d=-1, arm='talk', talk=True)
+        return img
+    if t < DRINK:                                                                         # soğutucuya gidip içecek alıyor; kazık açıkta
+        tip = side_stool(img, STX2, YB2, K2, disc=False)
+        cv2.rectangle(img, (40, YB2 - 8), (76, YB2), WOOD, -1); cv2.rectangle(img, (40, YB2 - 8), (76, YB2), WOODD, 1)   # yerde disk
+        u = t - BEND
+        fx = I(STX2 + 4 + min(1.0, u / 0.5) * 12)
+        side_man(img, fx, YB2, K2, t, bend=0.0 if u < 0.5 else min(1.0, (u - 0.5) / 0.3), d=1, walk=u < 0.5, can=u > 1.1)
+        red_ring(img, STX2, tip + 3, t)
+        return img
+    u = t - DRINK                                                                         # geri dönüyor, kazığın tam önünde oturmaya başlıyor
+    tip = side_stool(img, STX2, YB2, K2, disc=False)
+    cv2.rectangle(img, (40, YB2 - 8), (76, YB2), WOOD, -1); cv2.rectangle(img, (40, YB2 - 8), (76, YB2), WOODD, 1)
+    fx0 = STX2 - 22; k = K2; hy0 = YB2 - 44 * k
+    if u < 0.5:
+        fx = I(STX2 + 18 - (u / 0.5) * 40)
+        side_man(img, fx, YB2, K2, t, d=-1, arm='can', walk=True)
+    else:
+        p = 0.0 if u < 1.6 else min(1.0, (u - 1.6) / 0.8)
+        p = p * p * (3 - 2 * p)
+        arm = 'drink' if 0.9 < u < 1.5 else 'can'
+        bx, by = side_man(img, fx0, YB2, K2, t, d=-1, arm=arm, talk=0.6 < u < 0.9, hip=(fx0 + 17 * p, hy0 + 1.5 * p))
+        if u > 1.6:
+            red_arrow(img, bx + 1, by + 3, STX2, tip - 3, t, dashed=True)
+        if 0.6 < u < 0.8:
+            cv2.circle(img, (fx0 - 18, 124), 3, WHITE, -1)
+    red_ring(img, STX2, tip + 3, t)
+    return img
+
+
+# ================================================================= v3: ÖNDEN (referans gibi) + netlik: düşüş yakın planı, kırmızı halka/ok, kameranın kazığa yaklaşması
+TIP_Y = 224 - 22 - 7
+
+
+def scene(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < SHOW or t >= LOOP:
+        hammer_close(img, t); return img
+    if t < SIT:
+        show_close(img, t, t - SHOW); return img
+    if RISE + 0.3 <= t < R1:                                                              # yakın plan: disk düşüyor, sivri uç açıkta
+        fall_close(img, t, t - RISE); return img
+    camp_bg(img, t); campfire(img, t)
+    if t < RISE:                                                                          # tabureye oturmuş, anlatıyor
+        stool(img, STX, 224)
+        bush_man(img, STX, 226, 1.0, t, lower=1.0, arm='finger' if t >= 5.6 else 'talk', talk=True)
+        return Z(img)
+    if t < RISE + 0.3:                                                                    # kalkıyor
+        stool(img, STX, 224)
+        bush_man(img, STX, 226, 1.0, t, lower=max(0.0, 1 - (t - RISE) / 0.3))
+        return Z(img)
+    if t < DRINK:                                                                         # içecek alıyor, kazık açıkta (kırmızı halka)
+        stool(img, STX, 224, disc=False)
+        cv2.ellipse(img, (40, 226), (13, 3), 0, 0, 360, WOOD, -1)                         # yerde disk
+        bush_man(img, 130, 230, 1.0, t, bend=True, can=t > BEND + 0.9)
+        red_ring(img, STX, TIP_Y + 2, t, 7)
+        return Z(img)
+    u = t - DRINK                                                                         # dönüp kazığın üstüne oturmaya başlıyor
+    stool(img, STX, 224, disc=False); cv2.ellipse(img, (40, 226), (13, 3), 0, 0, 360, WOOD, -1)
+    x = I(130 - min(1.0, u / 0.5) * (130 - STX))
+    low = 0.0 if u < 1.5 else min(0.6, (u - 1.5) * 0.7)
+    hip = bush_man(img, x, 226, 1.0, t, lower=low, arm='drink' if 0.9 < u < 1.4 else 'can', talk=0.6 < u < 0.9)
+    if abs(x - STX) < 3:
+        stake_front(img, STX, 224, hip, t)
+    red_ring(img, STX, TIP_Y + 2, t, 7)
+    if u > 1.5:
+        red_arrow(img, STX + 34, TIP_Y + 22, STX + 6, TIP_Y + 4, t)
+    if 0.6 < u < 0.8:
+        cv2.circle(img, (x + 8, 150), 3, WHITE, -1)
+    z = 1.6 if u < 1.5 else 1.6 + min(1.0, (u - 1.5) / 0.9) * 0.7                         # kamera kazığa yaklaşıyor
+    cy = 182 if u < 1.5 else I(182 + min(1.0, (u - 1.5) / 0.9) * 12)
+    return E.Z(img, 92, cy, z)
