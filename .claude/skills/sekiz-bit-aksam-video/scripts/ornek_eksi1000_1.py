@@ -214,6 +214,8 @@ def napoleon(img, x, yb, t, run=False, scared=False):
 
 
 def rabbit(img, x, yb, t, ph, hop=True):
+    if not (5 <= x < CW - 6 and 14 <= yb < CH):
+        return
     h = int(3 * abs(math.sin(t * 12 + ph))) if hop else 0
     y = yb - h
     cv2.ellipse(img, (x, y - 3), (4, 3), 0, 0, 360, (200, 190, 180), -1)
