@@ -47,6 +47,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - Tek şart: efsane gerçek gibi sunulmaz. "Anlatılır ki / efsaneye göre / iddia edildi ki" kalıplarıyla anlatılır.
 - Teknikler: gizemle aç, gerçeği sona sakla ("Peki gerçekte ne oldu?") ya da cevabı açık bırak ("Sen ne düşünüyorsun? Yorumlara yaz").
 
+## Kancalar her yerde (kullanıcı kuralı, Aralık 2026)
+- Hangi video yapılırsa yapılsın (Aura, korku, tarih, bilim), **kapakta, videonun içinde (0, 2-5, 16. sn, son kart), açıklamada ve sabit yorumda** uygun kancaları kendiliğinden kullan; kullanıcının istemesini bekleme.
+- Kalıplar ve teslim öncesi kontrol listesi: `.claude/kanca-kutuphanesi.md`. Her videodan önce oku, teslimde hangi kancaları nereye koyduğunu kısaca söyle.
+
 ## Video süresi ve kancalar (kullanıcı kuralı)
 - Hikâye metinleri **35–45 saniye** seslendirilecek uzunlukta yazılır (yaklaşık 90–100 kelime).
 - **0–2. saniye:** en güçlü kanca (ilk cümle tek başına merak uyandırmalı).
