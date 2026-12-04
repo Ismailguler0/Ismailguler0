@@ -23,10 +23,10 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (DROP, FREE, "[1885]. Kapak bir türlü [açılmadı]", CY1),
         (FREE, LEGEND, "Cezası değişti, [22 yıl] sonra serbest", CY1),
         (LEGEND, NENE, "Adı: [asılamayan adam]", CY1),
-        (NENE, BABY, "[1877]. Erzurum. Tabya [düştü]!", CY1),
-        (BABY, CHARGE, "Genç bir anne... bebeği [evde]", CY1),
-        (CHARGE, N_ST, "[NENE HATUN] baltayla saldırıyor!", CY1),
-        (N_ST, SULLY, "Tabya [geri alındı]", CY1),
+        (NENE, BABY, "[1920]. Antep. Dev bir ordu [geliyor]", CY1),
+        (BABY, CHARGE, "Karşısında [Şahin Bey]... ve avuç dolusu adam", CY1),
+        (CHARGE, N_ST, "\"Ben ölmeden Antep'e [giremezsiniz]!\"", CY1),
+        (N_ST, SULLY, "Ordu günlerce [ilerleyemedi]", CY1),
         (SULLY, DEAD, "[2009]. New York. Kuşlar [motora] girdi!", CY1),
         (DEAD, GLIDE, "İki motor da [durdu]...", CY1),
         (GLIDE, WINGS, "Kaptan Sully uçağı [nehre] indiriyor", CY1),
@@ -41,7 +41,7 @@ CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
         (END + 0.5, DUR, "Bölüm 5 için [takip et]", 1330)]
 SFX = ([(0.0, 'whoosh'), (TWIST, 'glare')] + [(x, 'crash') for x in TRIES] + [(x, 'boom') for x in TRIES] +
        [(FREE, 'chime'), (LEGEND, 'boom'), (LEGEND + 0.05, 'sparkle'),
-        (NENE, 'whoosh'), (NENE + 0.2, 'wind'), (BABY, 'bell'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
+        (NENE, 'farboom'), (NENE + 0.2, 'rumble'), (BABY, 'wind'), (CHARGE, 'boom'), (CHARGE + 0.1, 'glare'), (CHARGE + 0.4, 'crash'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
         (SULLY, 'whoosh'), (SULLY + 0.6, 'crash'), (DEAD, 'wind'), (GLIDE, 'whoosh'), (24.0, 'crash'), (ALL, 'chime'), (S_ST, 'chime'),
         (HEZ, 'boom'), (HEZ, 'wind'), (JUMP, 'whoosh'), (FLY, 'boom'), (FLY + 0.1, 'flutter'), (H_ST, 'boom'), (H_ST + 0.05, 'sparkle'),
         (END, 'whoosh'), (SIG_T + 0.05, 'chime')])
@@ -221,6 +221,74 @@ def s_nene(t):
     return img
 
 
+# ================================================================= 2b) ŞAHİN BEY (Antep, 1920) – saygılı, dimdik
+def pass_bg(img, t):
+    vgrad(img, [(40, 18, 30), (110, 44, 50), (220, 110, 80), (250, 160, 100)], 0, 200)
+    cv2.circle(img, (40, 180), 16, (255, 214, 140), -1); glow(img, 40, 180, 50, (255, 200, 130), 0.3)
+    cv2.fillPoly(img, [np.array([(0, 200), (40, 150), (80, 180), (120, 140), (CW, 170), (CW, 230), (0, 230)])], (110, 74, 60))   # tepeler
+    img[220:] = (140, 100, 70)
+    cv2.fillPoly(img, [np.array([(0, 236), (CW, 226), (CW, 246), (0, 258)])], (180, 140, 100))                          # yol
+    cv2.fillPoly(img, [np.array([(120, 150), (150, 120), (CW, 130), (CW, CH), (128, CH), (136, 240)])], (90, 60, 50))   # sağda kayalık geçit
+    for k in range(6):
+        cv2.line(img, (140 + k * 7, 150 + k * 9), (CW, 160 + k * 12), (70, 46, 40), 1)
+
+
+def column(img, t, x0, stop=False):
+    for k in range(22):                                                                   # yürüyen kalabalık ordu (iki sıra, soldan)
+        row = k % 2; x = int(x0 + (k // 2) * 10 - 100 - (0 if stop else (t * 6) % 10)) + row * 5; y = 226 + row * 12
+        if x < -10 or x > 118: continue
+        figure(img, x, y, 22, (60, 80, 120), 'cap', legs=(40, 50, 80), ph=0 if stop else t * 10 + k)
+        cv2.line(img, (x + 4, y - 18), (x + 8, y - 28), (150, 156, 168), 1)
+    cx = int(x0 - 30)                                                                     # top arabası
+    cv2.rectangle(img, (cx - 12, 232), (cx + 6, 238), (60, 64, 76), -1); cv2.line(img, (cx + 4, 233), (cx + 18, 228), (44, 40, 60), 3)
+    cv2.circle(img, (cx - 6, 242), 4, (70, 46, 34), -1)
+
+
+def sahin(img, x, yb, t, raise_rifle=False):
+    figure(img, x, yb, 50, (110, 96, 70), None, must=True, arms='none', legs=(80, 70, 50))
+    k = 50 / 40; hy = int(yb - 50 + 5 * k)
+    cv2.rectangle(img, (x - 6, hy - 13), (x + 6, hy - 3), (40, 30, 26), -1)               # siyah kalpak
+    for j in range(4): img[hy - 12 + j * 3, x - 5:x + 6:2] = (70, 56, 46)
+    cv2.line(img, (x - 7, hy + 9), (x + 7, hy + 27), (200, 160, 80), 2)                   # çapraz fişeklik
+    cv2.line(img, (x + 7, hy + 9), (x - 7, hy + 27), (200, 160, 80), 2)
+    if raise_rifle:
+        cv2.line(img, (x + 7, hy + 10), (x + 12, hy - 6), (110, 96, 70), 4)
+        cv2.line(img, (x + 8, hy - 2), (x + 20, hy - 30), (70, 46, 34), 3)                 # havaya kalkan tüfek
+    else:
+        cv2.line(img, (x + 7, hy + 10), (x + 10, hy + 24), (110, 96, 70), 4)
+        cv2.line(img, (x + 2, hy + 30), (x + 18, hy + 2), (70, 46, 34), 3)
+    cv2.line(img, (x - 7, hy + 10), (x - 9, hy + 24), (110, 96, 70), 4)
+
+
+def s_sahin(t):
+    img = np.zeros((CH, CW, 3), np.uint8); pass_bg(img, t)
+    if t < BABY:                                                                          # ordu geliyor
+        column(img, t, 70 + (t - NENE) * 12)
+        return img
+    if t < CHARGE:                                                                        # Şahin Bey ve avuç dolusu adam
+        column(img, t, 96 + (t - BABY) * 4)
+        for k in range(4):
+            fx = 140 + k * 9; figure(img, fx, 150 + k * 6, 20, (110, 96, 70), 'fez' if k % 2 else None, legs=(80, 70, 50))
+        sahin(img, 150, 226, t)
+        return img
+    u = t - CHARGE                                                                        # 16. sn: "Ben ölmeden..."
+    column(img, t, 108, stop=True)
+    for k in range(4):
+        fx = 140 + k * 9; fy = 150 + k * 6
+        figure(img, fx, fy, 20, (110, 96, 70), 'fez' if k % 2 else None, legs=(80, 70, 50))
+        if (int(t * 6) + k) % 3 == 0:
+            cv2.circle(img, (fx - 6, fy - 14), 2, (255, 236, 190), -1)                     # ateş
+    sahin(img, 150, 226, t, raise_rifle=True)
+    glow(img, 150, 190, 34, GOLD, 0.25 + 0.1 * math.sin(t * 6))
+    if u < 0.18:
+        flash(img, CREAM, 0.5 * (1 - u / 0.18))
+    img = np.roll(img, shake(t, CHARGE, 0.4, 4), 1)
+    if t >= N_ST:
+        press_text(img, "GÜNLERCE", 60, 120, 10, CREAM)
+        stamp(img, t, N_ST)
+    return img
+
+
 # ================================================================= 3) SULLY
 def plane(img, x, y, ang=0.0, s=1.0, smoke=False, t=0):
     c, sn = math.cos(ang), math.sin(ang)
@@ -341,7 +409,7 @@ def s_end(t):
     img = new(NIGHT + [(100, 60, 120), (220, 110, 120)], 230); stars(img, t, 200)
     img[230:] = (20, 16, 40)
     press_text(img, "SENCE?", 90, 40, 12, GOLD)
-    for i, (txt, col) in enumerate((("1 JOHN LEE", CREAM), ("2 NENE HATUN", GOLD), ("3 SULLY", CREAM), ("4 HEZARFEN", CREAM))):
+    for i, (txt, col) in enumerate((("1 JOHN LEE", CREAM), ("2 ŞAHİN BEY", GOLD), ("3 SULLY", CREAM), ("4 HEZARFEN", CREAM))):
         if t - END > i * 0.12:
             press_text(img, txt, 90, 80 + i * 22, 9, col)
     return img
@@ -351,7 +419,7 @@ def frame_at(t):
     if t < NENE:
         img = s_john(t)
     elif t < SULLY:
-        img = s_nene(t)
+        img = s_sahin(t)
     elif t < HEZ:
         img = s_sully(t)
     elif t < END:
