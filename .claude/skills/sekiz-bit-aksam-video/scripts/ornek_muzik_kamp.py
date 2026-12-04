@@ -9,7 +9,7 @@ STROKES = [0.1 + 0.26 * i for i in range(6)]
 R1, R2, BEND, R3, DRINK, R4, LOOP = [v + SH for v in (8.3, 9.0, 9.7, 11.3, 12.3, 14.7, 16.0)]
 DUR = LOOP
 TENSE = [(R1, BEND), (R3, DRINK), (R4, LOOP)]
-HAPPY = 1.0
+HAPPY = 1.7
 N = int(SR * DUR); rng = np.random.default_rng(5)
 happy = np.zeros(N); tense = np.zeros(N); fx = np.zeros(N)
 tt = lambda d: np.arange(int(d * SR)) / SR
