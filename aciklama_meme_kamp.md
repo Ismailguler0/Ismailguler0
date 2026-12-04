@@ -1,4 +1,4 @@
-# EŞİK – Meme: "Bu adam bir daha kampa gitmez 💀" (8-bit, seslendirmesiz, 16,5 sn döngü)
+# EŞİK – Meme: "Bu adam bir daha kampa gitmez 💀" (HD detaylı piksel, seslendirmesiz, 16,5 sn döngü)
 
 **Video:** `esik_meme_kamp_muziksiz.mp4` (Instagram ve TikTok için aynı dosya). Ses: uygulamadan akımdaki dramatik "bakış" sesini ekle.
 
