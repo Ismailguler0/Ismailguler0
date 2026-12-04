@@ -599,3 +599,115 @@ def frame_at(t):
                 w = N.F_SUB.getlength(txt)
                 d.text((540 - w / 2, WY1 * 3 - 130), txt, font=N.F_SUB, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
     return np.array(im)
+
+
+# ================================================================ AÇILIŞ: KAZIĞI SİVRİLTME (v3)
+# Video artık bıçakla kazığın ucunun sivriltilmesiyle açılır; sonra eski akış aynen devam eder.
+SH = 1.8                                       # sivriltme sahnesi süresi
+STROKES = [0.1 + 0.26 * i for i in range(6)]   # bıçak darbeleri (ses için de kullanılır)
+_old_frame_at = frame_at
+_OLD_SFX = SFX
+DUR = SH + LOOP                                # 17.8 sn (son kart yerine döngü sivriltmeye döner)
+SFX = [(a + SH, k) for a, k in _OLD_SFX if a < LOOP] + [(SH - 0.32, 'sparkle')]
+SHARP_SUB = "Önce kazığı sivrilt."
+_A = -0.38
+_AX, _NX = (math.cos(_A), math.sin(_A)), (-math.sin(_A), math.cos(_A))
+_O = (6, 216)
+
+
+def _pt(c, s, w):
+    return c.p(_O[0] + s * _AX[0] + w * _NX[0], _O[1] + s * _AX[1] + w * _NX[1])
+
+
+def _sharp(t):
+    u = min(1.0, max(0.0, (t - 0.1) / 1.45))
+    return u * u * (3 - 2 * u)
+
+
+def _tip(t):
+    sp = _sharp(t)
+    return 116 + (1 - sp) * 22, 146 + 10 * sp, 9.5 * (1 - sp) + 0.3      # oyma başlangıcı, uç, uç kalınlığı
+
+
+def stick_hands(img, c, t):
+    w0 = 9.5
+    Lc, Le, wt = _tip(t)
+    P = lambda s, w: _pt(c, s, w)
+    cv2.fillPoly(img, [np.array([P(-30, -w0), P(Lc + 2, -w0), P(Lc + 2, w0), P(-30, w0)])], BARK)   # kabuklu gövde
+    for s in range(-24, I(Lc), 9):
+        cv2.line(img, P(s, -w0 * 0.5), P(s + 6, -w0 * 0.4), (66, 44, 28), c.d(0.7))
+        cv2.line(img, P(s + 4, w0 * 0.3), P(s + 9, w0 * 0.45), (66, 44, 28), c.d(0.7))
+    cv2.line(img, P(-30, -w0 + 1.2), P(Lc, -w0 + 1.2), (128, 90, 60), c.d(1))             # kabuk parlaklığı
+    tip = [P(Lc, -w0), P(Le, -wt), P(Le, wt), P(Lc, w0)]
+    cv2.fillPoly(img, [np.array(tip)], WOODL)                                              # oyulmuş açık ahşap
+    cv2.fillPoly(img, [np.array([P(Lc, 0), P(Le, 0), P(Le, wt), P(Lc, w0)])], WOOD)       # alt yüz (gölge)
+    for f in (-0.55, 0.45):
+        cv2.line(img, P(Lc + 3, w0 * f), P(Le - 1, wt * f), (200, 150, 98), c.d(0.5))       # yontu yüzleri
+    for k in range(5):                                                                     # kabuğun tırtıklı kesiği
+        s0 = Lc - 1 + (k % 2) * 2.5
+        cv2.line(img, P(s0, -w0 + k * w0 * 0.5), P(s0 + 2, -w0 + (k + 1) * w0 * 0.5), WOODD, c.d(0.8))
+    if wt > 2:                                                                             # kör uçta kesik yüz
+        cv2.ellipse(img, P(Le, 0), (c.d(1.6), c.d(wt)), math.degrees(_A), 0, 360, (196, 146, 96), -1)
+    # sol el kazığı tutar
+    cv2.ellipse(img, P(22, 0), (c.d(12), c.d(10.5)), math.degrees(_A), 0, 360, SKIN, -1)
+    for k in range(4):
+        cv2.line(img, P(15 + k * 4.6, -9), P(15 + k * 4.6, 8), SKIND, c.d(0.7))
+    cv2.ellipse(img, P(32, -7), (c.d(5.5), c.d(3)), math.degrees(_A) + 30, 0, 360, SKIN, -1)   # başparmak
+    cv2.line(img, P(10, 20), P(14, 8), SHIRT, c.d(13))                                     # sol kol
+    # sağ el + çakı: her darbede uca doğru kayar
+    ph = ((t - 0.1) % 0.26) / 0.26 if 0.1 <= t < STROKES[-1] + 0.26 else 0.95
+    if ph < 0.6:
+        s_b, lift = Lc - 10 + (Le - Lc + 4) * (ph / 0.6), 0
+    else:
+        q = (ph - 0.6) / 0.4; s_b, lift = Le - 6 - (Le - Lc + 4) * q, 4 * math.sin(q * math.pi)
+    wb = -w0 - 1.2 - lift
+    cv2.fillPoly(img, [np.array([P(s_b - 14, wb), P(s_b + 9, wb - 0.5), P(s_b + 13, wb - 3.6), P(s_b - 14, wb - 4)])], (196, 202, 210))   # bıçak
+    cv2.line(img, P(s_b - 14, wb - 4), P(s_b + 13, wb - 3.6), (120, 126, 136), c.d(0.6))
+    cv2.line(img, P(s_b - 12, wb - 1.4), P(s_b + 8, wb - 1.6), (240, 244, 250), c.d(0.5))
+    cv2.fillPoly(img, [np.array([P(s_b - 32, wb - 0.4), P(s_b - 14, wb), P(s_b - 14, wb - 4.4), P(s_b - 32, wb - 5)])], (150, 40, 36))   # kırmızı sap
+    cv2.circle(img, P(s_b - 18, wb - 2.2), c.d(0.7), (230, 230, 236), -1)
+    hx, hy = s_b - 24, wb - 3
+    cv2.line(img, P(hx - 14, hy - 70), P(hx, hy - 4), SHIRT, c.d(12))                         # sağ kol (üstten)
+    cv2.ellipse(img, P(hx, hy - 1), (c.d(9), c.d(7)), math.degrees(_A), 0, 360, SKIN, -1)  # yumruk
+    for k in range(3):
+        cv2.line(img, P(hx - 4 + k * 3.6, hy + 1), P(hx - 4 + k * 3.6, hy + 5.5), SKIND, c.d(0.6))
+
+
+def sharpen_close(img, t):
+    c = Cam(2.5, 100 - (W / 2) / 2.5, 168 - (WY0 + WY1) / 2 / 2.5)
+    camp_bg(img, c, t)
+    img[:] = cv2.GaussianBlur(img, (0, 0), 4)                                             # arka plan flu (odak kazıkta)
+    layer(img, stick_hands, c, t)
+    Lc, Le, wt = _tip(t)
+    for i, s0 in enumerate(STROKES):                                                       # uçuşan talaşlar
+        age = t - (s0 + 0.16)
+        if 0 <= age < 0.9:
+            for j in range(2):
+                bx, by = _O[0] + (Le - 8) * _AX[0] + (-9) * _NX[0], _O[1] + (Le - 8) * _AX[1] + (-9) * _NX[1]
+                x = bx + (14 + 6 * j + i * 2) * age; y = by - (34 - 10 * j) * age + 70 * age * age
+                ang = I(age * 700 + i * 60 + j * 90)
+                cv2.ellipse(img, c.p(x, y), (c.d(3.2), c.d(2)), ang, 20, 300, WOODL, c.d(1.4))
+                cv2.ellipse(img, c.p(x, y), (c.d(3.2), c.d(2)), ang, 20, 300, WOODD, c.d(0.4))
+    if t > SH - 0.4:                                                                       # sivri uçta parıltı "ting"
+        g = (t - (SH - 0.4)) / 0.4; r = 9 * math.sin(min(1.0, g) * math.pi) + 2
+        tx, ty = _O[0] + Le * _AX[0], _O[1] + Le * _AX[1]
+        for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            cv2.line(img, c.p(tx, ty), c.p(tx + dx * r, ty + dy * r), (255, 255, 255), c.d(1.2))
+        for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+            cv2.line(img, c.p(tx, ty), c.p(tx + dx * r * 0.45, ty + dy * r * 0.45), (255, 250, 210), c.d(0.7))
+        cv2.circle(img, c.p(tx, ty), c.d(1.6), (255, 255, 255), -1)
+
+
+def frame_at(t):
+    if t >= SH:
+        return _old_frame_at(t - SH)
+    img = np.zeros((H, W, 3), np.uint8)
+    sharpen_close(img, t)
+    img = poster(img); img[:WY0] = 0; img[WY1:] = 0
+    fr = np.ascontiguousarray(cv2.resize(img, (1080, 1920), interpolation=cv2.INTER_NEAREST))
+    im = Image.fromarray(fr); d = ImageDraw.Draw(im)
+    d.text((34, WY0 * 3 - 96), TOP, font=N.F_TOP, fill=(255, 255, 255))
+    im.paste(N.SKULL, (34 + I(N.F_TOP.getlength(TOP)) + 14, WY0 * 3 - 92), N.SKULL)
+    w = N.F_SUB.getlength(SHARP_SUB)
+    d.text((540 - w / 2, WY1 * 3 - 130), SHARP_SUB, font=N.F_SUB, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    return np.array(im)
