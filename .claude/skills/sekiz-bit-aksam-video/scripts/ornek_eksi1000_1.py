@@ -85,6 +85,144 @@ def qmark(img, x, y, t, col=WHITE):
     press_text(img, "?", x, y + int(2 * math.sin(t * 8 + x)), 10, col)
 
 
+# ================================================================= MEME YÜZLERİ (yakın plan, komik ifade)
+def meme_bg(img, col, t, dim=0.45):
+    img[:] = (img * dim).astype(np.uint8)
+    for j in range(18):
+        a = j / 18 * 6.28 + t * 0.7; r0, r1 = 62, 86 + 8 * math.sin(t * 6 + j)
+        cv2.line(img, (int(90 + math.cos(a) * r0), int(140 + math.sin(a) * r0)), (int(90 + math.cos(a) * r1), int(140 + math.sin(a) * r1)), col, 2)
+
+
+def zoom_in(img, u, cx, cy, z=3.0):
+    """Anlık yaklaşma: ilk 0.12 sn'de 1x -> z."""
+    zz = z if u > 0.12 else 1.0 + (z - 1.0) * (u / 0.12)
+    return Z(img, cx, cy, zz)
+
+
+def sunglasses(img, x, y, u, w=24):
+    e = min(1.0, max(0.0, (u - 0.25) / 0.35)); gy = int(y - 130 * (1 - e) ** 2)
+    cv2.rectangle(img, (x - w - 8, gy - 3), (x + w + 8, gy), (10, 8, 12), -1)
+    for sx in (-1, 1):
+        cv2.rectangle(img, (x + sx * (w // 2 + 4) - 12, gy - 3), (x + sx * (w // 2 + 4) + 12, gy + 9), (10, 8, 12), -1)
+        cv2.rectangle(img, (x + sx * (w // 2 + 4) - 9, gy + 1), (x + sx * (w // 2 + 4) - 6, gy + 3), WHITE, -1)
+
+
+def face_emu(img, t, u):
+    """Kendini beğenmiş emu + inen 'deal with it' gözlüğü."""
+    meme_bg(img, GOLD, t)
+    NECK, NECKD, FEA, FEAD = (90, 110, 150), (60, 80, 120), (96, 74, 62), (64, 48, 40)
+    cv2.fillPoly(img, [np.array([(70, CH), (78, 190), (102, 190), (116, CH)])], NECK)                       # uzun boyun
+    cv2.fillPoly(img, [np.array([(96, 190), (102, 190), (116, CH), (104, CH)])], NECKD)
+    for k in range(10):
+        cv2.line(img, (60 + k * 7, 236 + (k % 3) * 8), (66 + k * 7, CH), FEA, 3)                              # gövde tüyleri
+    cv2.ellipse(img, (90, 150), (40, 44), 0, 0, 360, FEA, -1)                                                # kafa: tüylü
+    for k in range(14):
+        a = k / 14 * 6.28; cv2.line(img, (int(90 + math.cos(a) * 36), int(150 + math.sin(a) * 40)), (int(90 + math.cos(a) * 46), int(150 + math.sin(a) * 50)), FEAD, 2)
+    cv2.ellipse(img, (92, 150), (28, 30), 0, 0, 360, NECK, -1)                                               # mavi yüz derisi
+    cv2.fillPoly(img, [np.array([(110, 158), (150, 164), (146, 172), (110, 172)])], (70, 60, 50))           # gaga
+    cv2.line(img, (112, 166), (146, 168), (40, 34, 30), 1)
+    cv2.line(img, (138, 168), (146, 162), (40, 34, 30), 2)                                                   # gaga ucunda sırıtış
+    cv2.ellipse(img, (84, 142), (9, 6), 0, 0, 360, (230, 120, 40), -1); cv2.line(img, (74, 139), (94, 139), NECKD, 3)   # yarı kapalı turuncu göz
+    img[143, 86] = (10, 8, 12)
+    sunglasses(img, 88, 142, u, 22)
+
+
+def face_cry(img, t, u):
+    """Ağlayan Avustralyalı asker: yamuk kaşlar, dev ıslak gözler, gözyaşı şelalesi."""
+    meme_bg(img, (80, 140, 220), t)
+    SK, SKD = (236, 188, 150), (200, 140, 104)
+    cv2.fillPoly(img, [np.array([(30, CH), (40, 230), (140, 230), (150, CH)])], (150, 130, 80))             # üniforma
+    cv2.ellipse(img, (90, 150), (40, 48), 0, 0, 360, SK, -1)
+    cv2.ellipse(img, (100, 152), (28, 44), 0, -70, 90, SKD, -1)
+    cv2.ellipse(img, (90, 108), (66, 12), 0, 0, 360, (110, 96, 60), -1)                                      # kabalak şapka (bir yanı katlı)
+    cv2.ellipse(img, (90, 100), (38, 22), 0, 180, 360, (130, 114, 70), -1)
+    cv2.fillPoly(img, [np.array([(130, 108), (156, 84), (150, 110)])], (110, 96, 60))
+    for sx in (-1, 1):
+        cv2.line(img, (90 + sx * 30, 130), (90 + sx * 8, 122), (60, 40, 30), 4)                             # içe kalkık üzgün kaşlar
+        ex = 90 + sx * 17
+        cv2.ellipse(img, (ex, 144), (12, 13), 0, 0, 360, WHITE, -1)
+        w = int(2 * math.sin(t * 20 + sx))
+        cv2.circle(img, (ex + w, 147), 6, (40, 30, 30), -1); cv2.circle(img, (ex + w - 2, 144), 2, WHITE, -1)
+        cv2.ellipse(img, (ex, 156), (12, 4), 0, 0, 180, (120, 180, 230), 2)                                  # dolmuş göz
+        for k in range(3):                                                                                   # gözyaşı akıntısı
+            ty = int(160 + ((t * 120 + k * 30) % 90))
+            cv2.line(img, (ex + sx * 6, 158), (ex + sx * (8 + k * 2), ty), (120, 180, 240), 3)
+    cv2.ellipse(img, (90, 182), (14, 8), 0, 180, 360, (110, 50, 50), -1)                                     # titreyen ters gülüş
+    cv2.ellipse(img, (90, 184), (10, 3), 0, 180, 360, (60, 30, 30), -1)
+
+
+def face_scream(img, t, u):
+    """Dehşet içinde Napolyon: dev bikorn şapka, fırlamış gözler, çığlık; şapkada tavşanlar."""
+    meme_bg(img, BAD, t, 0.4)
+    SK = (240, 214, 196)
+    cv2.fillPoly(img, [np.array([(28, CH), (40, 226), (140, 226), (152, CH)])], (110, 106, 118))
+    cv2.line(img, (90, 226), (90, CH), GOLD, 2)
+    cv2.ellipse(img, (90, 152), (38, 48), 0, 0, 360, SK, -1)
+    cv2.fillPoly(img, [np.array([(18, 114), (162, 114), (130, 76), (50, 76)])], (24, 20, 26))                # bikorn şapka
+    cv2.ellipse(img, (90, 82), (40, 14), 0, 180, 360, (24, 20, 26), -1)
+    cv2.circle(img, (60, 100), 5, (40, 70, 140), -1); cv2.circle(img, (60, 100), 2, RED, -1)
+    for k, rx in enumerate((70, 112)):                                                                       # şapkada tavşanlar
+        ry = 70 - int(3 * abs(math.sin(t * 12 + k)))
+        cv2.ellipse(img, (rx, ry), (10, 7), 0, 0, 360, (210, 200, 190), -1); cv2.circle(img, (rx + 7, ry - 6), 5, (210, 200, 190), -1)
+        cv2.line(img, (rx + 6, ry - 10), (rx + 4, ry - 22), (210, 200, 190), 2); cv2.line(img, (rx + 9, ry - 10), (rx + 11, ry - 22), (210, 200, 190), 2)
+        img[ry - 7, rx + 9] = (10, 8, 12)
+    for sx in (-1, 1):
+        cv2.circle(img, (90 + sx * 16, 140), 13, WHITE, -1); cv2.circle(img, (90 + sx * 16, 140), 3, (10, 8, 12), -1)   # fırlamış gözler
+        cv2.line(img, (90 + sx * 30, 120), (90 + sx * 6, 116), (60, 50, 50), 3)                              # havaya kalkmış kaşlar
+    cv2.ellipse(img, (90, 180), (14, 20), 0, 0, 360, (60, 20, 24), -1)                                       # çığlık
+    cv2.ellipse(img, (90, 192), (8, 6), 0, 0, 360, (200, 80, 90), -1)
+    for k in range(4):
+        cv2.line(img, (40 - k * 6, 150 + k * 10), (26 - k * 6, 150 + k * 10), WHITE, 1)                       # titreme çizgileri
+        cv2.line(img, (140 + k * 6, 150 + k * 10), (154 + k * 6, 150 + k * 10), WHITE, 1)
+
+
+def face_confused(img, t, u):
+    """Kafası karışmış Avusturya askeri: biri yukarı biri aşağı kaş, şaşı gözler, etrafta soru işaretleri ve sayılar."""
+    meme_bg(img, (160, 160, 200), t)
+    SK, SKD = (236, 188, 150), (200, 140, 104)
+    cv2.fillPoly(img, [np.array([(28, CH), (40, 226), (140, 226), (152, CH)])], (230, 228, 220))
+    cv2.line(img, (60, 236), (120, 236), RED, 3)
+    cv2.ellipse(img, (90, 152), (38, 46), 0, 0, 360, SK, -1)
+    cv2.ellipse(img, (100, 154), (26, 42), 0, -70, 90, SKD, -1)
+    cv2.rectangle(img, (52, 92), (128, 112), (24, 20, 26), -1)                                               # siyah şapka
+    cv2.rectangle(img, (46, 108), (134, 114), (24, 20, 26), -1)
+    cv2.circle(img, (90, 100), 4, GOLD, -1)
+    cv2.line(img, (60, 128), (82, 120), (60, 40, 30), 4)                                                     # sol kaş yukarı
+    cv2.line(img, (98, 132), (120, 134), (60, 40, 30), 4)                                                    # sağ kaş düz
+    for sx, (px, py) in ((-1, (-4, -3)), (1, (4, 3))):                                                       # şaşı gözler
+        cv2.circle(img, (90 + sx * 17, 144), 10, WHITE, -1)
+        cv2.circle(img, (90 + sx * 17 + px, 144 + py), 4, (10, 8, 12), -1)
+    cv2.circle(img, (96, 182), 5, (110, 50, 50), -1)                                                         # küçük "o" ağız
+    cv2.circle(img, (96, 182), 2, (60, 30, 30), -1)
+    sym = ["?", "?", "!?", "1+1", "?", "x"]
+    for k, sy in enumerate(sym):                                                                             # dönen semboller
+        a = k / len(sym) * 6.28 + t * 1.5
+        press_text(img, sy, int(90 + math.cos(a) * 66), int(150 + math.sin(a) * 70), 8, CREAM if k % 2 else GOLD)
+
+
+def face_sideeye(img, t, u):
+    """Fransız asker: önce kendinden emin, sonra gözler yana kayıyor, terliyor."""
+    meme_bg(img, (120, 140, 200), t)
+    SK, SKD = (236, 188, 150), (200, 140, 104)
+    cv2.fillPoly(img, [np.array([(28, CH), (40, 226), (140, 226), (152, CH)])], (60, 80, 140))
+    cv2.ellipse(img, (90, 152), (38, 46), 0, 0, 360, SK, -1)
+    cv2.ellipse(img, (100, 154), (26, 42), 0, -70, 90, SKD, -1)
+    cv2.rectangle(img, (56, 84), (124, 110), (60, 80, 140), -1)                                              # kepi
+    cv2.rectangle(img, (56, 84), (124, 92), (190, 40, 50), -1)
+    cv2.ellipse(img, (90, 112), (40, 6), 0, 0, 180, (30, 30, 40), -1)
+    e = min(1.0, max(0.0, (u - 0.4) / 0.5))                                                                  # gözler yavaşça sağa kayar
+    for sx in (-1, 1):
+        cv2.ellipse(img, (90 + sx * 17, 144), (11, 6), 0, 0, 360, WHITE, -1)
+        cv2.circle(img, (90 + sx * 17 + int(-2 + 9 * e), 144), 4, (10, 8, 12), -1)
+        cv2.line(img, (90 + sx * 17 - 11, 137), (90 + sx * 17 + 11, 137 - int(2 * e)), (60, 40, 30), 3)
+    cv2.line(img, (72, 172), (108, 172), (60, 40, 30), 4)                                                    # bıyık
+    cv2.line(img, (82, 184), (100, 184), (110, 50, 50), 2)                                                   # gergin düz ağız
+    if e > 0.3:                                                                                              # ter damlası
+        dy = int((t * 40) % 30)
+        cv2.ellipse(img, (128, 120 + dy), (4, 6), 0, 0, 360, (140, 200, 250), -1)
+        cv2.ellipse(img, (60, 128 + (dy + 12) % 30), (3, 5), 0, 0, 360, (140, 200, 250), -1)
+
+
 # ================================================================= 1) BÜYÜK EMU SAVAŞI (1932)
 def outback(img, t):
     vgrad(img, [(120, 170, 210), (170, 200, 220), (240, 200, 150), (250, 170, 110)], 0, 180)
@@ -133,6 +271,14 @@ def truck(img, x, y, t, firing=False, jam=False):
 
 
 def s_emu(t):
+    if JAM + 0.8 <= t < RETREAT:
+        img = np.zeros((CH, CW, 3), np.uint8); outback(img, t); face_emu(img, t, t - JAM - 0.8); return img
+    if t >= RETREAT:
+        img = np.zeros((CH, CW, 3), np.uint8); outback(img, t); face_cry(img, t, t - RETREAT); return minus_stamp(img, t, RETREAT)
+    return Z(_s_emu(t), 84, 212, 1.5)
+
+
+def _s_emu(t):
     img = np.zeros((CH, CW, 3), np.uint8); outback(img, t)
     if t < TWIST:                                                                         # ilk kare: ciddi asker, makineli tüfek, karşıda emular
         truck(img, 132, 220, t)
@@ -252,7 +398,10 @@ def s_nap(t):
         if t >= NOTRUN:
             qmark(img, 70, 176, t, GOLD)
         return Z(img)
-    if t < FLEE:                                                                          # 16. sn: tavşan istilası, kırmızı flaş
+    if ATTACK + 0.35 <= t < FLEE:                                                         # 16. sn: dehşet yüzü
+        face_scream(img, t, t - ATTACK)
+        return np.roll(img, shake(t, ATTACK + 0.35, 0.5, 4), 1)
+    if t < FLEE:                                                                          # tavşan istilası, kırmızı flaş
         u = t - ATTACK
         napoleon(img, 74, 222, t, scared=True)
         for k in range(48):
@@ -305,6 +454,15 @@ def aus_soldier(img, x, yb, t, ph=0.0, fight=False, drunk=False, h=26):
 
 
 def s_kar(t):
+    if t >= NOTURK:
+        img = np.zeros((CH, CW, 3), np.uint8); night_camp(img, t); face_confused(img, t, t - NOTURK)
+        if NOTURK <= t < K_ST:
+            press_text(img, "0 TÜRK", 90, 70, 16, CREAM)
+        return minus_stamp(img, t, K_ST)
+    return Z(_s_kar(t), 90, 214, 1.5)
+
+
+def _s_kar(t):
     img = np.zeros((CH, CW, 3), np.uint8); night_camp(img, t)
     fire = (90, 214)
     if t < DRINK:                                                                         # ordu gece yürüyor
@@ -377,6 +535,19 @@ def tank(img, x, y, t, s=1.0):
 
 
 def s_mag(t):
+    if t >= FALL:
+        img = np.zeros((CH, CW, 3), np.uint8); vgrad(img, [(90, 120, 160), (150, 170, 190)], 0, CH)
+        face_sideeye(img, t, t - FALL)
+        img = np.roll(img, 18, 0); img[:18] = img[18]                                     # yüzü aşağı al: damga şapkaya binmesin
+        if t < FALL + 0.9:
+            press_text(img, "6 HAFTA", 90, 70, 16, CREAM)
+        return minus_stamp(img, t, FALL + 0.9)
+    if t < AROUND:
+        return Z(_s_mag(t), 90, 200, 1.45)
+    return _s_mag(t)
+
+
+def _s_mag(t):
     img = np.zeros((CH, CW, 3), np.uint8)
     vgrad(img, [(90, 120, 160), (150, 170, 190), (210, 200, 180)], 0, 170)
     cv2.fillPoly(img, [np.array([(0, 166), (80, 150), (CW, 160), (CW, 180), (0, 180)])], (80, 110, 70))
@@ -427,8 +598,8 @@ _THUMBS = {}
 
 def _thumbs():
     if not _THUMBS:
-        spec = [(s_emu, 5.0, (0, 40, 180, 280)), (s_nap, 16.5, (10, 60, 170, 300)),
-                (s_kar, 26.0, (0, 60, 160, 300)), (s_mag, 36.0, (0, 30, 180, 270))]
+        spec = [(s_emu, 7.5, (10, 40, 170, 280)), (s_nap, 16.5, (10, 40, 170, 280)),
+                (s_kar, 28.0, (10, 40, 170, 280)), (s_mag, 38.0, (10, 40, 170, 280))]
         for k, (fn, tt, (x0, y0, x1, y1)) in enumerate(spec):
             _THUMBS[k] = cv2.resize(fn(tt)[y0:y1, x0:x1], (76, 96), interpolation=cv2.INTER_AREA)
     return _THUMBS
