@@ -15,7 +15,9 @@ NENE, BABY, CHARGE, N_ST = 10.53, 12.7, 14.88, 17.06
 SULLY, DEAD, GLIDE, WINGS, ALL, S_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
 HEZ, JUMP, FLY, H_ST, END = 30.12, 32.3, 34.47, 36.65, 38.8
 TRIES = (0.25, 0.85, 1.45)
-MEME0, MEME_END = 1.85, 3.1                                                            # 'giga chad' yakın plan
+MEME0, MEME_END = 1.85, 3.1
+import os as _os
+MEME_STYLE = _os.environ.get('MEME_STYLE', 'gigachad')                                     # 'gigachad' (siyah-beyaz) / 'gozluk' (renkli + inen gözlük)                                                            # 'giga chad' yakın plan
 MUSIC = dict(style='yok')
 CY1, CY2 = A.CY1, A.CY2
 CAPS = [(-0.2, END, "Tarihin En [Aura] Anları #4", 230),
@@ -109,17 +111,22 @@ def meme_face(t):
     img = cv2.resize(crop, (CW, CH), interpolation=cv2.INTER_NEAREST)
     if u < 0.12:
         return img
-    g = img.mean(-1, keepdims=True)                                                             # siyah-beyaz, karanlık arka plan
-    img[:] = (np.repeat(g, 3, -1) * 0.45).astype(np.uint8)
+    if MEME_STYLE == 'gozluk':
+        img[:] = (img * 0.55).astype(np.uint8)                                                  # renkli, karanlık arka plan
+    else:
+        g = img.mean(-1, keepdims=True)                                                         # siyah-beyaz, karanlık arka plan
+        img[:] = (np.repeat(g, 3, -1) * 0.45).astype(np.uint8)
     for jj in range(18):                                                                        # altın aura ışınları
         a = jj / 18 * 6.28 + t * 0.7; r0, r1 = 58, 80 + 8 * math.sin(t * 6 + jj)
         cv2.line(img, (int(90 + math.cos(a) * r0), int(132 + math.sin(a) * r0)), (int(90 + math.cos(a) * r1), int(132 + math.sin(a) * r1)), GOLD, 2)
     x, y = 90, 132
     L1, L2, M, D1, D2 = (246, 242, 232), (210, 214, 222), (150, 156, 168), (100, 106, 118), (44, 40, 60)
+    if MEME_STYLE == 'gozluk':
+        L1, L2, M, D1, D2 = (255, 214, 170), (236, 188, 150), (200, 140, 104), (150, 96, 70), (60, 40, 30)
     cv2.fillPoly(img, [np.array([(x - 22, y + 40), (x + 22, y + 40), (x + 28, y + 76), (x - 28, y + 76)])], M)          # kalın boyun
     cv2.fillPoly(img, [np.array([(x + 4, y + 40), (x + 22, y + 40), (x + 28, y + 76), (x + 6, y + 76)])], D1)
-    cv2.fillPoly(img, [np.array([(x - 70, CH), (x - 60, y + 76), (x + 60, y + 76), (x + 70, CH)])], L1)               # beyaz gömlek
-    cv2.fillPoly(img, [np.array([(x + 10, y + 76), (x + 60, y + 76), (x + 70, CH), (x + 14, CH)])], L2)
+    cv2.fillPoly(img, [np.array([(x - 70, CH), (x - 60, y + 76), (x + 60, y + 76), (x + 70, CH)])], (246, 242, 232))   # beyaz gömlek
+    cv2.fillPoly(img, [np.array([(x + 10, y + 76), (x + 60, y + 76), (x + 70, CH), (x + 14, CH)])], (210, 214, 222))
     cv2.ellipse(img, (x, y + 62), (22, 7), 0, 0, 360, (200, 166, 106), 3); cv2.line(img, (x, y + 55), (x + 2, 0), (200, 166, 106), 3)   # ilmek + ip
     head = np.array([(x - 27, y - 36), (x + 27, y - 36), (x + 31, y - 10), (x + 33, y + 6), (x + 30, y + 30),
                      (x + 13, y + 50), (x - 13, y + 50), (x - 30, y + 30), (x - 33, y + 6), (x - 31, y - 10)])          # köşeli kafa, kare çene
@@ -143,6 +150,13 @@ def meme_face(t):
     cv2.line(img, (x - 9, y + 30), (x + 6, y + 30), D2, 2); cv2.line(img, (x + 6, y + 30), (x + 12, y + 27), D2, 2)      # tek taraflı yarım gülümseme
     cv2.line(img, (x - 6, y + 33), (x + 6, y + 33), M, 1)
     cv2.polylines(img, [np.array([(x - 31, y - 10), (x - 33, y + 6), (x - 30, y + 30), (x - 13, y + 50)])], False, L1, 2)     # sol kenar ışığı (havalı)
+    if MEME_STYLE == 'gozluk':                                                                  # "deal with it" piksel gözlük yukarıdan iner
+        e = min(1.0, max(0.0, (u - 0.15) / 0.35)); gy = int(y - 8 - 120 * (1 - e) ** 2)
+        cv2.rectangle(img, (x - 30, gy - 3), (x + 30, gy), (10, 8, 12), -1)
+        for sx in (-1, 1):
+            cv2.rectangle(img, (x + sx * 16 - 12, gy - 3), (x + sx * 16 + 12, gy + 9), (10, 8, 12), -1)
+            cv2.rectangle(img, (x + sx * 16 - 9, gy + 1), (x + sx * 16 - 6, gy + 3), (246, 242, 232), -1)
+        cv2.line(img, (x - 34, gy - 1), (x - 30, gy - 1), (10, 8, 12), 3); cv2.line(img, (x + 30, gy - 1), (x + 34, gy - 1), (10, 8, 12), 3)
     return img
 
 
