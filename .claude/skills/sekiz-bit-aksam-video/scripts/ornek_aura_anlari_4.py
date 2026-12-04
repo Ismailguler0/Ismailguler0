@@ -495,9 +495,18 @@ def s_sully(t):
     plane(img, 100, 216, 0.0, 1.2)
     for k in range(8):                                                                     # kanatta yolcular
         figure(img, 86 + k * 4, 228 + (k % 2), 10, [(150, 26, 30), (60, 64, 76), (120, 130, 70), (44, 40, 60)][k % 4], arms='none')
-    for k, fx in enumerate((20, 160)):                                                     # feribotlar
-        bx = int(fx + (1 - 2 * k) * (t - WINGS) * 6)
-        cv2.rectangle(img, (bx - 14, 226), (bx + 14, 234), (246, 242, 232), -1); cv2.rectangle(img, (bx - 8, 218), (bx + 8, 226), (255, 200, 130), -1)
+    for k, fx in enumerate((22, 158)):                                                     # kurtarmaya gelen feribotlar
+        d = 1 if k == 0 else -1; bx = int(fx + d * min(t - WINGS, 3.0) * 6)
+        hull = np.array([(bx - 18 * d, 226), (bx + 14 * d, 226), (bx + 22 * d, 230), (bx + 14 * d, 236), (bx - 18 * d, 236)])
+        cv2.fillPoly(img, [hull], (246, 242, 232)); cv2.polylines(img, [hull], True, OUT, 1)
+        cv2.line(img, (bx - 18 * d, 232), (bx + 18 * d, 232), (60, 120, 160), 2)                      # mavi şerit
+        cv2.rectangle(img, (min(bx - 12 * d, bx + 8 * d), 218), (max(bx - 12 * d, bx + 8 * d), 226), (230, 232, 236), -1)   # kabin
+        cv2.rectangle(img, (min(bx - 12 * d, bx + 8 * d), 218), (max(bx - 12 * d, bx + 8 * d), 226), OUT, 1)
+        for w in range(4):
+            wx = bx - 10 * d + w * 5 * d; cv2.rectangle(img, (wx - 1, 220), (wx + 1, 223), (60, 120, 160), -1)
+        cv2.rectangle(img, (min(bx - 4 * d, bx), 213), (max(bx - 4 * d, bx), 218), (230, 232, 236), -1)  # köprü üstü
+        for q in range(5):                                                                 # arkada köpük izi
+            ex = bx - (22 + q * 6) * d; cv2.line(img, (ex - 2, 234 + q % 2), (ex + 2, 234 + q % 2), (230, 246, 250), 1)
     if t >= ALL:
         press_text(img, "155/155", 90, 90, 12, CREAM)
     if t >= S_ST:
@@ -507,27 +516,65 @@ def s_sully(t):
 
 # ================================================================= 4) HEZARFEN
 def bosphorus(img, t):
+    """İstanbul, gün batımı: taş Galata Kulesi, kırmızı çatılı evler, Boğaz'da kayıklar, martılar, Üsküdar camileri."""
     vgrad(img, [(60, 26, 50), (130, 44, 60), (220, 90, 70), (250, 150, 90), (255, 196, 120)], 0, 200)
-    cv2.circle(img, (110, 190), 14, (255, 214, 140), -1); glow(img, 110, 190, 50, (255, 200, 130), 0.3)
+    for k in range(4):                                                                     # ince bulutlar
+        cx = int((k * 60 + t * 3) % 240) - 30; cv2.ellipse(img, (cx, 60 + k * 26), (30, 3), 0, 0, 360, (250, 150, 110) if k % 2 else (220, 110, 120), -1)
+    cv2.circle(img, (112, 192), 15, (255, 214, 140), -1); glow(img, 112, 192, 56, (255, 200, 130), 0.3)
     sea(img, 200, t, (60, 90, 120), (20, 30, 54), (255, 200, 130))
-    cv2.fillPoly(img, [np.array([(0, 150), (40, 160), (52, 200), (0, 200)])], (60, 42, 96))           # Galata yakası
-    cv2.rectangle(img, (14, 60), (32, 200), (150, 140, 120), -1); cv2.rectangle(img, (14, 60), (32, 200), OUT, 1)   # kule
-    for y in range(80, 196, 14):
-        cv2.rectangle(img, (20, y), (25, y + 6), (20, 16, 40), -1)
-    cv2.rectangle(img, (11, 56), (35, 62), (170, 160, 140), -1)
-    cv2.fillPoly(img, [np.array([(12, 56), (34, 56), (23, 32)])], (60, 64, 76))                       # külah
-    cv2.fillPoly(img, [np.array([(150, 196), (CW, 186), (CW, 204), (140, 204)])], (60, 42, 96))      # Üsküdar
-    for mx, w in ((160, 10), (172, 7)):
-        cv2.ellipse(img, (mx, 190), (w, w - 2), 0, 180, 360, (100, 60, 120), -1)
-    for mx in (150, 180):
-        cv2.line(img, (mx, 196), (mx, 172), (100, 60, 120), 2)
-        cv2.fillPoly(img, [np.array([(mx - 2, 172), (mx + 2, 172), (mx, 166)])], (100, 60, 120))
+    for k in range(16):                                                                    # güneşin sudaki yansıması
+        y = 202 + k * 5; w = 4 + k; cv2.line(img, (112 - w, y), (112 + w - (k % 3), y), (255, 200, 130), 1)
+    cv2.fillPoly(img, [np.array([(0, 140), (50, 156), (66, 202), (0, 202)])], (70, 46, 60))               # Galata yamacı
+    rng = np.random.default_rng(21)
+    for k in range(12):                                                                    # kırmızı çatılı ahşap evler
+        hx = int(rng.uniform(0, 56)); hy = int(150 + rng.uniform(0, 44)) + hx // 6
+        cv2.rectangle(img, (hx, hy), (hx + 9, hy + 7), (200, 176, 140), -1)
+        cv2.fillPoly(img, [np.array([(hx - 1, hy), (hx + 10, hy), (hx + 4, hy - 4)])], (170, 60, 50))
+        img[hy + 3, hx + 3] = (255, 214, 140)
+    cv2.rectangle(img, (14, 64), (32, 200), (170, 160, 140), -1)                           # taş kule
+    for yy in range(66, 200, 5):
+        off = 0 if (yy // 5) % 2 else 3
+        for xx in range(14 + off, 32, 6):
+            cv2.rectangle(img, (xx, yy), (xx + 5, yy + 4), (150, 140, 120), 1)
+    cv2.line(img, (31, 64), (31, 200), (120, 110, 100), 1)
+    for yy in range(84, 196, 16):
+        cv2.rectangle(img, (21, yy), (25, yy + 7), (20, 16, 40), -1); cv2.ellipse(img, (23, yy), (2, 2), 0, 180, 360, (20, 16, 40), -1)
+    cv2.rectangle(img, (9, 58), (37, 64), (190, 180, 160), -1)                              # balkon
+    for xx in range(10, 37, 3): cv2.line(img, (xx, 58), (xx, 64), (120, 110, 100), 1)
+    cv2.rectangle(img, (12, 50), (34, 58), (170, 160, 140), -1)
+    for xx in range(14, 33, 5): cv2.rectangle(img, (xx, 51), (xx + 2, 56), (20, 16, 40), -1)
+    cv2.fillPoly(img, [np.array([(10, 50), (36, 50), (23, 24)])], (60, 64, 76))            # külah
+    cv2.line(img, (23, 24), (23, 18), (200, 160, 80), 1)
+    cv2.fillPoly(img, [np.array([(130, 198), (CW, 184), (CW, 206), (122, 206)])], (70, 46, 60))      # Üsküdar kıyısı
+    for k in range(8):
+        hx = 132 + k * 6; cv2.rectangle(img, (hx, 194 - k % 3), (hx + 5, 200), (200, 176, 140), -1)
+    for mx, w in ((158, 12), (174, 8)):                                                    # cami kubbeleri
+        cv2.rectangle(img, (mx - w, 186), (mx + w, 198), (170, 160, 150), -1)
+        cv2.ellipse(img, (mx, 186), (w, w - 3), 0, 180, 360, (110, 106, 118), -1)
+        cv2.line(img, (mx, 186 - w + 3), (mx, 186 - w - 1), (200, 160, 80), 1)
+    for mx in (144, 172, 188):                                                             # minareler
+        cv2.line(img, (mx, 198), (mx, 166), (200, 196, 190), 2); cv2.line(img, (mx - 2, 178), (mx + 2, 178), (200, 196, 190), 1)
+        cv2.fillPoly(img, [np.array([(mx - 2, 166), (mx + 2, 166), (mx, 158)])], (110, 106, 118))
+    for k in range(3):                                                                     # Boğaz'da kayıklar
+        bx = int((60 + k * 40 + t * (3 + k)) % 200) - 10; by = 216 + k * 16
+        cv2.fillPoly(img, [np.array([(bx - 8, by), (bx + 8, by), (bx + 5, by + 3), (bx - 5, by + 3)])], (110, 70, 50))
+        cv2.line(img, (bx, by), (bx, by - 9), (70, 46, 34), 1)
+        cv2.fillPoly(img, [np.array([(bx, by - 9), (bx + 6, by - 2), (bx, by - 2)])], (246, 242, 232))
+    for k in range(5):                                                                     # martılar
+        mx = int((k * 37 + t * 14) % 200) - 10; my = 90 + (k * 19) % 60
+        ph = 2 if int(t * 6 + k) % 2 else 0
+        cv2.line(img, (mx - 3, my - ph), (mx, my), (246, 242, 232), 1); cv2.line(img, (mx, my), (mx + 3, my - ph), (246, 242, 232), 1)
 
 
-def hezarfen(img, x, y, t, spread=1.0, flap=0.0):
+def hezarfen(img, x, y, t, spread=1.0, flap=0.0, shadow=False):
     w = int(26 * spread); f = int(4 * math.sin(flap))
-    cv2.fillPoly(img, [np.array([(x, y - 14), (x - w, y - 22 + f), (x - w + 6, y - 10), (x, y - 8)])], (246, 242, 232))
-    cv2.fillPoly(img, [np.array([(x, y - 14), (x + w, y - 22 + f), (x + w - 6, y - 10), (x, y - 8)])], (246, 242, 232))
+    if shadow:                                                                             # sudaki gölge
+        cv2.ellipse(img, (x, 240), (w, 3), 0, 0, 360, (20, 30, 54), -1)
+    for sx in (-1, 1):
+        cv2.fillPoly(img, [np.array([(x, y - 14), (x + sx * w, y - 22 + f), (x + sx * (w - 6), y - 10), (x, y - 8)])], (246, 242, 232))
+        for q in range(4):                                                                 # tüy deseni
+            fx = x + sx * int((q + 1) * w / 5); cv2.line(img, (fx, y - 16 + f * q // 4), (fx - sx * 2, y - 9), (200, 196, 190), 1)
+        cv2.line(img, (x, y - 14), (x + sx * w, y - 22 + f), WOOD_D, 1)
     cv2.line(img, (x - w, y - 22 + f), (x + w, y - 22 + f), WOOD_D, 1)
     figure(img, x, y, 26, (60, 120, 160), None, arms='none', legs=(110, 70, 50))
     cv2.ellipse(img, (x, y - 24), (4, 3), 0, 180, 360, (246, 242, 232), -1)               # sarık
@@ -541,11 +588,15 @@ def s_hez(t):
     if t < H_ST:
         u = (t - JUMP) / (H_ST - JUMP)
         x = int(23 + u * 140); y = int(56 + u * 120 - 26 * math.sin(u * math.pi))
-        hezarfen(img, x, y, t, 1.0, t * 10)
+        hezarfen(img, x, y, t, 1.0, t * 10, shadow=True)
         if t >= FLY and t < FLY + 0.15:
             flash(img, CREAM, 0.4)
-        for k in range(6):                                                                 # izleyen kalabalık (kıyı)
-            figure(img, 4 + k * 7, 160, 12, [(150, 26, 30), (60, 64, 76)][k % 2], 'fez' if k % 2 else None, arms='none')
+        for k in range(8):                                                                 # izleyen kalabalık (kıyı), eller havada
+            fx, fy = 36 + k * 4, 196 - k // 2
+            if k % 2:
+                man_up(img, fx, fy, 11, [(150, 26, 30), (60, 64, 76), (120, 130, 70)][k % 3], 'fez')
+            else:
+                figure(img, fx, fy, 11, [(150, 26, 30), (60, 64, 76), (120, 130, 70)][k % 3], None, arms='none')
         return img
     hezarfen(img, 165, 186, t, 0.7)
     for k in range(5):
