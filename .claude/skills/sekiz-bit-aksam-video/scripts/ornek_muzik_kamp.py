@@ -6,6 +6,7 @@ spec = importlib.util.spec_from_file_location('m', '/home/user/esik-araclar/meme
 SR = 48000
 # zaman çizelgesi (meme_kamp_hd.py ile aynı)
 R1, R2, BEND, R3, DRINK, R4, LOOP, DUR = 8.3, 9.0, 9.7, 11.3, 12.3, 14.7, 16.0, 16.5
+HAPPY = 1.7                                          # neşeli melodinin sesi (0.85 = eski)
 TENSE = [(R1, BEND), (R3, DRINK), (R4, LOOP)]
 N = int(SR * DUR); rng = np.random.default_rng(5)
 happy = np.zeros(N); tense = np.zeros(N)
@@ -85,11 +86,12 @@ for a, z in TENSE:
     gate[(x >= a) & (x < z)] = 0
 gate = np.convolve(gate, np.ones(int(0.012 * SR)) / int(0.012 * SR), mode='same')
 fade = np.ones(N); fade[-int(0.5 * SR):] = np.linspace(1, 0, int(0.5 * SR))
-music = (happy * gate * 0.85 + tense) * fade
+ref = (happy * gate * 0.85 + tense) * fade                 # seviye referansı (eski karışım)
+music = (happy * gate * HAPPY + tense) * fade
 
 raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', sys.argv[1], '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
 sfx = np.zeros(N); v = np.frombuffer(raw, np.float32).astype(float)[:N]; sfx[:len(v)] = v
-mr = np.sqrt(np.mean(music ** 2)) + 1e-9; srm = np.sqrt(np.mean(sfx ** 2)) + 1e-9
+mr = np.sqrt(np.mean(ref ** 2)) + 1e-9; srm = np.sqrt(np.mean(sfx ** 2)) + 1e-9
 mix = music * (srm / mr) * 10 ** (-4 / 20) + sfx
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.8
 tmp = sys.argv[2] + '.raw.wav'
