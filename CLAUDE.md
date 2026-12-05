@@ -73,6 +73,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   İzleme eğrisi: ilk ~5 sn'de ~%40 kayıp (B2 ile aynı), ~10. sn'de %50'nin altı.
   Ders: tanınmayan yabancı kahramanla açmak yine tutmadı (B2 ve B4 ortak noktası). Ters köşe + meme 2. sn'de verildi ama hemen ardından "1885, cezası değişti" sakin sonuç sahnesi gelince enerji düştü. Kanca sonrası tırmanmalı, sonuç/epilog sahnesiyle devam etmemeli.
   Kural: Bölüm 5 tanınan/Türk kahramanla açılsın (B1 ve B3 tuttu); ilk 5 sn'de iki vuruş arka arkaya; son kartta tartışmalı "Bence en AURA X" sorusu kalsın.
+- **İzleme eğrisi karşılaştırması B1 vs B4 (Aralık 2026, kullanıcının ekran görüntülerinden):** B1 güncel 72.165 görüntüleme, ort. 27 sn, 70 takip, 413 paylaşım, 489 kaydetme.
+  Kalan izleyici B1 / B4: 2. sn %83 / %85 (kanca ikisinde de aynı), 5. sn %78 / %69, **10. sn %72 / %50**, 20. sn %56 / %40, son %17 / %19.
+  Fark 2-10. sn arasında. B1'in ilk 10 sn'si 4-5 basamaklı merdiven: her ~2 sn'de yeni ve daha büyük bilgi (vuruldu → inmedi → kurşun kâğıda saplandı → 90 dk konuştu). B4 sonucu 1,8 sn'de söyleyip ("3'ünde de ölmedi") 8 sn boyunca bilinen denemeleri gösterdi, üstüne sakin epilog geldi.
+  **Kural (merdiven):** ilk 10 sn tek hikâye, en az 4 basamak, her yazı bir sonrakini merak ettirmeli; sonucu söyleyip sonra gösterme; en büyük sürpriz 8-10. sn'de, ardından hemen yeni hikâye. Son kart 2-3 sn (B4'te sondaki düşüş daha yumuşak).
 - **Kamp memesi ("Bu adam bir daha kampa gitmez 💀", izometrik piksel ada, kendi bestemiz müzik, 17,8 sn): Instagram Reels 2 saatte 16 görüntüleme, kullanıcı sildi** (Aralık 2026, Aura 5'ten önce 14:00'te paylaşıldı).
   Ders: gerçek görüntülü meme akımını çizimle taklit etmek tutmadı; kanalın tutan türü değil (tarih/Aura, korku hikâyesi). Meme formatına dönme.
   Bir dahakine silmeden önce en az 24 saat bekle; silmek yerine "Arşivle" (veri kalır, geri açılabilir) ve istatistik ekran görüntüsünü al.
