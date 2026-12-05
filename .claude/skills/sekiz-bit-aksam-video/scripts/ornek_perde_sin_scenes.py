@@ -6,7 +6,7 @@ from PIL import Image
 from common import *
 import chars
 
-KNOCKS = [1.30, 1.52, 1.74, 6.40, 6.62, 6.84, 13.10, 13.34, 13.58, 27.45, 27.70, 27.95, 39.30, 39.55, 39.80]
+KNOCKS = [1.30, 1.52, 1.74, 6.40, 6.62, 6.84, 7.60, 7.82, 8.04, 27.45, 27.70, 27.95, 39.30, 39.55, 39.80]
 WARM = C(255, 190, 120)
 COLD = C(150, 175, 225)
 
@@ -300,7 +300,7 @@ def shot_child(t, u):
     if k:
         hm = np.roll(hm, int(5 * k), axis=1)
     img *= (1 - 0.6 * ap * hm * cv2.GaussianBlur(cm, (0, 0), 6))[..., None]
-    blink = any(abs(t - b) < 0.07 for b in (13.12, 14.95))
+    blink = any(abs(t - b) < 0.07 for b in (7.62, 9.45))
     Lc = child_layers()[1 if blink else 0]
     dy = int(round(4 * math.sin(2 * math.pi * t / 3.4)))
     Lc = np.roll(Lc, dy, axis=0)
@@ -722,8 +722,8 @@ def shot_phone(t, u):
 
 # ================================================================ kurgu
 END = 42.2
-SHOTS = [(0.00, shot_house), (4.00, shot_tall), (6.90, shot_village), (10.00, shot_clock), (12.40, shot_child),
-         (15.55, shot_print_out), (18.46, shot_print_in), (19.55, shot_door), (23.20, shot_villagers), (25.40, shot_nine),
+SHOTS = [(0.00, shot_house), (4.00, shot_tall), (6.88, shot_child), (10.06, shot_print_out), (12.94, shot_print_in),
+         (14.00, shot_village), (16.40, shot_clock), (19.55, shot_door), (23.20, shot_villagers), (25.40, shot_nine),
          (27.30, shot_curtain), (30.20, shot_lamp), (31.50, shot_close), (32.90, shot_ghost), (36.25, shot_phone),
          (39.92, lambda t, u: shot_curtain(t, u, 1.12)), (END, None)]
 

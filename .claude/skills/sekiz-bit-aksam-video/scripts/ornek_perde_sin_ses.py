@@ -6,7 +6,7 @@ from scipy.signal import fftconvolve, butter, sosfilt
 
 SR = 48000; DUR = 46.7; N = int(SR * DUR)
 D = '/home/user/Ismailguler0/.claude/ses-kutuphanesi/'
-KNOCKS = [1.30, 1.52, 1.74, 6.40, 6.62, 6.84, 13.10, 13.34, 13.58, 27.45, 27.70, 27.95, 39.30, 39.55, 39.80]
+KNOCKS = [1.30, 1.52, 1.74, 6.40, 6.62, 6.84, 7.60, 7.82, 8.04, 27.45, 27.70, 27.95, 39.30, 39.55, 39.80]
 rng = np.random.default_rng(5)
 x = np.arange(N) / SR
 
@@ -101,25 +101,25 @@ music *= mus_env
 # ---------------------------------------------------------------- efektler (gerçek kayıtlar)
 amb = np.zeros(N); fx = np.zeros(N)
 wind = norm(np.tile(load('ruzgar_ortam.ogg', 4.0), 3)[:N], r=1.0)
-amb += wind[:N] * np.interp(x, [0, 12.4, 13.0, 15.5, 16.0, 19.5, 23.2, 27.3, 32.9, 36.3, DUR], [1, 1, 0.35, 0.35, 0.2, 0.2, 0.8, 0.35, 0.6, 0.3, 0.6])
+amb += wind[:N] * np.interp(x, [0, 6.8, 7.1, 12.9, 13.1, 13.9, 14.1, 16.3, 16.6, 19.5, 23.2, 27.3, 32.9, 36.3, DUR], [1, 1, 0.35, 0.35, 0.2, 0.2, 0.9, 0.9, 0.35, 0.2, 0.8, 0.35, 0.6, 0.3, 0.6])
 cr = fitN(load('gece_circir.ogg'))
-crk = norm(cr[:N], r=0.6) * np.interp(x, [0, 3.8, 4.2, 6.9, 7.2, 10.0, 10.4, DUR], [1, 1, 0.3, 0.3, 1, 1, 0, 0])
+crk = norm(cr[:N], r=0.6) * np.interp(x, [0, 3.8, 4.2, 6.8, 7.1, 13.9, 14.2, 16.3, 16.7, DUR], [1, 1, 0.3, 0.3, 0.1, 0.1, 1, 1, 0, 0])
 amb += crk
 ug = fitN(norm(load('korku_ugultu.ogg'), r=1.0))
-amb += ug * np.interp(x, [0, 12.4, 19.5, 23.0, 27.3, 33.0, 34.6, 36.3, 42.2, DUR], [0, 0.2, 0.3, 0.5, 0.35, 0.6, 0.2, 0.55, 0.3, 0.2])
+amb += ug * np.interp(x, [0, 6.9, 19.5, 23.0, 27.3, 33.0, 34.6, 36.3, 42.2, DUR], [0, 0.2, 0.3, 0.5, 0.35, 0.6, 0.2, 0.55, 0.3, 0.2])
 hits = ['tahta_vurma_05.ogg', 'tahta_vurma_09.ogg', 'tahta_vurma_07.ogg']
 kn = np.zeros(N)
 for i, k in enumerate(KNOCKS):
     add(kn, k - 0.01, norm(load(hits[i % 3]), peak=1.0), 1.0 if k > 39 else 0.75)
 gust = load('ruzgar_savrulma.ogg')
-for tt, g in [(18.3, 0.5), (30.62, 0.35), (31.45, 0.4), (42.05, 0.6)]:
+for tt, g in [(12.8, 0.5), (30.62, 0.35), (31.45, 0.4), (42.05, 0.6)]:
     add(fx, tt - 0.5, fades(norm(gust[:int(1.4 * SR)], r=0.25), 0.5, 0.6), g)
 rise = norm(load('kabarma.ogg'), peak=1.0)
 add(fx, 34.62 - 1.6, fades(rise[:int(1.6 * SR)], 0.6, 0.03), 0.45)
-add(fx, 18.46 - 1.0, fades(rise[:int(1.0 * SR)], 0.4, 0.03), 0.3)
+add(fx, 12.94 - 1.0, fades(rise[:int(1.0 * SR)], 0.4, 0.03), 0.3)
 st = norm(load('korku_vurus.ogg'), peak=1.0); st2 = norm(load('korku_vurus_2.ogg'), peak=1.0)
 add(fx, 34.62, st, 0.95); add(fx, 34.64, st2, 0.55)
-add(fx, 18.46, st, 0.6)
+add(fx, 12.94, st, 0.6)
 add(fx, 42.2, st, 0.4)
 tail = norm(load('korku_kuyruk.ogg'), peak=1.0); add(fx, 35.3, fades(tail, 0.3, 0.8), 0.3)
 hs = norm(load('kalp_yavas.ogg'), peak=1.0); hf = norm(load('kalp_hizli.ogg'), peak=1.0)
@@ -128,7 +128,7 @@ while tt < 38.6:
     add(hb, tt, hs, 0.55); tt += len(hs) / SR
 while tt < 39.25:
     add(hb, tt, hf, 0.6); tt += len(hf) / SR
-for s0 in np.arange(10.0, 12.4, 1.0):                                                 # saat tıkırtısı
+for s0 in np.arange(16.5, 19.5, 1.0):                                                 # saat tıkırtısı
     tk = rng.standard_normal(int(0.02 * SR)) * np.exp(-np.arange(int(0.02 * SR)) / 120)
     add(fx, s0, tk, 0.25)
 fx += hb

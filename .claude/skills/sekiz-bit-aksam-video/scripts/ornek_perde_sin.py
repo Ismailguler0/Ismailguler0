@@ -9,11 +9,11 @@ import scenes as S
 DUR, FPS = 46.7, 30
 SUBS = [(0.0, 1.82, "Gece 3'te camın tıklarsa…"), (1.84, 3.95, "…sakın perdeyi açma."),
         (4.10, 5.18, "Çünkü senin odan…"), (5.20, 6.85, "…3. katta."),
-        (6.92, 8.30, "Karadeniz'de bir köyde"), (8.32, 9.36, "anlatılır ki…"),
-        (9.38, 11.06, "bu ses hep aynı saatte"), (11.08, 12.40, "gelirmiş."),
-        (12.50, 13.66, "Bir çocuk sesi duyar"), (13.68, 15.50, "ama perdeyi açmaz."),
-        (15.64, 16.40, "Sabah camda"), (16.42, 17.60, "küçük bir el izi vardır…"),
-        (17.62, 19.50, "…camın İÇ tarafında."),
+        (7.00, 8.12, "Bir çocuk sesi duyar"), (8.14, 9.98, "ama perdeyi açmaz."),
+        (10.18, 10.90, "Sabah camda"), (10.92, 12.08, "küçük bir el izi vardır…"),
+        (12.10, 13.96, "…camın İÇ tarafında."),
+        (14.00, 15.40, "Karadeniz'de bir köyde"), (15.42, 16.46, "anlatılır ki…"),
+        (16.48, 18.72, "bu ses hep aynı saatte"), (18.74, 19.50, "gelirmiş."),
         (19.60, 20.46, "O gece çocuk"), (20.48, 21.40, "tek başına uyuyordu."), (21.42, 23.15, "Kapısı kilitliydi."),
         (23.30, 24.38, "Köylüler o geceyi"), (24.40, 25.40, "hiç konuşmaz."),
         (25.44, 26.38, "Sadece bir kural"), (26.40, 27.36, "bırakırlar:"),
@@ -22,7 +22,7 @@ SUBS = [(0.0, 1.82, "Gece 3'te camın tıklarsa…"), (1.84, 3.95, "…sakın pe
         (32.94, 33.88, "Çünkü cama vuran…"), (33.90, 34.98, "…dışarı çıkmak"), (35.00, 36.20, "isteyen olabilir."),
         (36.30, 37.64, "Bu gece saat 3."), (37.66, 38.74, "Ve az önce…"), (38.76, 39.90, "…senin camın tıkladı."),
         (39.94, 41.10, "Sen açar mıydın?"), (41.14, 42.20, "Evet mi, hayır mı?")]
-FLASHES = [(18.46, 0.8), (34.62, 0.9)]
+FLASHES = [(12.94, 0.8), (34.62, 0.9)]
 END = S.END
 
 F_T1 = font('lora/400Regular/Lora_400Regular.ttf', 128)

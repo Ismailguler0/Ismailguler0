@@ -8,7 +8,10 @@
 - **Kapak:** "EL İZİ CAMIN İÇİNDEYDİ" + camdaki korkunç yüz
 - **0 sn:** "Gece 3'te camın tıklarsa… sakın perdeyi açma." Ekranda gece, yanan pencere ve 3 tıklama
 - **4–7 sn:** "Çünkü senin odan… 3. katta." (ilk ters köşe; kamera duvar boyunca 3. kata çıkıyor, cama vuruluyor)
-- **16–18,5 sn:** Camda küçük el izi → "…camın İÇ tarafında." Beyaz flaş, sert ses vuruşu, kamera odanın içine geçiyor
+- **7 sn:** "Bir çocuk sesi duyar ama perdeyi açmaz." (perdede el gölgesi beliriyor)
+- **10–13 sn:** Camda küçük el izi → 12,9 sn'de "…camın İÇ tarafında." Beyaz flaş, sert ses vuruşu, kamera odanın içine geçiyor
+- **Merdiven:** 0 sn tıklama → 4 sn 3. kat → 7 sn çocuk → 10 sn el izi → 12,9 sn camın içinde (5 basamak, en büyük sürpriz 13 sn'de); "Karadeniz'de anlatılır ki" cümlesi sürprizden sonraya alındı
+- **16,4 sn:** Saat 3'ü gösteren sarkaçlı saat, tıkırtılar
 - **34,6 sn:** "dışarı çıkmak isteyen olabilir". Müzik susuyor, flaş, camın içinde yüz
 - **Son:** "Bu gece saat 3… senin camın tıkladı." → "Sen açar mıydın?" Son kart: EVET / HAYIR, "Ama o… açmanı bekliyor.", "Bölüm 2 için takip et"
 
