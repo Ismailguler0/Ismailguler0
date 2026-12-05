@@ -77,9 +77,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   Kalan izleyici B1 / B4: 2. sn %83 / %85 (kanca ikisinde de aynı), 5. sn %78 / %69, **10. sn %72 / %50**, 20. sn %56 / %40, son %17 / %19.
   Fark 2-10. sn arasında. B1'in ilk 10 sn'si 4-5 basamaklı merdiven: her ~2 sn'de yeni ve daha büyük bilgi (vuruldu → inmedi → kurşun kâğıda saplandı → 90 dk konuştu). B4 sonucu 1,8 sn'de söyleyip ("3'ünde de ölmedi") 8 sn boyunca bilinen denemeleri gösterdi, üstüne sakin epilog geldi.
   **Kural (merdiven):** ilk 10 sn tek hikâye, en az 4 basamak, her yazı bir sonrakini merak ettirmeli; sonucu söyleyip sonra gösterme; en büyük sürpriz 8-10. sn'de, ardından hemen yeni hikâye. Son kart 2-3 sn (B4'te sondaki düşüş daha yumuşak).
-- **Aura #5 A versiyonu (Naim Süleymanoğlu açılışlı / Alparslan / Doss / Häyhä, 20:30'da paylaşıldı), 2,5 saat sonraki eğri:** 2. sn %82, 5. sn %66, **10. sn %46** (B4'ten de kötü), 20. sn %31, son %16. Yorum oranı %0,6 ("daha yüksek").
+- **Aura #5 A versiyonu (Naim Süleymanoğlu açılışlı / Alparslan / Doss / Häyhä, 20:30'da paylaşıldı), 2,5 saatte 1.731 görüntüleme, 1.312 kişi, ort. izlenme 16 sn (serinin en düşüğü), 0 takip, 8 yorum, 22 beğeni, 2 paylaşım, 2 kaydetme. Eğri:** 2. sn %82, 8. sn %54, 5. sn %66, **10. sn %46** (B4'ten de kötü), 20. sn %31, son %16. Yorum oranı %0,6 ("daha yüksek").
   Ders: merdiven TERS kuruldu. En büyük bilgi (190 kilo) ilk karede, sonra her basamak daha küçük (3 katı → dünya rekoru → Cep Herkülü → isim); her 2 sn'de %7-8 kayıp. Sürprizler küçükten büyüğe sıralanmalı, en büyüğü 8-10. sn'de.
-  Kapak hatası: Instagram'da tasarlanan kapak yerine videonun ortasından bir kare (Okinawa) görünüyordu → paylaşırken "Kapak düzenle"yi hatırlat.
+  Kapak: bir ekranda videonun ortasından kare göründü, sonra doğru kapak göründü → paylaşırken "Kapak düzenle"yi yine hatırlat.
+  Kalıp: B1 72k → B3 17k → B4 ~2k → B5 ~2k; açılış merdiveni + biraz seri yorgunluğu. Karar önerisi: B6'yı güçlü, yükselen merdivenli açılış bulunca yap; arada korku dizisiyle çeşitlendir.
 - **Kamp memesi ("Bu adam bir daha kampa gitmez 💀", izometrik piksel ada, kendi bestemiz müzik, 17,8 sn): Instagram Reels 2 saatte 16 görüntüleme, kullanıcı sildi** (Aralık 2026, Aura 5'ten önce 14:00'te paylaşıldı).
   Ders: gerçek görüntülü meme akımını çizimle taklit etmek tutmadı; kanalın tutan türü değil (tarih/Aura, korku hikâyesi). Meme formatına dönme.
   Bir dahakine silmeden önce en az 24 saat bekle; silmek yerine "Arşivle" (veri kalır, geri açılabilir) ve istatistik ekran görüntüsünü al.
