@@ -1,0 +1,26 @@
+# EŞİK – SAKIN PERDEYİ AÇMA · Bölüm 1 (sinematik, kullanıcının sesi, 46,7 sn)
+
+**Video:** `esik_perde_1.mp4`: ses, müzik ve efektler içinde; uygulamadan şarkı ekleme. Instagram ve TikTok için aynı dosya.
+**Kapak:** `kapak_perde_1.jpg` (Reels'te "Kapağı düzenle → Film rulosundan ekle" ile yükle; unutma, Aura 5'te kapak videonun ortasından seçilmişti).
+**Başlık (merak cümlesi):** El izi camın içindeydi
+
+## Kanca kontrolü
+- **Kapak:** "EL İZİ CAMIN İÇİNDEYDİ" + camdaki korkunç yüz
+- **0 sn:** "Gece 3'te camın tıklarsa… sakın perdeyi açma." Ekranda gece, yanan pencere ve 3 tıklama
+- **4–7 sn:** "Çünkü senin odan… 3. katta." (ilk ters köşe; kamera duvar boyunca 3. kata çıkıyor, cama vuruluyor)
+- **16–18,5 sn:** Camda küçük el izi → "…camın İÇ tarafında." Beyaz flaş, sert ses vuruşu, kamera odanın içine geçiyor
+- **34,6 sn:** "dışarı çıkmak isteyen olabilir". Müzik susuyor, flaş, camın içinde yüz
+- **Son:** "Bu gece saat 3… senin camın tıkladı." → "Sen açar mıydın?" Son kart: EVET / HAYIR, "Ama o… açmanı bekliyor.", "Bölüm 2 için takip et"
+
+## Açıklama (Instagram / TikTok)
+El izi camın içindeydi… 👁️
+Gece 3'te camın tıklarsa sakın perdeyi açma. Karadeniz'de bir köyde anlatılır ki bu ses hep aynı saatte gelir.
+
+Sen açar mıydın? EVET mi HAYIR mı, yorumlara yaz 👇
+Bölüm 2 için takip et 🔔
+Sakın Perdeyi Açma · Bölüm 1
+
+#korku #korkuhikayesi #paranormal #karadeniz #efsane #gerilim #gece3 #keşfet #eşik
+
+## Sabit yorum
+Gece 3'te camın tıklasa… EVET açarım mı, HAYIR asla mı? Tek kelime yaz 👇 En çok çıkan cevaba göre Bölüm 2'yi çekiyorum.
