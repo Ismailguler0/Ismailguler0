@@ -565,6 +565,75 @@ def shot_close(t, u):
 
 
 # ================================================================ 9) camın içindeki yüz
+
+def ghost_layer():
+    """Korkunç yüz: yumuşak gölgeli solgun ten, derin göz çukurları, uzamış ağız, ıslak saç telleri, uzun ince parmaklar."""
+    cx, cy = 540, 800
+    ed = np.sqrt(((XX - cx) / 165) ** 2 + ((YY - cy) / 290) ** 2)                     # uzun, dar yüz
+    face = np.clip((1.06 - ed) / 0.12, 0, 1)
+    F = 0.62 + 0.18 * gauss(cx - 30, cy - 120, 130, 160) - 0.25 * ssa((ed - 0.55) / 0.5)   # alın ışıklı, kenarlar gölgede
+    for sx, ey in ((-1, 0), (1, 10)):                                                  # göz çukurları (biri biraz aşağıda: tekinsiz)
+        ex = cx + sx * 74
+        F -= 0.75 * gauss(ex, cy - 60 + ey, 62, 50) + 0.35 * gauss(ex, cy - 52 + ey, 30, 22)
+        F -= 0.18 * gauss(ex - sx * 6, cy - 128, 70, 18, sx * 0.25)                     # kaş kemiği gölgesi
+        F += 0.10 * gauss(cx + sx * 104, cy + 30, 34, 24)                               # elmacık
+        F -= 0.32 * gauss(cx + sx * 110, cy + 120, 44, 90)                              # çökük yanaklar
+    F -= 0.16 * gauss(cx + 10, cy + 40, 12, 52) + 0.30 * gauss(cx - 12, cy + 92, 9, 6) + 0.30 * gauss(cx + 14, cy + 92, 9, 6)
+    F -= 0.95 * gauss(cx, cy + 215, 34, 92) + 0.4 * gauss(cx, cy + 210, 70, 120)        # aşağı uzamış, kapkara açık ağız
+    F -= 0.20 * ssa((YY - (cy + 230)) / 120)                                           # çene altı karanlık
+    nz = noise_tex(W, H, 26, 41, 3)
+    F *= 0.82 + 0.32 * nz                                                               # lekeli, ölü ten
+    F = np.clip(F, 0, 1)
+    rgb = F[..., None] * C(176, 192, 186)
+    rgb += (0.5 * gauss(cx - 72, cy - 60, 3.0) + 0.42 * gauss(cx + 76, cy - 50, 2.6))[..., None] * C(255, 255, 240)   # gözlerdeki minik parıltı
+    a = face.copy()
+    # saç: yüzü çevreleyen ıslak siyah kütle + yüze yapışmış ince teller
+    hn = noise_tex(W, H, 40, 77, 3)
+    hair = np.clip(1 - (np.abs(XX - cx - 6 * np.sin(YY / 90)) / (215 + 40 * hn)) ** 3, 0, 1)
+    hair *= ssa((YY - (cy - 340)) / 60) * (1 - ssa((YY - (cy + 420 + 120 * hn)) / 160))
+    hair = cv2.GaussianBlur(np.clip(hair * (0.75 + 0.5 * hn) - face * 0.95, 0, 1), (0, 0), 5)
+    strands = np.zeros((H, W), np.float32)
+    rng = np.random.default_rng(12)
+    for i in range(70):
+        side = rng.choice([-1, 1]); x0 = cx + side * rng.uniform(60, 190); y0 = cy - rng.uniform(250, 320)
+        pts = []; x = x0
+        for k in range(14):
+            y = y0 + k * rng.uniform(55, 75)
+            x += rng.normal(0, 7) + side * rng.uniform(-3, 6)
+            pts.append((x, y))
+        cv2.polylines(strands, [np.round(np.array(pts) * 4).astype(np.int32)], False, 1.0, int(rng.uniform(2, 7)), cv2.LINE_AA, shift=2)
+    for i in range(9):                                                                  # yüzün üstüne düşen birkaç tel
+        x0 = cx + rng.uniform(-120, 120); pts = [(x0 + rng.normal(0, 4) * k, cy - 300 + k * 60) for k in range(10)]
+        cv2.polylines(strands, [np.round(np.array(pts) * 4).astype(np.int32)], False, 1.0, int(rng.uniform(2, 5)), cv2.LINE_AA, shift=2)
+    strands = cv2.GaussianBlur(strands, (0, 0), 0.8)
+    hk = np.clip(hair + strands * 0.9, 0, 1)
+    rgb = rgb * (1 - hk[..., None]) + hk[..., None] * C(8, 9, 11)
+    a = np.clip(np.maximum(a, hk), 0, 1)
+    # cama bastırılmış eller: uzun ince parmaklar, morarmış uçlar
+    hand = np.zeros((H, W), np.float32); tips = np.zeros((H, W), np.float32)
+    for hx, side in ((235, -1), (845, 1)):
+        cv2.ellipse(hand, (hx, 1080), (50, 66), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+        for dx, ln, ang in [(-40, 205, -0.32), (-14, 240, -0.11), (12, 246, 0.07), (38, 215, 0.27)]:
+            x0, y0 = hx + dx, 1035
+            xm, ym = x0 + math.sin(ang) * ln * 0.55, y0 - math.cos(ang) * ln * 0.55
+            x2, y2 = x0 + math.sin(ang * 1.2) * ln, y0 - math.cos(ang * 1.2) * ln
+            cv2.line(hand, (x0, y0), (int(xm), int(ym)), 1.0, 15, cv2.LINE_AA); cv2.line(hand, (int(xm), int(ym)), (int(x2), int(y2)), 1.0, 12, cv2.LINE_AA)
+            cv2.circle(tips, (int(xm), int(ym)), 9, 0.35, -1, cv2.LINE_AA)
+            cv2.circle(tips, (int(x2), int(y2)), 8, 1.0, -1, cv2.LINE_AA)
+        tx, ty = hx - side * 95, 1000
+        cv2.line(hand, (hx - side * 30, 1100), (tx, ty), 1.0, 22, cv2.LINE_AA)
+        cv2.circle(tips, (tx, ty), 10, 1.0, -1, cv2.LINE_AA)
+    hand = cv2.GaussianBlur(hand, (0, 0), 2.0); tips = cv2.GaussianBlur(tips, (0, 0), 2.5) * hand
+    hl = (0.30 + 0.22 * nz) * (0.8 + 0.2 * gauss(540, 1080, 400, 120))
+    hrgb = hl[..., None] * C(176, 192, 186) * (1 - tips[..., None] * 0.7) + tips[..., None] * C(40, 26, 40) * 0.6
+    rgb = rgb * (1 - hand[..., None]) + hrgb * hand[..., None]
+    a = np.maximum(a, hand)
+    light = 0.55 + 0.6 * gauss(540, 1300, 420, 520)                                     # alttan soğuk, zayıf ışık
+    rgb *= light[..., None]
+    press = np.clip(cv2.GaussianBlur(hand, (0, 0), 18) * 1.6 + cv2.GaussianBlur(face, (0, 0), 30) * 0.5, 0, 1)
+    return np.dstack([rgb, a]).astype(np.float32), press
+
+
 @lru_cache(None)
 def plate_ghost():
     wall = np.ones((H, W, 3), np.float32) * C(58, 52, 52)
@@ -577,9 +646,12 @@ def plate_ghost():
         cm = ((XX > x0) & (XX < x1)).astype(np.float32)
         inside = inside * (1 - cm[..., None]) + cm[..., None] * ((0.22 + 0.06 * np.sin(XX / 12))[..., None] * C(130, 140, 170) * 0.7)
     img = np.where(glass, inside, wall)
-    G = place(chars.ghost(), 0.95, 500, 650, 540, 860)
-    G[..., :3] = cv2.GaussianBlur(G[..., :3], (0, 0), 1.4) * C(210, 228, 240) * 1.1
-    G[..., 3] = cv2.GaussianBlur(G[..., 3], (0, 0), 1.4) * glass[..., 0]
+    G, press = ghost_layer()
+    G[..., :3] = cv2.GaussianBlur(G[..., :3], (0, 0), 1.6)
+    G[..., 3] = cv2.GaussianBlur(G[..., 3], (0, 0), 1.6) * glass[..., 0]
+    cond = noise_tex(W, H, 9, 17, 3)
+    buğu = (0.10 + 0.12 * cond) * (1 - press) * glass[..., 0]
+    G = np.concatenate([G, buğu[..., None]], axis=2)
     refl = np.zeros((H, W), np.float32)
     cv2.line(refl, (260, 330), (520, 1500), 1.0, 60, cv2.LINE_AA); cv2.line(refl, (600, 330), (720, 900), 1.0, 26, cv2.LINE_AA)
     refl = cv2.GaussianBlur(refl, (0, 0), 30) * 0.10 * glass[..., 0]
@@ -597,6 +669,7 @@ def shot_ghost(t, u):
     if ap > 0:
         a = G[..., 3] * np.clip(ap * 1.7 - (1 - nz) * 0.9, 0, 1) if ap < 1 else G[..., 3]
         img = img * (1 - a[..., None]) + G[..., :3] * a[..., None]
+    img = img * (1 - G[..., 4:5]) + G[..., 4:5] * C(120, 132, 150)                       # buğulu cam
     img += refl[..., None] * C(180, 200, 240)
     img = lay(img, fr)
     if t < 34.62:
