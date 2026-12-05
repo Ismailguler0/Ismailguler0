@@ -1,6 +1,6 @@
 # EŞİK – SAKIN PERDEYİ AÇMA · Bölüm 1 (sinematik, kullanıcının sesi, 46,7 sn)
 
-**Video:** `esik_perde_1.mp4`: ses, müzik ve efektler içinde; uygulamadan şarkı ekleme. Instagram ve TikTok için aynı dosya.
+**Video:** `esik_perde_1.mp4` (senin sesin içinde olduğu için repoda değil, sohbette gönderildi): ses, müzik ve efektler içinde; uygulamadan şarkı ekleme. Instagram ve TikTok için aynı dosya.
 **Kapak:** `kapak_perde_1.jpg` (Reels'te "Kapağı düzenle → Film rulosundan ekle" ile yükle; unutma, Aura 5'te kapak videonun ortasından seçilmişti).
 **Başlık (merak cümlesi):** El izi camın içindeydi
 
