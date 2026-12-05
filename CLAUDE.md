@@ -73,6 +73,9 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   İzleme eğrisi: ilk ~5 sn'de ~%40 kayıp (B2 ile aynı), ~10. sn'de %50'nin altı.
   Ders: tanınmayan yabancı kahramanla açmak yine tutmadı (B2 ve B4 ortak noktası). Ters köşe + meme 2. sn'de verildi ama hemen ardından "1885, cezası değişti" sakin sonuç sahnesi gelince enerji düştü. Kanca sonrası tırmanmalı, sonuç/epilog sahnesiyle devam etmemeli.
   Kural: Bölüm 5 tanınan/Türk kahramanla açılsın (B1 ve B3 tuttu); ilk 5 sn'de iki vuruş arka arkaya; son kartta tartışmalı "Bence en AURA X" sorusu kalsın.
+- **Kamp memesi ("Bu adam bir daha kampa gitmez 💀", izometrik piksel ada, kendi bestemiz müzik, 17,8 sn): Instagram Reels 2 saatte 16 görüntüleme, kullanıcı sildi** (Aralık 2026, Aura 5'ten önce 14:00'te paylaşıldı).
+  Ders: gerçek görüntülü meme akımını çizimle taklit etmek tutmadı; kanalın tutan türü değil (tarih/Aura, korku hikâyesi). Meme formatına dönme.
+  Bir dahakine silmeden önce en az 24 saat bekle; silmek yerine "Arşivle" (veri kalır, geri açılabilir) ve istatistik ekran görüntüsünü al.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
