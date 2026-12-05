@@ -1,22 +1,27 @@
-# EŞİK – Meme: "Bu adam bir daha kampa gitmez 💀" (HD detaylı piksel, seslendirmesiz, 16,5 sn döngü)
+# EŞİK – Meme: "Bu adam bir daha kampa gitmez 💀" (izometrik piksel ada, seslendirmesiz, 17,8 sn döngü)
 
-**Video:** `esik_meme_kamp_muziksiz.mp4` (Instagram ve TikTok için aynı dosya). Ses: uygulamadan akımdaki dramatik "bakış" sesini ekle.
+**Video:** müzikli versiyon (kendi bestemiz: akan mutlu tema + kudretli ara sahneler) paylaşılır; müzik içinde olduğu için uygulamadan şarkı ekleme.
+`esik_meme_kamp_muziksiz.mp4` = yedek (başka şarkıyla paylaşmak istersen). Instagram ve TikTok için aynı dosya.
+**Kapak:** `kapak_meme_kamp.jpg` (Reels'te "Kapak düzenle → Film rulosundan ekle" ile yükle).
 
 ## Kanca kontrolü
-- **0 sn:** üstte "Bu adam bir daha kampa gitmez 💀" (ne olacağını söyler, "neden?" merakı)
-- **7–8 sn:** disk düşüyor, sivri kazık açıkta kalıyor
-- **8,3 / 9 / 11,3 sn:** dehşet bakışları (her biri ses efektiyle)
-- **14,7 sn:** kazığa oturmak üzereyken çığlık yüzü, cevap gösterilmez
-- **Son:** başa dönüyor (izleyen tekrar izler)
+- **Kapak:** "PLASTİK SANDALYEYE PARA VERMEDİ 💀" + kırmızı halka/okla sivri kazık (ters köşe + "ne olacak?" merakı)
+- **0 sn:** kazığın ucu bıçakla sivriltiliyor, uçta parıltı ("Bu kazık ne için?")
+- **2–5 sn:** çekiçle çakma → "Kamp sandalyesi." → "Plastiğe niye para vereyim?" (ikinci vuruş, sakin sahne yok)
+- **9,5 sn:** kalkınca disk düşüyor, sivri kazık açıkta kalıyor
+- **10,1 / 10,8 / 13,1 sn:** kudretli müzikle siyah-beyaz tepki yüzleri (16. sn civarı dahil her 2-3 sn'de bir patlama)
+- **16,5 sn:** sivri kazığa oturuyor → çığlık atan rakun, cevap gösterilmez
+- **Son:** başa (sivriltmeye) dönüyor, izleyen tekrar izler
 
 ## Açıklama (Instagram / TikTok)
-Bu adam bir daha kampa gitmez 💀
-Kamp sandalyesi: 0 TL. Sonrası: 💀
+Plastik sandalyeye para vermedi 💀
+Kendi kamp sandalyesini yaptı. Çayını koydu. Sonra oturdu… 😭
 
-Sence oturdu mu? 😭 Yorumlara yaz 👇
-Kampçı arkadaşını etiketle 👇
+Sence oturdu mu? Evet mi hayır mı? 👇
+Kampçı arkadaşını etiketle, bir daha kampa gitmesin 👇
+Takip et, daha fazlası geliyor 🔥
 
-#kamp #komik #meme #mizah #keşfet #eşik
+#kamp #kampçı #kampsandalyesi #komik #meme #mizah #pixelart #keşfet #eşik
 
 ## Sabit yorum
-Kazığı ilk kaçıncı saniyede fark ettin? 👀 Yaz 👇
+Kazığı sivrilttiği an anlamam lazımdı 💀 Sen kaçıncı saniyede anladın? 👇
