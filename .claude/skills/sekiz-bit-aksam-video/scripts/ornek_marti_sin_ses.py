@@ -130,6 +130,8 @@ st = norm(load('korku_vurus.ogg'), peak=1.0); st2 = norm(load('korku_vurus_2.ogg
 rise = norm(load('kabarma.ogg'), peak=1.0)
 thunder = norm(yg[int(20.9 * SR):int(31 * SR)], peak=1.0)
 add(fx, 6.36, st, 0.4)
+add(fx, 6.56, fades(norm(load('ruzgar_savrulma.ogg')[:int(0.3 * SR)], peak=1.0), 0.2, 0.05), 0.6)   # hızlı yaklaşma
+add(fx, 6.80, st2, 0.7)
 for k in range(3):
     add(fx, 10.30 + k * 0.10, norm(load('tahta_vurma_05.ogg'), peak=1.0), 0.18)
 add(fx, 17.06 - 1.6, fades(rise[:int(1.6 * SR)], 0.6, 0.03), 0.45)

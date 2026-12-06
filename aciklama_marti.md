@@ -28,7 +28,8 @@ Sen yine de atar mıydın? Evet mi, hayır mı?
 
 ## Kancalar
 - Kapak (`kapak_marti.jpg`): "SAKIN / MARTIYA SİMİT ATMA" + kameraya dönmüş sert bakışlı martı, altta "Eski denizciler bunu bilirdi…"
-- 0–3 sn: dev martı → kaldırılıyor → "Ama asıl korkman gereken… gerçek martılar."
+- 0–3 sn: şişme dev martı (gagasında kırmızı halka) → vinç → "Ama asıl korkman gereken…" martı boş boş aşağı bakıyor
+- 6,4 sn: "gerçek martılar" → martı dördüncü duvarı yıkıp bize bakar, efektli hızlı yaklaşma + flaş, kesme: göz yakın çekim
 - ~17 sn: "…denizde boğulan" şimşek flaşı, su altında batan denizci, ruhu yüzeyde martıya dönüşüyor
 - ~23,8 sn: "…geri dönmezmiş." İkinci şimşek, sisteki kayık yok oluyor
 - ~24,6 sn: "Ama asıl ürkütücü olan bu değil." Gece İstanbul; ışıklar tek tek sönüyor, ayın önünde bağıran martı

@@ -22,7 +22,7 @@ SUBS = [(0.00, 1.02, "Galata'ya dev"), (1.02, 2.30, "bir martı kondu."),
         (32.84, 34.10, "Kimi çağırıyorlar?"),
         (34.24, 35.14, "Bir dahaki sefere"), (35.16, 36.44, "vapurda simit atarken"), (36.46, 37.40, "iyi bak."),
         (37.54, 38.50, "Belki o martı…"), (38.52, 40.04, "…seni tanıyordur.")]
-FLASHES = [(17.06, 0.9), (23.78, 0.9)]
+FLASHES = [(6.80, 0.7), (17.06, 0.9), (23.78, 0.9)]
 END = S.END
 
 F_T1 = font('lora/400Regular/Lora_400Regular.ttf', 128)

@@ -236,6 +236,77 @@ def shot_real(t, u):
     return cam(img, z, 560, 760, jit, 0)
 
 
+# ================================================================ 3b) dev martının gözü bize döner, kamera gözbebeğine dalar
+EYE_W = (508.0, 914.0)
+
+
+def eye_frame(t, z, look, lidk=1.0):
+    ex, ey = EYE_W; sx, sy = 540.0, 800.0
+    img = cam(plate_galata(), z, ex, ey, sx - ex, sy - ey)
+    R = 10.5 * z
+    wc = img[int(max(130, sy - R * 2.3)), min(W - 1, int(sx + 0.6 * R))].copy()
+    d = np.hypot(XX - sx, YY - sy); a = np.arctan2(YY - sy, XX - sx)
+    ring = np.clip(R * 1.34 - d + 0.5, 0, 1)[..., None]
+    img = img * (1 - ring) + ring * C(196, 50, 40) * (0.8 + 0.2 * np.cos(a * 3 + 1))[..., None] * 0.9
+    iris = np.clip(R - d + 0.5, 0, 1)[..., None]
+    rr = np.clip(d / R, 0, 1)
+    ic = C(244, 206, 76) * ((0.84 + 0.16 * np.sin(a * 64 + rr * 9) * rr) * (1 - 0.4 * rr ** 3))[..., None] * (1.12 if look else 0.95)
+    img = img * (1 - iris) + iris * ic
+    px, py = (sx, sy) if look else (sx - 0.30 * R, sy + 0.34 * R)               # bakmadan önce: aşağıya, boş boş
+    pr = R * (0.40 if look else 0.36)
+    dp = np.hypot(XX - px, YY - py)
+    pup = np.clip(pr - dp + 0.5, 0, 1)[..., None]
+    img = img * (1 - pup) + pup * C(6, 6, 8)
+    img = img + (gauss(px - 0.35 * pr, py - 0.4 * pr, max(1.5, 0.22 * pr), max(1.2, 0.18 * pr)) * 0.9)[..., None]
+    if look:
+        k = lidk
+        lidp = [(sx - 1.6 * R, sy - 1.6 * R), (sx + 1.6 * R, sy - 1.6 * R), (sx + 1.6 * R, sy - 0.15 * R * k - 0.9 * R * (1 - k)),
+                (sx - 1.6 * R, sy - 0.75 * R * k - 1.5 * R * (1 - k))]
+        lim = np.clip(R * 1.42 - d + 1, 0, 1)
+        lid = mask_poly(lidp, max(1.0, 0.04 * R)) * lim
+        img = img * (1 - lid[..., None]) + lid[..., None] * wc
+        edge = mask_poly([lidp[3], lidp[2], (lidp[2][0], lidp[2][1] + 0.12 * R), (lidp[3][0], lidp[3][1] + 0.12 * R)], max(1.0, 0.03 * R)) * lim
+        img = img * (1 - 0.45 * edge[..., None])
+    else:                                                                       # gevşek, yarı düşük kapak (mal mal bakış)
+        lim = np.clip(R * 1.42 - d + 1, 0, 1)
+        lid = mask_poly([(sx - 1.6 * R, sy - 1.6 * R), (sx + 1.6 * R, sy - 1.6 * R), (sx + 1.6 * R, sy - 0.55 * R), (sx - 1.6 * R, sy - 0.55 * R)], max(1.0, 0.04 * R)) * lim
+        img = img * (1 - lid[..., None]) + lid[..., None] * wc
+    return img
+
+
+def zoom_blur(img, k, n=6, cx=540.0, cy=800.0):
+    acc = img.copy()
+    for i in range(1, n):
+        acc += cam(img, 1 + k * i / n, cx, cy)
+    return acc / n
+
+
+def shot_eyezoom(t, u):
+    if t < 6.36:
+        return eye_frame(t, 1.7 + 0.5 * sm(u / 2.02), False)
+    if t < 6.62:                                                                # dördüncü duvar: bize bakar
+        k = sm((t - 6.36) / 0.06)
+        img = eye_frame(t, 2.2 + 0.7 * sm((t - 6.36) / 0.08), True, k)
+        j = 6 * math.exp(-(t - 6.36) * 14) * math.sin(t * 90)
+        return cam(img, 1.0, 540, 800, j, 0)
+    if t < 6.80:                                                                # efektli hızlı yaklaşma
+        e = (t - 6.62) / 0.18
+        img = eye_frame(t, 2.9 * (34 / 2.9) ** (e ** 1.6), True)
+        img = zoom_blur(img, 0.10 + 0.25 * e)
+        return img * (1 + 0.6 * e ** 3)
+    # kesme: göz yakın çekim
+    v = t - 6.80
+    img = plate_eye().copy()
+    pr = 100 - 28 * sm(v / 0.5)                                                 # gözbebeği daralır
+    d = np.hypot(XX - 540, YY - 760); a = np.arctan2(YY - 760, XX - 540)
+    ann = ((d < 101) & (d >= pr)).astype(np.float32)[..., None]
+    ic = C(244, 206, 76) * (0.82 + 0.18 * np.sin(a * 70 + d / 18) * (d / 226))[..., None]
+    img = img * (1 - ann) + ann * ic
+    img = img + (gauss(540, 760, 300) * 0.10 * (0.5 + 0.5 * math.sin(v * 9)))[..., None] * C(255, 60, 40)
+    j = 8 * math.exp(-v * 6) * math.sin(v * 70)
+    return cam(img, 1.12 + 0.10 * v, 540, 760, j, 0.6 * j)
+
+
 # ================================================================ 4) vapur: simit tutan el, uçuşan martılar
 @lru_cache(None)
 def plate_ferry():
@@ -741,7 +812,7 @@ def shot_eye(t, u):
 
 # ================================================================ kurgu
 END = 40.12
-SHOTS = [(0.00, shot_galata), (2.36, shot_crane), (4.34, shot_real), (8.02, shot_ferry), (10.22, shot_rail),
+SHOTS = [(0.00, shot_galata), (2.36, shot_crane), (4.34, shot_eyezoom), (8.02, shot_ferry), (10.22, shot_rail),
          (11.76, shot_sailor), (14.56, shot_storm), (17.06, shot_under), (20.30, shot_boat), (24.58, shot_city),
          (29.68, shot_scream), (32.84, shot_window), (34.22, shot_catch), (37.52, shot_eye), (END, None)]
 
