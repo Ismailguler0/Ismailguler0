@@ -6,6 +6,7 @@ from PIL import Image
 from common import *
 import gull as G
 import chars
+import simit as SM
 
 WARM = C(255, 190, 120)
 COLD = C(150, 175, 225)
@@ -332,32 +333,27 @@ def plate_ferry():
 GULLS4 = [(260, 520, 0.55, 5.1, 0.0), (760, 430, 0.62, 4.3, 1.3), (480, 300, 0.40, 5.7, 2.2), (900, 720, 0.48, 4.8, 0.7), (120, 820, 0.35, 6.2, 1.9)]
 
 
-def hand_simit(c, x, y, show_simit=True):
+def hand_parts(x, y):
+    """Simit tutan el: arka (kol + avuç) ve ön (parmaklar) katmanları."""
     sleeve = (36, 54, 90, 255); skin = (226, 180, 146, 255)
-    c.poly([(x + 40, y + 70), (x + 120, y + 70), (x + 300, y + 700), (x + 160, y + 700)], sleeve)
-    if show_simit:
-        c.ell(x, y - 30, 120, 96, (176, 104, 48, 255)); c.ell(x, y - 30, 110, 86, (204, 132, 64, 255))
-        c.ell(x, y - 30, 52, 38, (0, 0, 0, 0))
-        rng = np.random.default_rng(1)
-        for _ in range(60):
-            a = rng.uniform(0, 6.28); rr = rng.uniform(62, 104)
-            c.ell(x + math.cos(a) * rr, y - 30 + math.sin(a) * rr * 0.8, 3, 2, (246, 228, 190, 255))
-    c.ell(x + 60, y + 60, 64, 54, skin)
+    bk = Cv(W, H)
+    bk.poly([(x + 40, y + 70), (x + 120, y + 70), (x + 300, y + 700), (x + 160, y + 700)], sleeve)
+    bk.ell(x + 60, y + 60, 64, 54, skin)
+    fr = Cv(W, H)
     for k in range(4):
-        c.ell(x + 10 + k * 30, y + 20, 18, 26, skin); c.line([(x + 10 + k * 30, y + 6), (x + 10 + k * 30, y + 34)], (196, 150, 118, 255), 2)
+        fr.ell(x + 10 + k * 30, y + 40, 18, 26, skin); fr.line([(x + 10 + k * 30, y + 26), (x + 10 + k * 30, y + 54)], (196, 150, 118, 255), 2)
+    fr.ell(x - 22, y + 30, 16, 22, skin)
+    lm = np.full((H, W), 0.85, np.float32)
+    return light_layer(bk.arr(), lm, 0.6, C(255, 190, 150), 0.4), light_layer(fr.arr(), lm, 0.6, C(255, 190, 150), 0.4)
 
 
-def simit_layer(x, y, hole=True):
-    c = Cv(W, H)
-    c.ell(x, y, 120, 96, (176, 104, 48, 255)); c.ell(x, y, 110, 86, (204, 132, 64, 255))
-    rng = np.random.default_rng(1)
-    for _ in range(60):
-        a = rng.uniform(0, 6.28); rr = rng.uniform(62, 104)
-        c.ell(x + math.cos(a) * rr, y + math.sin(a) * rr * 0.8, 3, 2, (246, 228, 190, 255))
-    L = c.arr()
-    m = gauss(x, y, 46, 34) > 0.5
-    L[m] = 0
-    return L
+def hand_with_simit(img, x, y, with_simit=True):
+    bk, fr = hand_parts(x, y)
+    img = lay(img, bk)
+    if with_simit:
+        img = SM.paste(img, SM.sprite(130), x + 10, y - 50, 1.0, 8)
+        img = lay(img, fr)
+    return img
 
 
 def shot_ferry(t, u):
@@ -370,8 +366,7 @@ def shot_ferry(t, u):
     L = c.arr()
     lm = 0.75 + 0.35 * gauss(540, 900, 600)
     img = lay(img, light_layer(L, lm, 0.8, C(255, 190, 150), 0.4))
-    h = Cv(W, H); hand_simit(h, 780, 1150 + 8 * math.sin(t * 2))
-    img = lay(img, light_layer(h.arr(), np.full((H, W), 0.85, np.float32), 0.6, C(255, 190, 150), 0.4))
+    img = hand_with_simit(img, 780, 1150 + 8 * math.sin(t * 2))
     return cam(img, 1.0 + 0.04 * u, 540, 900)
 
 
@@ -731,13 +726,13 @@ def shot_catch(t, u):
     img = lay(img, light_layer(c.arr(), np.full((H, W), 0.85, np.float32), 0.8, C(255, 190, 150), 0.4))
     tt = 35.7; tc = 36.5
     if t < tt:
-        h = Cv(W, H); hand_simit(h, 780, 1150); img = lay(img, h.arr())
+        img = hand_with_simit(img, 780, 1150)
     else:
-        h = Cv(W, H); hand_simit(h, 780, 1180, show_simit=False); img = lay(img, h.arr())
+        img = hand_with_simit(img, 780, 1180, with_simit=False)
         e = min(1.0, (t - tt) / (tc - tt))
         sx = 780 + (430 - 780) * e; sy = 1120 - 600 * e + 300 * e * e
         if t < tc:
-            img = lay(img, simit_layer(sx, sy))
+            img = SM.paste(img, SM.sprite(130), sx, sy, 1.0 - 0.25 * e, (t - tt) * 520)
     # dalış yapan martı
     if t > 35.2:
         e = sm((t - 35.2) / (tc - 35.2))
@@ -750,7 +745,7 @@ def shot_catch(t, u):
         if t > tc:
             L = lay(L[..., :3] * 0, L) if False else L
             img = lay(img, light_layer(L, np.full((H, W), 0.85, np.float32), 0.8, C(255, 190, 150), 0.4))
-            img = lay(img, simit_layer(gx, gy - 60))
+            img = SM.paste(img, SM.sprite(130), gx, gy - 50, 0.72, -20)
         else:
             img = lay(img, light_layer(L, np.full((H, W), 0.85, np.float32), 0.8, C(255, 190, 150), 0.4))
     return cam(img, 1.0 + 0.03 * u, 540, 900)
