@@ -8,8 +8,15 @@ _sp = importlib.util.spec_from_file_location('aura2m', '/home/user/esik-araclar/
 B = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B)
 A = B.A
 from pix8 import signature, captions
-from ymotor import CW, CH, BAY, pal8, glow, press_text, vgrad, flash, shake
+from ymotor import CW, CH, BAY, set_palette, pal8, glow, press_text, vgrad, flash, shake
 new, stars, figure, ss = A.new, A.stars, A.figure, A.ss
+A_PAL = [
+    (10, 8, 20), (20, 16, 40), (36, 28, 66), (60, 42, 96), (100, 60, 120), (160, 80, 130), (220, 110, 120), (250, 150, 110),
+    (255, 200, 130), (255, 236, 190), (12, 30, 54), (18, 50, 84), (30, 78, 118), (60, 120, 160), (120, 180, 210), (230, 246, 250),
+    (236, 188, 150), (200, 140, 104), (150, 96, 70), (110, 70, 50), (70, 46, 34), (40, 28, 24),
+    (60, 64, 76), (100, 106, 118), (150, 156, 168), (210, 214, 222), (246, 242, 232),
+    (226, 52, 44), (150, 26, 30), (90, 16, 26), (255, 120, 40), (255, 214, 60), (120, 130, 70), (80, 88, 50), (44, 40, 60)]
+set_palette(A_PAL + [(46, 118, 74), (30, 84, 54), (84, 156, 100), (222, 214, 198), (176, 166, 150), (220, 164, 124), (190, 130, 40)])
 flagpole = B.flagpole
 import os as _os
 
@@ -202,57 +209,130 @@ def camp_tents(img, t):
 
 
 def saladin_full(img, x, yb, h=56):
-    """Ayakta Selahaddin: beyaz sarık (ortasında yeşil kavuk), koyu sakal, yeşil-altın cübbe."""
-    k = h / 56; hy = int(yb - h + 8 * k)
-    G, GD = (40, 110, 70), (26, 76, 50)
-    cv2.fillPoly(img, [np.array([(x - int(9 * k), hy + int(7 * k)), (x + int(9 * k), hy + int(7 * k)), (x + int(13 * k), yb), (x - int(13 * k), yb)])], G)
-    cv2.fillPoly(img, [np.array([(x + int(2 * k), hy + int(7 * k)), (x + int(9 * k), hy + int(7 * k)), (x + int(13 * k), yb), (x + int(3 * k), yb)])], GD)
-    cv2.line(img, (x, hy + int(8 * k)), (x, yb), GOLD, 1)
-    cv2.rectangle(img, (x - int(9 * k), hy + int(22 * k)), (x + int(9 * k), hy + int(24 * k)), GOLD, -1)
-    cv2.line(img, (x - int(7 * k), hy + int(24 * k)), (x - int(15 * k), hy + int(40 * k)), (200, 204, 212), 1)   # kılıç
-    for s in (-1, 1):
-        cv2.line(img, (x + s * int(9 * k), hy + int(9 * k)), (x + s * int(11 * k), hy + int(24 * k)), G, max(2, int(4 * k)))
-    cv2.circle(img, (x, hy), int(6 * k), SKIN, -1)
-    cv2.ellipse(img, (x, hy + int(3 * k)), (int(6 * k), int(6 * k)), 0, 0, 180, (50, 34, 26), -1)     # sakal
-    cv2.ellipse(img, (x, hy - int(6 * k)), (int(8 * k), int(5 * k)), 0, 0, 360, WHITE, -1)            # sarık
-    cv2.ellipse(img, (x + int(2 * k), hy - int(6 * k)), (int(6 * k), int(4 * k)), 0, -60, 90, (210, 206, 196), -1)
-    cv2.rectangle(img, (x - int(2 * k), hy - int(12 * k)), (x + int(2 * k), hy - int(9 * k)), G, -1)
-    img[hy - 1, x - int(2 * k)] = (20, 16, 30); img[hy - 1, x + int(2 * k)] = (20, 16, 30)
+    """Ayakta Selahaddin (büstle aynı tasarım): katlı beyaz sarık + yeşil kavuk + altın sorguç, şekilli sakal,
+    işlemeli yeşil kaftan, beyaz iç entari, altın kemer, belde kılıç. Işık soldan."""
+    k = h / 56
+    def P(dx, dy):
+        return (int(x + dx * k), int(yb - h + dy * k))
+    # kaftan (aşağı genişleyen), gölge sağda
+    cv2.fillPoly(img, [np.array([P(-9, 15), P(9, 15), P(15, 56), P(-15, 56)])], SG)
+    cv2.fillPoly(img, [np.array([P(3, 15), P(9, 15), P(15, 56), P(5, 56)])], SGD)
+    cv2.line(img, P(-9, 16), P(-15, 55), SGL, 1)
+    cv2.fillPoly(img, [np.array([P(-3, 15), P(3, 15), P(2, 56), P(-2, 56)])], TW)              # iç entari
+    cv2.line(img, P(-3, 15), P(-2, 56), GOLD, 1); cv2.line(img, P(3, 15), P(2, 56), GOLD, 1)
+    cv2.rectangle(img, P(-9, 30), P(9, 32), GOLD, -1)                                          # altın kemer
+    cv2.line(img, P(-8, 32), P(-17, 50), (200, 204, 212), max(1, int(k)))                      # kılıç
+    cv2.line(img, P(-9, 33), P(-6, 31), GOLD, 1)
+    for sx in (-1, 1):                                                                         # kollar
+        cv2.line(img, P(sx * 9, 17), P(sx * 12, 33), SG if sx < 0 else SGD, max(2, int(4 * k)))
+        cv2.circle(img, P(sx * 12, 34), max(1, int(2 * k)), SK3, -1)
+    # baş
+    cv2.ellipse(img, P(0, 8), (int(5 * k), int(6 * k)), 0, 0, 360, SK2, -1)
+    cv2.ellipse(img, P(2, 9), (int(3 * k), int(5 * k)), 0, -70, 90, SK3, -1)
+    cv2.fillPoly(img, [np.array([P(-5, 8), P(-4, 13), P(0, 17), P(4, 13), P(5, 8), P(2, 11), P(-2, 11)])], BD2)   # sakal
+    cv2.fillPoly(img, [np.array([P(0, 17), P(4, 13), P(5, 8), P(2, 11)])], BD1)
+    img[P(0, 10)[1], P(-2, 0)[0]:P(3, 0)[0]] = BD1                                             # bıyık
+    img[P(0, 6)[1], P(-2, 0)[0]] = BD1; img[P(0, 6)[1], P(2, 0)[0]] = BD1                      # gözler
+    cv2.line(img, P(-3, 4), P(-1, 4), BD1, 1); cv2.line(img, P(1, 4), P(3, 4), BD1, 1)          # kaşlar
+    # sarık
+    cv2.ellipse(img, P(0, -1), (int(9 * k), int(6 * k)), 0, 0, 360, TM, -1)
+    cv2.ellipse(img, P(-2, -2), (int(6 * k), int(4 * k)), 0, 0, 360, TW, -1)
+    cv2.ellipse(img, P(0, 2), (int(9 * k), int(2 * k)), 0, 0, 180, TS, -1)
+    cv2.line(img, P(-7, 0), P(6, -3), TS, 1)
+    cv2.ellipse(img, P(0, -6), (int(4 * k), int(3 * k)), 0, 180, 360, SG, -1)                 # kavuk
+    cv2.circle(img, P(0, -1), max(1, int(1.5 * k)), GOLD, -1); img[P(0, -1)[1], P(0, -1)[0]] = (226, 52, 44)
+    cv2.line(img, P(1, -3), P(3, -9), TW, 1)                                                   # sorguç tüyü
+
+
+SG, SGD, SGL = (46, 118, 74), (30, 84, 54), (84, 156, 100)            # kaftan yeşilleri
+TW, TM, TS = (246, 242, 232), (222, 214, 198), (176, 166, 150)        # sarık: ışık / orta / gölge
+SK1, SK2, SK3, SK4 = (236, 188, 150), (220, 164, 124), (200, 140, 104), (150, 96, 70)
+BD1, BD2, BD3 = (40, 28, 24), (70, 46, 34), (110, 70, 50)              # sakal
+GOLDD = (190, 130, 40)
 
 
 def saladin_bust(img, x, y, t):
-    """Yakın plan Selahaddin (saygılı, sakin, keskin bakış): büyük beyaz sarık, yeşil kavuk, dolgun koyu sakal, yeşil cübbe altın şerit."""
-    SK, SKD, SKL = (214, 160, 118), (176, 120, 86), (236, 190, 150)
-    G, GD = (40, 110, 70), (26, 76, 50)
-    BR, BRD = (54, 36, 28), (36, 24, 20)
-    cv2.ellipse(img, (x, y + 48), (58, 22), 0, 180, 360, G, -1); cv2.rectangle(img, (x - 58, y + 48), (x + 58, CH), G, -1)
-    cv2.rectangle(img, (x + 12, y + 48), (x + 58, CH), GD, -1)
-    cv2.fillPoly(img, [np.array([(x - 16, y + 32), (x + 16, y + 32), (x + 6, CH), (x - 6, CH)])], (240, 236, 224))    # beyaz iç entari
-    cv2.line(img, (x - 16, y + 32), (x - 6, CH), GOLD, 2); cv2.line(img, (x + 16, y + 32), (x + 6, CH), GOLD, 2)
-    for yy in range(y + 62, CH, 10):
-        cv2.line(img, (x - 52, yy), (x - 24, yy + 3), (70, 150, 96), 1)
-    cv2.rectangle(img, (x - 10, y + 18), (x + 10, y + 34), SKD, -1)
-    cv2.ellipse(img, (x, y), (21, 26), 0, 0, 360, SK, -1)
-    cv2.ellipse(img, (x + 8, y + 2), (13, 23), 0, -60, 90, SKD, -1)
-    cv2.ellipse(img, (x - 22, y + 2), (4, 7), 0, 0, 360, SKD, -1); cv2.ellipse(img, (x + 22, y + 2), (4, 7), 0, 0, 360, SKD, -1)
-    cv2.ellipse(img, (x, y + 16), (21, 20), 0, 0, 180, BR, -1)                           # dolgun sakal
-    cv2.rectangle(img, (x - 21, y + 4), (x - 15, y + 18), BR, -1); cv2.rectangle(img, (x + 15, y + 4), (x + 21, y + 18), BR, -1)
-    cv2.ellipse(img, (x + 6, y + 18), (12, 16), 0, 0, 120, BRD, -1)
-    for k in range(6):
-        img[y + 22 + k * 2, x - 10 + k * 4] = (80, 56, 42)
-    cv2.ellipse(img, (x, y + 13), (9, 3), 0, 0, 360, BR, -1)                             # bıyık
-    cv2.line(img, (x - 4, y + 18), (x + 4, y + 18), (150, 90, 70), 1)                     # sakin ağız
-    cv2.line(img, (x - 15, y - 6), (x - 5, y - 5), BRD, 2); cv2.line(img, (x + 5, y - 5), (x + 15, y - 6), BRD, 2)
-    cv2.ellipse(img, (x - 9, y + 1), (5, 3), 0, 0, 360, WHITE, -1); cv2.ellipse(img, (x + 9, y + 1), (5, 3), 0, 0, 360, WHITE, -1)
-    cv2.circle(img, (x - 9, y + 1), 2, (34, 24, 20), -1); cv2.circle(img, (x + 9, y + 1), 2, (34, 24, 20), -1)
-    cv2.line(img, (x, y + 2), (x - 2, y + 10), SKD, 2)
-    cv2.ellipse(img, (x, y - 18), (30, 18), 0, 0, 360, (240, 236, 224), -1)               # sarık
-    cv2.ellipse(img, (x + 8, y - 18), (20, 16), 0, -50, 60, (214, 210, 200), -1)
-    for k in range(4):
-        cv2.ellipse(img, (x, y - 14 - k * 6), (29 - k * 2, 5), -8, 180, 360, (214, 210, 200), 1)
-    cv2.ellipse(img, (x, y - 34), (12, 9), 0, 180, 360, G, -1)                            # yeşil kavuk
-    cv2.circle(img, (x, y - 26), 3, GOLD, -1)
-    cv2.polylines(img, [np.array([(x - 21, y - 8), (x - 21, y + 10)])], False, SKL, 1)
+    """Yakın plan Selahaddin (saygılı, sakin, keskin bakış). Işık soldan.
+    Büyük katlı beyaz sarık + yeşil kavuk + kırmızı taşlı altın sorguç, şekilli dolgun sakal, işlemeli yeşil kaftan, kılıç kayışı."""
+    # --- kaftan ---
+    cv2.ellipse(img, (x, y + 52), (60, 24), 0, 180, 360, SG, -1); cv2.rectangle(img, (x - 60, y + 52), (x + 60, CH), SG, -1)
+    cv2.ellipse(img, (x + 22, y + 56), (40, 22), 0, 180, 360, SGD, -1); cv2.rectangle(img, (x + 14, y + 54), (x + 60, CH), SGD, -1)
+    cv2.ellipse(img, (x - 34, y + 46), (18, 6), -18, 180, 360, SGL, -1)                 # sol omuz ışığı
+    cv2.line(img, (x - 59, y + 60), (x - 58, CH), SGL, 1)
+    for yy in range(y + 66, CH, 9):                                                    # işleme deseni
+        for xx in range(x - 52, x - 18, 8):
+            img[yy, xx + (yy // 9) % 2 * 4] = SGL
+    cv2.fillPoly(img, [np.array([(x - 15, y + 34), (x + 15, y + 34), (x + 7, CH), (x - 7, CH)])], TW)          # beyaz iç entari
+    cv2.fillPoly(img, [np.array([(x + 3, y + 34), (x + 15, y + 34), (x + 7, CH), (x + 2, CH)])], TM)
+    for sx in (-1, 1):                                                                 # altın yaka şeritleri (noktalı işleme)
+        cv2.line(img, (x + sx * 16, y + 34), (x + sx * 8, CH), GOLD, 3)
+        for k in range(0, CH - y - 34, 5):
+            u = k / max(1, CH - y - 34)
+            img[int(y + 34 + k), int(x + sx * (16 - 8 * u))] = GOLDD
+    cv2.line(img, (x - 46, y + 40), (x + 30, CH), (90, 56, 34), 5)                      # kılıç kayışı (deri)
+    cv2.line(img, (x - 46, y + 39), (x + 30, CH - 1), (130, 84, 50), 1)
+    cv2.rectangle(img, (x - 22, y + 72), (x - 14, y + 80), GOLD, -1); cv2.rectangle(img, (x - 20, y + 74), (x - 16, y + 78), GOLDD, -1)
+    # --- boyun ---
+    cv2.rectangle(img, (x - 9, y + 16), (x + 9, y + 36), SK3, -1); cv2.rectangle(img, (x + 3, y + 16), (x + 9, y + 36), SK4, -1)
+    # --- yüz ---
+    cv2.ellipse(img, (x, y + 2), (19, 25), 0, 0, 360, SK2, -1)
+    cv2.ellipse(img, (x + 8, y + 4), (12, 22), 0, -70, 90, SK3, -1)                    # sağ yanak gölgesi
+    cv2.ellipse(img, (x - 10, y - 2), (5, 8), 0, 0, 360, SK1, -1)                       # sol elmacık ışığı
+    cv2.ellipse(img, (x - 20, y + 3), (3, 6), 0, 0, 360, SK3, -1); cv2.ellipse(img, (x + 20, y + 3), (3, 6), 0, 0, 360, SK4, -1)   # kulaklar
+    cv2.rectangle(img, (x - 16, y - 14), (x + 16, y - 11), SK3, -1)                     # sarığın alına düşen gölgesi
+    # kaşlar: kalın, düz, sakin
+    cv2.fillPoly(img, [np.array([(x - 15, y - 4), (x - 4, y - 3), (x - 4, y - 1), (x - 15, y - 2)])], BD1)
+    cv2.fillPoly(img, [np.array([(x + 4, y - 3), (x + 15, y - 4), (x + 15, y - 2), (x + 4, y - 1)])], BD1)
+    # gözler: badem, koyu kahve iris, parlama pikseli
+    for sx in (-1, 1):
+        ex = x + sx * 9
+        cv2.ellipse(img, (ex, y + 2), (5, 2), 0, 0, 360, TW, -1)
+        cv2.circle(img, (ex + sx * 0, y + 2), 2, (60, 36, 24), -1)
+        img[y + 2, ex] = BD1; img[y + 1, ex - 1] = TW
+        cv2.line(img, (ex - 5, y), (ex + 5, y), BD1, 1)                                 # üst kapak
+        img[y + 4, ex - 3:ex + 4] = SK3                                                  # alt kapak gölgesi
+    # burun: düz sırt, sağda gölge, uçta ışık
+    cv2.line(img, (x + 1, y + 1), (x + 3, y + 11), SK4, 1)
+    cv2.line(img, (x - 1, y + 1), (x - 1, y + 9), SK1, 1)
+    img[y + 12, x - 2] = SK4; img[y + 12, x + 3] = SK4; img[y + 11, x] = SK1
+    # sakal: yanaklardan başlayıp altta yuvarlak-sivri biten dolgun sakal
+    beard = np.array([(x - 19, y + 2), (x - 17, y + 16), (x - 12, y + 30), (x - 4, y + 38), (x, y + 40), (x + 4, y + 38),
+                      (x + 12, y + 30), (x + 17, y + 16), (x + 19, y + 2), (x + 15, y + 8), (x + 10, y + 13),
+                      (x + 5, y + 19), (x - 5, y + 19), (x - 10, y + 13), (x - 15, y + 8)])
+    cv2.fillPoly(img, [beard], BD2)
+    cv2.fillPoly(img, [np.array([(x + 4, y + 19), (x + 10, y + 13), (x + 15, y + 8), (x + 19, y + 2), (x + 17, y + 16), (x + 12, y + 30), (x + 4, y + 38)])], BD1)
+    for k in range(7):                                                                  # kıl dokusu (ışık tarafında)
+        xx = x - 15 + k * 3
+        cv2.line(img, (xx, y + 10 + abs(k - 3)), (xx + 1, y + 26 + k), BD3, 1)
+    cv2.ellipse(img, (x, y + 15), (8, 3), 0, 180, 360, BD1, -1)                        # bıyık
+    cv2.line(img, (x - 8, y + 15), (x - 10, y + 19), BD1, 2); cv2.line(img, (x + 8, y + 15), (x + 10, y + 19), BD1, 2)
+    cv2.line(img, (x - 4, y + 18), (x + 4, y + 18), (150, 70, 60), 1)                   # dudak (sakin, kapalı)
+    img[y + 19, x - 3:x + 4] = SK4
+    # --- sarık (ayrı katmanda çizilir, katlar sarığın dışına taşmaz) ---
+    ty = y - 27
+    L = np.zeros((CH, CW, 3), np.uint8)
+    cv2.ellipse(L, (x, ty), (32, 19), 0, 0, 360, TM, -1)
+    cv2.ellipse(L, (x - 8, ty - 4), (22, 13), 0, 0, 360, TW, -1)                      # ışık alan sol üst
+    cv2.ellipse(L, (x + 10, ty + 6), (22, 10), 0, -20, 120, TS, -1)                   # sağ alt gölge
+    for k in range(5):                                                                 # çapraz sarma katları
+        yy = ty + 14 - k * 6
+        cv2.ellipse(L, (x - 4, yy + 8), (30 - k * 2, 8), -14, 200, 340, TS, 1)
+        cv2.ellipse(L, (x - 4, yy + 7), (30 - k * 2, 8), -14, 210, 320, TW, 1)
+    m = np.zeros((CH, CW), np.uint8); cv2.ellipse(m, (x, ty), (32, 19), 0, 0, 360, 1, -1)
+    img[m > 0] = L[m > 0]
+    cv2.ellipse(img, (x, ty + 14), (31, 6), 0, 0, 180, TS, -1)                       # alt kenar kalın sargı
+    cv2.ellipse(img, (x, ty + 13), (31, 5), 0, 180, 360, TM, -1)
+    cv2.line(img, (x - 28, ty + 12), (x + 4, ty + 10), TW, 1)
+    cv2.ellipse(img, (x, ty), (32, 19), 0, 0, 360, (150, 140, 128), 1)                # dış çizgi
+    cv2.ellipse(img, (x, ty - 16), (13, 9), 0, 180, 360, SG, -1)                      # yeşil kavuk
+    cv2.ellipse(img, (x - 4, ty - 19), (5, 4), 0, 180, 360, SGL, -1)
+    cv2.line(img, (x + 6, ty - 24), (x + 9, ty - 17), SGD, 1)
+    for k in range(6):                                                                 # sorguç tüyü (sağa kıvrık)
+        px, py = x + 2 + k * 2, ty - 6 - k * 4
+        cv2.line(img, (px, py), (px + 3, py - 3), TW, 2); img[py, px + 2] = TS
+    cv2.ellipse(img, (x, ty), (5, 6), 0, 0, 360, GOLD, -1)                            # altın sorguç
+    cv2.ellipse(img, (x, ty), (5, 6), 0, 0, 360, GOLDD, 1)
+    cv2.circle(img, (x, ty), 2, (226, 52, 44), -1); img[ty - 1, x - 1] = (255, 200, 190)
 
 
 def yellow_banner(img, x, t, y0=80):
@@ -373,14 +453,19 @@ def s_kerak(t):
         return np.roll(img, shake(t, DROP, 0.3, 3), 1)
     if t < ORDER:
         desert_dusk(img, t)
-        cv2.rectangle(img, (110, 120), (CW, 200), (60, 120, 80), -1)                     # Selahaddin'in çadırı (yeşil-beyaz)
-        cv2.fillPoly(img, [np.array([(100, 124), (145, 70), (CW + 10, 124)])], (60, 120, 80))
+        cv2.rectangle(img, (110, 120), (CW, 200), (150, 26, 30), -1)                     # Selahaddin'in çadırı (kırmızı-krem)
+        cv2.fillPoly(img, [np.array([(100, 124), (145, 70), (CW + 10, 124)])], (150, 26, 30))
+        cv2.fillPoly(img, [np.array([(145, 70), (CW + 10, 124), (150, 124)])], (90, 16, 26))
+        cv2.line(img, (100, 124), (145, 70), (226, 52, 44), 1)
         for x in range(112, CW, 12):
-            cv2.rectangle(img, (x, 124), (x + 5, 200), (230, 226, 210), -1)
+            cv2.rectangle(img, (x, 124), (x + 5, 200), TM, -1)
+        cv2.rectangle(img, (110, 122), (CW, 125), GOLD, -1)
         cv2.fillPoly(img, [np.array([(130, 200), (145, 140), (160, 200)])], (30, 20, 26))
         glow(img, 145, 180, 30, (255, 190, 110), 0.35)
         yellow_banner(img, 104, t, 60)
-        saladin_full(img, 146, 204, 62)
+        Ls = np.zeros_like(img); saladin_full(Ls, 146, 204, 62)                          # dış çizgili Selahaddin
+        ms = Ls.sum(-1) > 0; es = cv2.dilate(ms.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        img[es & ~ms] = OUT; img[ms] = Ls[ms]
         u = t - FEAST
         mother_tray(img, int(36 + min(1.0, u / 1.6) * 54), 206, t)
         img = zoom(img, 104, 172, 1.3)
