@@ -310,18 +310,35 @@ def couple(img, x, yb, t, sway=0.0):
         cv2.line(img, (nx, ny), (nx, ny - 6), CREAM, 1); cv2.circle(img, (nx - 1, ny), 2, CREAM, -1)
 
 
-def servant_tray(img, x, yb, t):
-    figure(img, x, yb, 40, (150, 60, 70), None, arms='none', ph=t * 10)
-    cv2.ellipse(img, (x, yb - 38), (5, 4), 0, 180, 360, (120, 40, 50), -1)
-    cv2.line(img, (x + 5, yb - 28), (x + 12, yb - 30), (150, 60, 70), 2)
-    cv2.rectangle(img, (x + 6, yb - 33), (x + 26, yb - 31), (220, 180, 70), -1)          # tepsi
-    cv2.ellipse(img, (x + 16, yb - 33), (6, 5), 0, 180, 360, (210, 214, 220), -1)         # kapaklı tabak
-    img[yb - 39, x + 16] = (240, 240, 250)
-    cv2.ellipse(img, (x + 9, yb - 34), (3, 2), 0, 0, 360, (210, 150, 80), -1)             # ekmek
-    cv2.ellipse(img, (x + 23, yb - 34), (3, 2), 0, 0, 360, (200, 60, 60), -1)             # nar
-    for k in range(3):
-        sy = int(yb - 44 - ((t * 18 + k * 6) % 16)); sx = x + 13 + k * 3 + int(math.sin(t * 5 + k) * 2)
-        img[sy, sx] = (230, 230, 240)
+def mother_tray(img, x, yb, t):
+    """Damadın annesi (Stephanie): açık mavi uzun elbise, beyaz duvak, altın kemer, elinde yemek tepsisi.
+    Arka plandan ayrılsın diye ayrı katmanda çizilip 1 px koyu dış çizgiyle yapıştırılır."""
+    L = np.zeros_like(img)
+    BL, BLD, VL = (110, 160, 230), (70, 110, 180), (246, 244, 240)
+    sw = int(1.5 * math.sin(t * 10))
+    cv2.fillPoly(L, [np.array([(x - 6, yb - 30), (x + 6, yb - 30), (x + 11 + sw, yb), (x - 11 - sw, yb)])], BL)     # elbise
+    cv2.fillPoly(L, [np.array([(x + 1, yb - 30), (x + 6, yb - 30), (x + 11 + sw, yb), (x + 2, yb)])], BLD)
+    cv2.rectangle(L, (x - 6, yb - 22), (x + 6, yb - 20), GOLD, -1)                      # altın kemer
+    cv2.line(L, (x - 4, yb - 28), (x - 6, yb - 18), BL, 3)                              # arka kol
+    cv2.line(L, (x + 4, yb - 28), (x + 12, yb - 30), BL, 3)                             # tepsiyi tutan kol
+    cv2.circle(L, (x, yb - 36), 5, SKIN, -1)
+    cv2.fillPoly(L, [np.array([(x - 6, yb - 40), (x + 5, yb - 42), (x + 3, yb - 34), (x - 8, yb - 22)])], VL)      # beyaz duvak
+    cv2.ellipse(L, (x, yb - 41), (6, 3), 0, 180, 360, VL, -1)
+    cv2.line(L, (x - 4, yb - 43), (x + 4, yb - 43), GOLD, 1)                            # ince taç
+    L[yb - 36, x + 2] = (40, 30, 30)
+    cv2.rectangle(L, (x + 8, yb - 33), (x + 30, yb - 31), (230, 190, 70), -1)           # tepsi
+    cv2.ellipse(L, (x + 19, yb - 33), (7, 6), 0, 180, 360, (214, 218, 226), -1)          # kapaklı tabak
+    L[yb - 40, x + 19] = (250, 250, 255)
+    cv2.ellipse(L, (x + 11, yb - 34), (3, 2), 0, 0, 360, (220, 160, 80), -1)             # ekmek
+    cv2.ellipse(L, (x + 27, yb - 34), (3, 2), 0, 0, 360, (210, 50, 60), -1)              # nar
+    m = L.sum(-1) > 0
+    edge = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    glow(img, x + 8, yb - 24, 26, (255, 230, 170), 0.3)
+    img[edge & ~m] = OUT
+    img[m] = L[m]
+    for k in range(3):                                                                   # yemeğin buharı
+        sy = int(yb - 46 - ((t * 18 + k * 6) % 16)); sx = x + 16 + k * 3 + int(math.sin(t * 5 + k) * 2)
+        img[sy, sx] = (240, 240, 250)
 
 
 def s_kerak(t):
@@ -365,7 +382,7 @@ def s_kerak(t):
         yellow_banner(img, 104, t, 60)
         saladin_full(img, 146, 204, 62)
         u = t - FEAST
-        servant_tray(img, int(20 + min(1.0, u / 1.6) * 70), 206, t)
+        mother_tray(img, int(36 + min(1.0, u / 1.6) * 54), 206, t)
         img = zoom(img, 104, 172, 1.3)
         blink_in(img, t, FEAST, CREAM, 0.3)
         return img
