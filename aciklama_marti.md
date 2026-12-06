@@ -23,15 +23,15 @@ Belki o martı… seni tanıyordur.
 
 Sen yine de atar mıydın? Evet mi, hayır mı?
 
-## Merdiven (ilk 13 sn)
-0 sn dev martı → 2 sn kaldırılıyor → 4 sn "gerçek martılar" → 6 sn "seni izliyor" → 9 sn denizciler dokunmazdı → ~12 sn "boğulan denizcinin ruhu" (en büyük sürpriz)
+## Merdiven (gerçek kayıt zamanlarıyla)
+0 sn dev martı → 2,4 sn kaldırılıyor → 6,4 sn "gerçek martılar" (martı kameraya döner) → 10,2 sn "seni izliyor" → 11,8 sn denizciler dokunmazdı → 17–19 sn "boğulan denizcinin ruhu" (en büyük sürpriz, şimşek)
 
 ## Kancalar
 - Kapak (`kapak_marti.jpg`): "SAKIN / MARTIYA SİMİT ATMA" + kameraya dönmüş sert bakışlı martı, altta "Eski denizciler bunu bilirdi…"
 - 0–3 sn: dev martı → kaldırılıyor → "Ama asıl korkman gereken… gerçek martılar."
 - ~17 sn: "…denizde boğulan" şimşek flaşı, su altında batan denizci, ruhu yüzeyde martıya dönüşüyor
 - ~23,8 sn: "…geri dönmezmiş." İkinci şimşek, sisteki kayık yok oluyor
-- ~19 sn: "Ama asıl ürkütücü olan bu değil." Gece İstanbul siluetinde bağıran martılar
+- ~24,6 sn: "Ama asıl ürkütücü olan bu değil." Gece İstanbul; ışıklar tek tek sönüyor, ayın önünde bağıran martı
 - Son kart: "Sen yine de atar mıydın?" → EVET / HAYIR (sesle aynı anda), "Ama o… seni tanıyor.", "Yeni efsane için takip et"
 
 ## Açıklama
