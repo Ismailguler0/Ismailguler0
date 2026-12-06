@@ -435,6 +435,8 @@ def knight(img, x, y, t, ph=0.0, s=1.0, king=False, sword=False, gallop=1.0):
     cv2.line(img, (x - int(2 * k), y - int(10 * k)), (x + int(2 * k), y - int(10 * k)), GOLD if king else RED, 1)
     cv2.rectangle(img, (x - int(2 * k), y - int(19 * k)), (x + int(2 * k), y - int(14 * k)), (170, 176, 186), -1)  # miğfer
     if king:
+        cv2.rectangle(img, (x - int(2 * k), y - int(17 * k)), (x + int(2 * k), y - int(14 * k)), (226, 232, 240), -1)   # gümüş maske
+        img[y - int(16 * k), x - int(1 * k)] = (20, 18, 30); img[y - int(16 * k), x + int(1 * k)] = (20, 18, 30)
         for dx in (-2, 0, 2):
             img[y - int(20 * k) - 1, x + int(dx * k)] = GOLD
         cv2.line(img, (x - int(2 * k), y - int(20 * k)), (x + int(2 * k), y - int(20 * k)), GOLD, 1)
@@ -463,18 +465,28 @@ def baldwin_bust(img, x, y, t, reveal=False):
         for xx in range(x - 26, x + 27, 3):
             if (xx - x) ** 2 / 27 ** 2 + (yy - y - 4) ** 2 / 34 ** 2 < 1:
                 img[yy, xx] = MAILD
-    cv2.ellipse(img, (x, y + 4), (16, 20), 0, 0, 360, SK, -1)                             # yüz
-    cv2.ellipse(img, (x + 6, y + 5), (10, 18), 0, -60, 90, SKD, -1)
+    # gümüş maske (filmlerdeki cüzzamlı kral maskesinden esinli): yüzün tamamını kapatan, ifadesiz, ince oymalı
+    MS, MSD, MSL, MSE = (204, 210, 220), (150, 156, 172), (240, 244, 250), (120, 126, 146)
+    cv2.ellipse(img, (x, y + 4), (17, 21), 0, 0, 360, MS, -1)
+    cv2.ellipse(img, (x + 7, y + 5), (10, 19), 0, -70, 90, MSD, -1)                    # sağ yanak gölgesi
+    cv2.ellipse(img, (x - 9, y - 2), (4, 9), 10, 0, 360, MSL, -1)                      # alın / sol yanak parlaması
+    cv2.ellipse(img, (x, y + 4), (17, 21), 0, 0, 360, MSE, 1)                          # kenar
+    cv2.line(img, (x, y - 14), (x, y + 10), MSL, 1); cv2.line(img, (x + 1, y - 2), (x + 2, y + 11), MSD, 1)   # burun sırtı
+    for sx in (-1, 1):                                                                 # badem göz delikleri + mavi gözler
+        cv2.ellipse(img, (x + sx * 7, y + 2), (5, 2), 0, 0, 360, (20, 18, 30), -1)
+        cv2.circle(img, (x + sx * 7, y + 2), 1, (90, 140, 210), -1)
+        cv2.line(img, (x + sx * 3, y - 3), (x + sx * 12, y - 2), MSE, 1)                # oyma kaş çizgisi
+    cv2.line(img, (x - 4, y + 15), (x + 4, y + 15), (40, 40, 56), 1)                    # ince ağız yarığı
+    for k in range(9):                                                                 # alında oyma süs
+        a = math.pi * (1.1 + k * 0.1)
+        img[int(y - 6 + math.sin(a) * 9), int(x + math.cos(a) * 9)] = MSE
+    img[y - 9, x] = GOLD
+    cv2.line(img, (x - 16, y + 2), (x - 24, y), (90, 70, 50), 1); cv2.line(img, (x + 16, y + 2), (x + 24, y), (90, 70, 50), 1)   # kayışlar
     cv2.rectangle(img, (x - 22, y - 32), (x + 22, y - 24), GOLD, -1)                      # taç
     for dx in (-18, -6, 6, 18):
         cv2.fillPoly(img, [np.array([(x + dx - 4, y - 32), (x + dx + 4, y - 32), (x + dx, y - 40)])], GOLD)
     for dx in (-12, 0, 12):
         cv2.circle(img, (x + dx, y - 28), 2, RED, -1)
-    cv2.line(img, (x - 11, y - 3), (x - 4, y - 2), (110, 80, 60), 2); cv2.line(img, (x + 4, y - 2), (x + 11, y - 3), (110, 80, 60), 2)
-    cv2.ellipse(img, (x - 7, y + 3), (4, 2), 0, 0, 360, WHITE, -1); cv2.ellipse(img, (x + 7, y + 3), (4, 2), 0, 0, 360, WHITE, -1)
-    cv2.circle(img, (x - 7, y + 3), 1, (60, 90, 140), -1); cv2.circle(img, (x + 7, y + 3), 1, (60, 90, 140), -1)    # mavi gözler
-    cv2.line(img, (x, y + 4), (x - 1, y + 11), SKD, 1)
-    cv2.line(img, (x - 4, y + 17), (x + 4, y + 17), (150, 100, 90), 1)
     hx, hy = x - 30, y + 30
     if not reveal:                                                                       # deri eldivenli el
         cv2.ellipse(img, (hx, hy), (9, 11), 0, 0, 360, (110, 70, 44), -1)
@@ -491,10 +503,6 @@ def baldwin_bust(img, x, y, t, reveal=False):
             cv2.line(img, (hx - 8, yy), (hx + 8, yy + 1), BWD, 1)
         img[hy - 2, hx - 2] = STAIN; img[hy + 3, hx + 3] = STAIN; img[hy - 12, hx - 4] = STAIN
         cv2.rectangle(img, (hx - 9, hy + 8), (hx + 9, hy + 16), BWD, -1)
-        cv2.fillPoly(img, [np.array([(x + 2, y + 6), (x + 16, y + 4), (x + 16, y + 14), (x + 2, y + 16)])], BW)   # yanakta sargı
-        for yy in range(y + 6, y + 16, 2):
-            cv2.line(img, (x + 3, yy), (x + 15, yy - 1), BWD, 1)
-        img[y + 10, x + 9] = STAIN; img[y + 12, x - 9] = (200, 150, 130); img[y + 8, x - 11] = (200, 150, 130)
 
 
 def s_baldwin(t):
