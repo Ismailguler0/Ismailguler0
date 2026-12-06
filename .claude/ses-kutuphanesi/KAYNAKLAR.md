@@ -14,3 +14,11 @@ Hepsi OpenGameArt.org'dan indirildi (Aralık 2026); sayfalarında lisans **CC0**
 
 Kullanım örneği: `.claude/skills/sekiz-bit-aksam-video/scripts/ornek_pinscreen_ses_gercek.py`
 Yeni ses gerekirse: OpenGameArt'ta "Sound Effect" + lisans "CC0" filtresiyle ara (ortamın internet izninde opengameart.org açık).
+
+## Eklenenler (Aralık 2026, martı videosu için; hepsi OpenGameArt, lisans CC0)
+| Dosya | Ne | Kaynak sayfa |
+|---|---|---|
+| marti_1…5.ogg, marti_ciglik.ogg | gerçek martı sesleri / kısa çığlık | opengameart.org/content/solo-seagull-sound-effects |
+| dalga_1…3.ogg | sahile vuran dalga | opengameart.org/content/beach-ocean-waves |
+| yagmur_gok_gurultusu.ogg | yağmur + uzun gök gürültüsü (44 sn) | opengameart.org/content/rain-long-thunder |
+| derin_ugultu.ogg | derin su altı uğultusu (30 sn kesit) | opengameart.org/content/underwater-or-space-engine-rumble |

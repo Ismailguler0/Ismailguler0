@@ -27,11 +27,12 @@ Sen yine de atar mıydın? Evet mi, hayır mı?
 0 sn dev martı → 2 sn kaldırılıyor → 4 sn "gerçek martılar" → 6 sn "seni izliyor" → 9 sn denizciler dokunmazdı → ~12 sn "boğulan denizcinin ruhu" (en büyük sürpriz)
 
 ## Kancalar
-- Kapak: "SAKIN MARTIYA SİMİT ATMA" + sisli vapurda gözü parlayan martı
+- Kapak (`kapak_marti.jpg`): "SAKIN / MARTIYA SİMİT ATMA" + kameraya dönmüş sert bakışlı martı, altta "Eski denizciler bunu bilirdi…"
 - 0–3 sn: dev martı → kaldırılıyor → "Ama asıl korkman gereken… gerçek martılar."
-- ~16 sn: "…bir daha geri dönmezmiş." Gök gürültüsü, sisin içinde kaybolan tekne
+- ~17 sn: "…denizde boğulan" şimşek flaşı, su altında batan denizci, ruhu yüzeyde martıya dönüşüyor
+- ~23,8 sn: "…geri dönmezmiş." İkinci şimşek, sisteki kayık yok oluyor
 - ~19 sn: "Ama asıl ürkütücü olan bu değil." Gece İstanbul siluetinde bağıran martılar
-- Son kart (2-3 sn): EVET / HAYIR, "Bölüm 2 için takip et"
+- Son kart: "Sen yine de atar mıydın?" → EVET / HAYIR (sesle aynı anda), "Ama o… seni tanıyor.", "Yeni efsane için takip et"
 
 ## Açıklama
 Eski denizciler martılara asla dokunmazdı… 🕊️
