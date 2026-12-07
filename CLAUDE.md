@@ -88,6 +88,16 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   **İzleme eğrisi: 2. saniyede izleyicinin ~%60'ı gitti** (kalan ~%40; B1 %83, B4 %85, B5 %82) → serinin en kötü açılışı, öneri olmamasının sebebi bu.
   Ders (B1 ile kare kare kıyas): B1'in ilk karesi = ekranın ortasında büyük, net bir İNSAN YÜZÜ (kürsüde adam), sade koyu arka plan, yüksek kontrast; 1,5. sn'de o insana bir şey oluyor ("göğsünden VURULUYOR!"). B6'nın ilk karesi = geniş kale manzarası, hiç insan yok, kale ile zemin aynı kahverengi (kontrast yok), taşlar ve mancınık minicik; ilk yazı tarih + isim bilgisi ("1183. Selahaddin kaleyi taşa tutuyor..."), ters köşe ise bir olmayan şey ("dokunmuyor").
   **Kural (açılış kareleri):** ilk kare manzara/uzak plan OLMAZ; ekranın en az 1/3'ü tek bir insan yüzü/figürü, sade arka plan, net kontrast. İlk 1,5 sn'de o insana somut bir şey olur (vuruldu, düştü, asıldı). Ters köşe bir eylem olmalı, "yapmadı/dokunmadı" gibi yokluk değil.
+- **AURA B1 FORMÜLÜ (kullanıcı: "B1'in 70k'sı şans değildi, o şeye odaklanmak istiyorum"; her Aura bölümünden önce bu listeyi kontrol et):**
+  B1 sırası: Roosevelt (kürsüde vuruluyor, 90 dk konuşuyor) → Fatih (gemiler karadan) → Titanik orkestrası (çalmaya devam) → Seyit Onbaşı (mermiyi sırtında, "ATEŞ!").
+  1. **Tek duygu: "pes etmedi / herkes kaçarken o durdu".** Dört hikâyenin hepsi aynı duygu: ölüm ya da imkânsız engel karşısında dimdik durmak. B6'da duygu karışıktı (merhamet, hastalık, düello, dayanıklılık).
+  2. **Herkesin bildiği anlar:** Fatih, Titanik, Seyit Onbaşı okulda/filmde bilinen sahneler → tanıma + gurur → paylaşım (B1: 413 paylaşım). Tanınmayan isim (Yamaguchi, John Lee, Kerak, Carton) tutmadı.
+  3. **İlk kare = büyük insan + ölümcül tehlike 1,5 sn'de** ("Bir başkan adayı... göğsünden VURULUYOR!"). Manzara yok, bilgi cümlesi yok.
+  4. **Merdiven = her basamak "nasıl yani?!"** (inmiyor → "bu yetmez!" → kurşun kâğıda saplanmış → 90 dakika). Her yazı 3-5 kelime, bir sonrakini merak ettirir.
+  5. **Zıtlık kalıbı:** "Herkes kaçıyor... Ama orkestra çalmaya devam ediyor". Kalabalık bir şey yapar, kahraman tersini.
+  6. **Final en büyük Türk gurur anı** (Seyit Onbaşı, "ATEŞ!") → izleyici gururla biter, paylaşır.
+  7. Tarih + anahtar kelime ile başlayan kısa sahne girişleri ("[1453]. Haliç zincirle kapalı"), vuruşa oturan kesme.
+  Not: B1 akım şarkısının yükseldiği döneme ve serinin ilk bölümü olmasına da denk geldi; formül bu şansı tekrar yakalamak için gerekli ama tek başına garanti değil.
   **Önemli: kullanıcı yorumların bir kısmını kendi 2 yan hesabından yapıyor** → yorum oranları (bu ve önceki bölümler) gerçek izleyici tepkisi değil; yorumu başarı ölçüsü sayma. Gerçek ölçü: geçme oranı, 2/5/10. sn kalan izleyici, kaydetme, paylaşım.
 - **Kamp memesi ("Bu adam bir daha kampa gitmez 💀", izometrik piksel ada, kendi bestemiz müzik, 17,8 sn): Instagram Reels 2 saatte 16 görüntüleme, kullanıcı sildi** (Aralık 2026, Aura 5'ten önce 14:00'te paylaşıldı).
   Ders: gerçek görüntülü meme akımını çizimle taklit etmek tutmadı; kanalın tutan türü değil (tarih/Aura, korku hikâyesi). Meme formatına dönme.
