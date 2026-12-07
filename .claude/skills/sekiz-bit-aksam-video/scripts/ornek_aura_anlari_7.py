@@ -69,7 +69,7 @@ SFX = [(0.0, 'whoosh'), (SHOT, 'boom'), (SHOT, 'crash'), (SHOT + 0.05, 'glare'),
        (ARMY, 'farboom'), (ARMY + 0.2, 'rumble'), (DEMAND, 'boom'), (FEW, 'wind'), (REPLY, 'boom'), (REPLY + 0.05, 'glare'),
        (WALL, 'crash'), (WALL + 0.4, 'crash'), (L_ST, 'boom'), (L_ST + 0.05, 'sparkle'),
        (HORSE, 'whoosh'), (HORSE + 0.9, 'tick'), (WIFE, 'whoosh'), (WIFE + 0.9, 'tick'), (LAND, 'wind'),
-       (NO, 'boom'), (NO + 0.05, 'glare'), (CHARGE, 'rumble'), (CHARGE + 0.3, 'boom'), (CHARGE + 0.35, 'sparkle'),
+       (NO, 'boom'), (NO + 0.05, 'glare'), (NO + 0.25, 'sparkle'), (CHARGE, 'rumble'), (CHARGE + 0.25, 'boom'), (CHARGE + 0.3, 'chime'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
 
 
@@ -367,6 +367,42 @@ def captain_bust(img, x, y, t):
     cv2.circle(img, (x - 19, y + 10), 2, GOLD, -1)                                        # küpe
 
 
+def big_ship(img, x, y, s, t, sail=RED, stripe=GOLD, tilt=0.0, pirate=False):
+    """Detaylı 8-bit kadırga: kavisli gövde (3 ton), mahmuz, pruvada göz, kalkan sırası, kürekler, çizgili kare yelken."""
+    c, sn = math.cos(tilt), math.sin(tilt)
+    def R(px, py):
+        return (int(x + (px * c - py * sn) * s), int(y + (px * sn + py * c) * s))
+    def P(pts):
+        return np.array([R(a, b) for a, b in pts], np.int32)
+    HUL, HULD, HULL = ((70, 46, 34), (44, 30, 24), (110, 70, 50)) if pirate else ((110, 70, 50), (70, 46, 34), (176, 120, 80))
+    for k in range(9):                                                                  # kürekler
+        ox = -32 + k * 8; a = 3 * math.sin(t * 6 + k * 0.5) if not pirate else 0
+        cv2.line(img, R(ox, 4), R(ox - 6 + a, 18), (200, 160, 110), max(1, int(s)))
+    cv2.fillPoly(img, [P([(-46, -6), (44, -6), (54, -2), (40, 8), (-36, 8), (-50, -14)])], HUL)          # gövde
+    cv2.fillPoly(img, [P([(-36, 3), (40, 3), (40, 8), (-36, 8)])], HULD)
+    cv2.fillPoly(img, [P([(44, 4), (62, 6), (44, 8)])], GREYD)                         # mahmuz
+    cv2.line(img, R(-46, -6), R(44, -6), HULL, max(1, int(s)))
+    cv2.fillPoly(img, [P([(-50, -14), (-56, -22), (-52, -24), (-44, -8)])], HUL)       # kıç kıvrımı
+    cv2.circle(img, R(38, -1), max(1, int(2 * s)), TW, -1); cv2.circle(img, R(38, -1), max(1, int(s)), BLK, -1)   # pruva gözü
+    for k in range(8):                                                                  # kalkanlar
+        cv2.circle(img, R(-34 + k * 9, -8), max(2, int(3 * s)), (GREY if pirate else (stripe if k % 2 else RD)), -1)
+    cv2.line(img, R(0, -6), R(0, -62), HULD, max(2, int(2 * s)))                       # direk
+    cv2.line(img, R(-22, -56), R(22, -56), HULD, max(1, int(s)))
+    sw = 3 * math.sin(t * 2)
+    sail_p = P([(-22, -56), (22, -56), (24 + sw, -20), (-24 + sw, -20)])
+    cv2.fillPoly(img, [sail_p], sail)
+    cv2.fillPoly(img, [P([(4, -56), (22, -56), (24 + sw, -20), (6 + sw, -20)])], tuple(int(v * 0.72) for v in sail))
+    for k in (-8, 8):
+        cv2.line(img, R(k, -56), R(k + sw, -20), stripe, max(1, int(s)))
+    if pirate:
+        cv2.circle(img, R(0, -40), max(2, int(5 * s)), TW, -1); cv2.circle(img, R(-2, -41), max(1, int(s)), BLK, -1); cv2.circle(img, R(2, -41), max(1, int(s)), BLK, -1)
+    else:
+        cv2.circle(img, R(0, -40), max(2, int(6 * s)), GOLD, 1)                          # Roma kartalı yerine altın çember
+    cv2.fillPoly(img, [P([(0, -62), (12, -60), (0, -57)])], stripe)
+    cv2.polylines(img, [P([(-46, -6), (44, -6), (54, -2), (40, 8), (-36, 8), (-50, -14)])], True, OUT, 1)
+    cv2.polylines(img, [sail_p], True, OUT, 1)
+
+
 def s_caesar(t):
     img = np.zeros((CH, CW, 3), np.uint8)
     if t < RANSOM:                                                                      # korsanlar kaçırıyor
@@ -403,13 +439,17 @@ def s_caesar(t):
         img = zoom(img, 90, 140, 1.0 + 0.05 * u)
         return np.roll(img, shake(t, THREAT if threat else LAUGH, 0.4, 5), 1)
     u = t - KEPT                                                                        # Roma gemileri, korsanlar yakalandı
-    vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, 120)
-    A.sea(img, 120, t)
-    A.galley(img, 152, 142, 1.0, sail=(44, 40, 60), flag=BLK, oar_ph=0, tilt=0.18 if u > 0.3 else 0.0)
-    A.galley(img, 96 + int(min(u, 0.6) * 20), 130, 1.0, sail=RED, flag=GOLD, oar_ph=t * 6)
-    if u > 0.3:
-        glow(img, 150, 130, 30, (255, 236, 190), 0.35)
-    toga_bust(img, 58, 160, t, 'stern')
+    vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, 140)
+    A.sea(img, 140, t)
+    tl = 0.22 * min(1, max(0, u - 0.25) / 0.4)
+    big_ship(img, 142, 152 + int(10 * tl), 0.8, t, sail=(60, 50, 70), stripe=BLK, tilt=tl, pirate=True)
+    if u > 0.25:
+        for k in range(5):                                                              # çarpışma kıvılcım + su sıçraması
+            sx = 106 + k * 6; sy = int(150 - (u - 0.25) * 40 * (1 + k % 2))
+            cv2.circle(img, (sx, sy), 2, TW, -1)
+        glow(img, 110, 150, 26, (255, 236, 190), 0.4)
+    big_ship(img, 54 + int(min(u, 0.3) * 40), 150, 0.95, t, sail=RED, stripe=GOLD)
+    toga_bust(img, 46, 188, t, 'stern')
     stamp(img, t, KEPT + 0.3, y=58)
     name_tag(img, "JÜL SEZAR", 214)
     return img
@@ -503,6 +543,33 @@ def arrows_rain(img, t, dens=24):
         cv2.line(img, (int(x), int(y)), (int(x + 4), int(y + 8)), (40, 28, 24), 1)
 
 
+def immortal_bust(img, x, y, t, face=1):
+    """Pers 'Ölümsüzler' askeri: sarık başlık, kıvırcık sakal, pul zırh, dik mızrak, örgü kalkan."""
+    PUR, PURD = (100, 60, 120), (60, 42, 96)
+    sx = x + face * 30
+    cv2.line(img, (sx, y + 90), (sx, y - 60), BROWND, 3)                                 # mızrak
+    cv2.fillPoly(img, [np.array([(sx - 4, y - 58), (sx, y - 72), (sx + 4, y - 58)])], GREYL)
+    cv2.ellipse(img, (x, y + 54), (46, 22), 0, 180, 360, PUR, -1); cv2.rectangle(img, (x - 46, y + 54), (x + 46, CH), PUR, -1)
+    for r in range(6):                                                                  # pul zırh
+        for k in range(7):
+            cv2.ellipse(img, (x - 24 + k * 8 + (r % 2) * 4, y + 44 + r * 7), (4, 3), 0, 0, 180, GOLDD, 1)
+    head(img, x, y, rx=15, ry=21, skin=(SK3, SK4, SK2))
+    eyes(img, x + face, y + 2, 8, brow='angry')
+    beard = np.array([(x - 15, y + 6), (x - 12, y + 28), (x, y + 36), (x + 12, y + 28), (x + 15, y + 6), (x + 5, y + 15), (x - 5, y + 15)])
+    cv2.fillPoly(img, [beard], BLK)
+    for k in range(3):
+        cv2.line(img, (x - 8, y + 21 + k * 5), (x + 8, y + 21 + k * 5), (40, 28, 24), 1)
+    cv2.ellipse(img, (x, y - 10), (18, 14), 0, 180, 360, TW, -1)                        # sarık
+    cv2.ellipse(img, (x + 6, y - 12), (10, 10), 0, 180, 360, TM, -1)
+    cv2.line(img, (x - 18, y - 6), (x + 18, y - 6), TS, 2)
+    cv2.fillPoly(img, [np.array([(x - 18, y - 6), (x - 20, y + 14), (x - 14, y + 14), (x - 14, y - 2)])], TW)
+    kx = x - face * 30                                                                  # örgü kalkan (önde)
+    cv2.ellipse(img, (kx, y + 80), (18, 34), 0, 0, 360, (176, 130, 70), -1)
+    for k in range(-30, 31, 6):
+        cv2.line(img, (kx - 16, y + 80 + k), (kx + 16, y + 80 + k), (120, 84, 44), 1)
+    cv2.ellipse(img, (kx, y + 80), (18, 34), 0, 0, 360, OUT, 1)
+
+
 def s_leon(t):
     img = np.zeros((CH, CW, 3), np.uint8)
     if t < DEMAND:                                                                      # dev Pers ordusu
@@ -510,12 +577,16 @@ def s_leon(t):
         vgrad(img, [(90, 16, 26), (220, 110, 120), (250, 150, 110), (255, 200, 130)], 0, 150)
         cv2.fillPoly(img, [np.array([(0, 150), (40, 120), (80, 138), (130, 110), (CW, 140), (CW, 150)])], (100, 60, 120))
         img[150:] = (150, 96, 70)
-        army(img, t, 156, 9, 1.0)
+        army(img, t, 132, 7, 1.0)
         for k in range(5):                                                              # sancaklar
             fx = 20 + k * 36
-            cv2.line(img, (fx, 160), (fx, 130), BLK, 1); cv2.rectangle(img, (fx, 130), (fx + 10, 138), (100, 60, 120), -1)
+            cv2.line(img, (fx, 140), (fx, 110), BLK, 1); cv2.rectangle(img, (fx, 110), (fx + 10, 118), (100, 60, 120), -1)
+            cv2.circle(img, (fx + 5, 114), 2, GOLD, -1)
+        step = int(min(1, u / 0.4) * 10)                                                # öne yürüyen ön saf
+        immortal_bust(img, 26, 176 + 10 - step, t, 1); immortal_bust(img, 154, 176 + 10 - step, t, -1)
+        immortal_bust(img, 90, 166 + 10 - step, t, 1)
         blink_in(img, t, ARMY, CREAM, 0.35)
-        return zoom(img, 90, 180, 1.2 + 0.05 * u)
+        return np.roll(zoom(img, 90, 170, 1.0 + 0.04 * u), int(2 * math.sin(t * 9)), 0)
     if t < FEW:                                                                         # "Silahlarınızı bırakın!"
         vgrad(img, [(60, 42, 96), (100, 60, 120), (160, 80, 130)], 0, CH)
         rays(img, 90, 120, t, 18, 58, 90, (100, 60, 120), 2)
@@ -689,13 +760,29 @@ def s_mete(t):
         if u < 0.2:
             flash(img, (255, 236, 190), 0.75 * (1 - u / 0.2))
         img = zoom(img, 90, 140, 1.0 + 0.08 * u)
+        stamp(img, t, NO + 0.2, y=58)
         return np.roll(img, shake(t, NO, 0.6, 7), 1)
-    u = t - CHARGE                                                                      # akın
+    u = t - CHARGE                                                                      # akın: Mete en önde, kılıç havada
     steppe_bg(img, t)
-    for k in range(9):
-        x = int(-30 + (k % 3) * 70 + (k // 3) * 22 + u * 60) % (CW + 60) - 20
-        rider(img, x, 184 + (k // 3) * 22, t, k, 1.2 + 0.2 * (k // 3))
-    stamp(img, t, CHARGE + 0.3, y=58)
+    for k in range(10):
+        x = int(-30 + (k % 5) * 44 + (k // 5) * 22 + u * 50) % (CW + 40) - 20
+        rider(img, x, 150 + (k // 5) * 14, t, k, 0.9 + 0.2 * (k // 5))
+    lift = int(16 * min(1, u / 0.25))
+    hx, hy = 128, 150 - lift                                                            # kılıç tutan el
+    cv2.line(img, (124, 204), (hx, hy + 6), KAF, 10); cv2.line(img, (130, 204), (hx + 4, hy + 8), KAFD, 4)
+    cv2.line(img, (hx - 6, hy - 2), (hx + 8, hy - 2), GOLD, 3)                          # kabza
+    cv2.line(img, (hx + 1, hy - 4), (hx + 22, hy - 64), GREYL, 4)                       # kılıç
+    cv2.line(img, (hx + 3, hy - 4), (hx + 24, hy - 64), TW, 1)
+    cv2.circle(img, (hx, hy), 6, SK3, -1)
+    if u > 0.25:
+        gx, gy = hx + 22, hy - 64
+        cv2.line(img, (gx - 7, gy), (gx + 7, gy), TW, 1); cv2.line(img, (gx, gy - 7), (gx, gy + 7), TW, 1)
+        glow(img, gx, gy, 16, (255, 236, 190), 0.6)
+    glow(img, 84, 150, 60, GOLD, 0.2)
+    mete_bust(img, 84, 164, t, angry=True)
+    if u < 0.18:
+        flash(img, (255, 236, 190), 0.6 * (1 - u / 0.18))
+    stamp(img, t, NO + 0.2, y=58)
     name_tag(img, "METE HAN", 214)
     return np.roll(img, shake(t, CHARGE + 0.3, 0.3, 4), 1)
 
