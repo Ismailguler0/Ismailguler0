@@ -1,6 +1,6 @@
 """EŞİK – Tarihin En Aura Anları #7. 8-bit, seslendirmesiz (Aura Farming 1:14.5, kullanıcı Instagram'dan ekler).
 B1 formülü: tek duygu = "vay be, helal olsun" (tek adamın ölümcül anda soğukkanlı meydan okuması).
-Dörtlü: II. Abdülhamid (açılış, Yıldız suikastı 1905) / Jül Sezar (korsanlar) / Leonidas ("Gel de al!") / Mete Han ("Toprak verilmez!").
+Dörtlü: II. Abdülhamid (açılış, Yıldız suikastı 1905) / Jül Sezar (korsanlar) / Leonidas ("Gel de al!") / Yıldırım Bayezid (Niğbolu 1396).
 Açılış kuralı: ilk karede büyük insan + 1. sn'de ölümcül tehlike (bomba)."""
 import math, sys, importlib.util
 import numpy as np, cv2
@@ -53,13 +53,11 @@ CAPS = [(0.0, END, "Tarihin En [Aura] Anları #7", 230),
         (REPLY, WALL, "Cevabı: \"[GEL DE AL!]\"", CY1),
         (WALL, L_ST, "Dar geçitte [duvar] gibi duruyorlar", CY1),
         (L_ST, HORSE, "Günlerce [geçit vermiyorlar]!", CY1),
-        (HORSE, WIFE, "Komşular: \"En iyi [atını] ver!\"", CY1),
-        (HORSE + 0.9, WIFE, "Mete [veriyor].", CY2),
-        (WIFE, LAND, "\"[Eşini] ver!\"", CY1),
-        (WIFE + 0.9, LAND, "Yine [veriyor]...", CY2),
-        (LAND, NO, "\"Şu [çorak toprağı] ver!\"", CY1),
-        (NO, CHARGE, "\"[TOPRAK VERİLMEZ!]\"", CY1),
-        (CHARGE, END, "Saldırıyor ve onları [yok ediyor]!", CY1),
+        (HORSE, WIFE, "[1396]. Dev [Haçlı ordusu] geliyor", CY1),
+        (WIFE, LAND, "\"Gök düşse [mızraklarımızla] tutarız!\"", CY1),
+        (LAND, NO, "Ama biri [şimşek gibi] geliyor...", CY1),
+        (NO, CHARGE, "[YILDIRIM] BAYEZİD!", CY1),
+        (CHARGE, END, "Haçlıları [bir günde] dağıtıyor!", CY1),
         (END + 0.2, DUR, "Bence en [AURA] [4]... ama sence?", 1312),
         (END + 0.5, DUR, "Bölüm 8: [gümüş kollu] Türk", 1398)]
 SFX = [(0.0, 'whoosh'), (SHOT, 'boom'), (SHOT, 'crash'), (SHOT + 0.05, 'glare'), (SHOT + 0.3, 'rumble'),
@@ -68,7 +66,7 @@ SFX = [(0.0, 'whoosh'), (SHOT, 'boom'), (SHOT, 'crash'), (SHOT + 0.05, 'glare'),
        (THREAT, 'boom'), (THREAT + 0.05, 'glare'), (KEPT, 'crash'), (KEPT + 0.3, 'boom'), (KEPT + 0.35, 'sparkle'),
        (ARMY, 'farboom'), (ARMY + 0.2, 'rumble'), (DEMAND, 'boom'), (FEW, 'wind'), (REPLY, 'boom'), (REPLY + 0.05, 'glare'),
        (WALL, 'crash'), (WALL + 0.4, 'crash'), (L_ST, 'boom'), (L_ST + 0.05, 'sparkle'),
-       (HORSE, 'whoosh'), (HORSE + 0.9, 'tick'), (WIFE, 'whoosh'), (WIFE + 0.9, 'tick'), (LAND, 'wind'),
+       (HORSE, 'whoosh'), (HORSE + 0.1, 'rumble'), (WIFE, 'boom'), (WIFE + 0.05, 'chime'), (LAND, 'wind'), (LAND + 0.4, 'crash'),
        (NO, 'boom'), (NO + 0.05, 'glare'), (NO + 0.25, 'sparkle'), (CHARGE, 'rumble'), (CHARGE + 0.25, 'boom'), (CHARGE + 0.3, 'chime'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
 
@@ -787,6 +785,180 @@ def s_mete(t):
     return np.roll(img, shake(t, CHARGE + 0.3, 0.3, 4), 1)
 
 
+# ================================================================= 4) YILDIRIM BAYEZİD – NİĞBOLU (1396)
+CAF, CAFD = (190, 36, 40), (120, 20, 30)
+
+
+def nigbolu_bg(img, t, storm=False):
+    if storm:
+        vgrad(img, [(20, 16, 40), (44, 40, 60), (100, 106, 118)], 0, 170)
+    else:
+        vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, 170)
+    cv2.fillPoly(img, [np.array([(110, 170), (130, 140), (CW, 136), (CW, 170)])], (100, 106, 118) if not storm else (44, 40, 60))   # tepe + kale
+    for x in (136, 152, 168):
+        cv2.rectangle(img, (x, 120), (x + 8, 140), (150, 156, 168) if not storm else (60, 42, 96), -1)
+        for k in range(3):
+            cv2.rectangle(img, (x + k * 3, 117), (x + k * 3 + 1, 120), (150, 156, 168) if not storm else (60, 42, 96), -1)
+    img[170:] = (120, 130, 70) if not storm else (60, 70, 44)
+    cv2.rectangle(img, (0, 174), (CW, 180), (60, 120, 160) if not storm else (44, 40, 60), -1)       # Tuna
+
+
+def lightning(img, x0, t, seed, w=2):
+    rng = np.random.default_rng(seed)
+    pts = [(x0, 0)]
+    for k in range(8):
+        px, py = pts[-1]; pts.append((int(px + rng.uniform(-14, 14)), py + 22))
+    for a, b in zip(pts, pts[1:]):
+        cv2.line(img, a, b, (255, 236, 190), w + 2); cv2.line(img, a, b, TW, w)
+    glow(img, x0, 60, 60, (190, 200, 255), 0.35)
+
+
+def crusader_bust(img, x, y, t, laugh=False, lance=False):
+    """Haçlı şövalyesi: zincir zırh başlık, beyaz üstlük + kırmızı haç, sarı bıyık."""
+    MAIL, MAILD = (150, 156, 168), (100, 106, 118)
+    if lance:
+        cv2.line(img, (x + 40, y + 90), (x + 58, -10), BROWN, 4)
+        cv2.fillPoly(img, [np.array([(x + 54, -2), (x + 60, -24), (x + 64, 0)])], GREYL)
+        cv2.rectangle(img, (x + 56, 8), (x + 76, 22), TW, -1); cv2.line(img, (x + 66, 8), (x + 66, 22), RED, 3); cv2.line(img, (x + 56, 15), (x + 76, 15), RED, 3)
+    cv2.ellipse(img, (x, y + 54), (52, 22), 0, 180, 360, MAIL, -1); cv2.rectangle(img, (x - 52, y + 54), (x + 52, CH), MAIL, -1)
+    cv2.fillPoly(img, [np.array([(x - 34, y + 50), (x + 34, y + 50), (x + 34, CH), (x - 34, CH)])], TW)   # üstlük
+    cv2.fillPoly(img, [np.array([(x + 8, y + 50), (x + 34, y + 50), (x + 34, CH), (x + 8, CH)])], TM)
+    cv2.rectangle(img, (x - 5, y + 58), (x + 5, y + 120), RED, -1); cv2.rectangle(img, (x - 22, y + 72), (x + 22, y + 82), RED, -1)   # haç
+    if lance:
+        cv2.circle(img, (x + 42, y + 74), 7, SK2, -1)
+    cv2.ellipse(img, (x, y + 2), (22, 28), 0, 0, 360, MAIL, -1)                         # zincir başlık
+    for r in range(-24, 30, 4):
+        for c in range(-20, 22, 4):
+            if (r // 4 + c // 4) % 2 == 0:
+                yy, xx = y + 2 + r, x + c
+                if 0 <= yy < CH and 0 <= xx < CW and ((c / 22) ** 2 + (r / 28) ** 2) < 1:
+                    img[yy, xx] = MAILD
+    head(img, x, y + 4, rx=14, ry=19, skin=(SK1, SK2, (255, 220, 190)))
+    eyes(img, x, y + 4, 8, brow='up' if laugh else 'angry', bcol=(200, 160, 80))
+    cv2.fillPoly(img, [np.array([(x - 11, y + 14), (x, y + 11), (x + 11, y + 14), (x + 8, y + 17), (x, y + 14), (x - 8, y + 17)])], (220, 180, 90))
+    mouth(img, x, y + 20, 'laugh' if laugh else 'calm')
+
+
+def bayezid_bust(img, x, y, t, dark=False):
+    """Yıldırım Bayezid: beyaz uzun sarık, gür kara sakal, keskin bakış, kırmızı kaftan + altın şerit + kürk yaka."""
+    if dark:
+        L = np.zeros_like(img); bayezid_bust(L, x, y, t); m = L.any(2)
+        img[m] = (14, 10, 26)
+        e = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) - m.astype(np.uint8)
+        img[e.astype(bool)] = (190, 200, 255)
+        return
+    cv2.ellipse(img, (x, y + 54), (60, 26), 0, 180, 360, CAF, -1); cv2.rectangle(img, (x - 60, y + 54), (x + 60, CH), CAF, -1)
+    cv2.ellipse(img, (x + 22, y + 58), (40, 22), 0, 180, 360, CAFD, -1); cv2.rectangle(img, (x + 14, y + 56), (x + 60, CH), CAFD, -1)
+    for sx in (-1, 1):
+        cv2.line(img, (x + sx * 12, y + 40), (x + sx * 8, CH), GOLD, 3)
+        cv2.fillPoly(img, [np.array([(x + sx * 10, y + 32), (x + sx * 42, y + 44), (x + sx * 36, y + 58), (x + sx * 10, y + 64)])], BROWN)
+    cv2.fillPoly(img, [np.array([(x - 8, y + 36), (x + 8, y + 36), (x + 6, CH), (x - 6, CH)])], GOLDD)
+    head(img, x, y)
+    eyes(img, x, y + 2, 9, brow='angry')
+    beard = np.array([(x - 18, y + 2), (x - 16, y + 24), (x - 8, y + 38), (x, y + 42), (x + 8, y + 38), (x + 16, y + 24), (x + 18, y + 2),
+                      (x + 12, y + 12), (x + 5, y + 16), (x - 5, y + 16), (x - 12, y + 12)])
+    cv2.fillPoly(img, [beard], (30, 22, 20))
+    for k in range(4):
+        cv2.line(img, (x - 8 + k * 5, y + 22), (x - 7 + k * 5, y + 34), BLK, 1)
+    cv2.fillPoly(img, [np.array([(x - 10, y + 12), (x + 10, y + 12), (x + 6, y + 16), (x - 6, y + 16)])], BLK)
+    cv2.line(img, (x - 3, y + 18), (x + 3, y + 18), (150, 70, 60), 1)
+    cv2.ellipse(img, (x, y - 18), (24, 14), 0, 0, 360, TW, -1)                         # sarık
+    cv2.ellipse(img, (x + 8, y - 18), (14, 12), 0, -90, 90, TM, -1)
+    for k in range(3):
+        cv2.ellipse(img, (x, y - 18 + k * 4 - 4), (23, 4), 0, 180, 360, TS, 1)
+    cv2.rectangle(img, (x - 9, y - 48), (x + 9, y - 28), CAF, -1)                        # sarığın tepesindeki kırmızı börk
+    cv2.ellipse(img, (x, y - 48), (9, 3), 0, 0, 360, CAFD, -1)
+    cv2.circle(img, (x, y - 30), 3, GOLD, -1); cv2.line(img, (x + 2, y - 32), (x + 8, y - 46), TW, 2)   # sorguç
+
+
+def akinci(img, x, yb, t, ph=0.0, s=1.0):
+    horse(img, x, yb, BROWND, t, ph, 1.0, s)
+    k = s
+    cv2.fillPoly(img, [np.array([(x - int(4 * k), yb - int(16 * k)), (x + int(4 * k), yb - int(16 * k)), (x + int(5 * k), yb - int(4 * k)), (x - int(5 * k), yb - int(4 * k))])], CAF)
+    cv2.circle(img, (x, yb - int(19 * k)), int(3 * k), SK2, -1)
+    cv2.ellipse(img, (x, yb - int(21 * k)), (int(4 * k), int(3 * k)), 0, 180, 360, TW, -1)
+    cv2.line(img, (x + int(5 * k), yb - int(14 * k)), (x + int(12 * k), yb - int(26 * k)), GREYL, max(1, int(k)))
+
+
+def s_bayezid(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < WIFE:                                                                        # dev Haçlı ordusu
+        u = t - HORSE
+        nigbolu_bg(img, t)
+        for k in range(9):                                                              # sancaklar + mızrak ormanı
+            fx = 8 + k * 21
+            cv2.line(img, (fx, 176), (fx, 108), BROWND, 1)
+            cv2.rectangle(img, (fx, 108), (fx + 9, 118), TW, -1); cv2.line(img, (fx + 4, 108), (fx + 4, 118), RED, 2); cv2.line(img, (fx, 113), (fx + 9, 113), RED, 2)
+        for k in range(40):
+            x = (k * 9 + 4) % CW
+            cv2.line(img, (x, 178), (x, 150 - (k % 3) * 4), BROWND, 1); img[149 - (k % 3) * 4, x] = GREYL
+        step = int(min(1, u / 0.4) * 10)
+        crusader_bust(img, 28, 186 - step, t); crusader_bust(img, 152, 186 - step, t)
+        crusader_bust(img, 90, 172 - step, t)
+        blink_in(img, t, HORSE, CREAM, 0.35)
+        return np.roll(img, int(2 * math.sin(t * 9)), 0)
+    if t < LAND:                                                                        # "Gök düşse mızraklarımızla tutarız!"
+        u = t - WIFE
+        vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, CH)
+        for k in range(4):
+            cx = int((k * 60 + t * 8) % (CW + 60)) - 30
+            cv2.ellipse(img, (cx, 40 + k * 24), (26, 8), 0, 0, 360, TW, -1)
+        crusader_bust(img, 80, 150, t, laugh=True, lance=True)
+        if u < 0.18:
+            flash(img, (255, 236, 190), 0.5 * (1 - u / 0.18))
+        img = zoom(img, 90, 150, 1.0 + 0.04 * u)
+        return np.roll(img, shake(t, WIFE, 0.3, 4), 1)
+    if t < NO:                                                                          # şimşek gibi biri geliyor
+        u = t - LAND
+        nigbolu_bg(img, t, storm=True)
+        sz = min(1.0, u / 1.0)
+        bayezid_bust(img, 90, int(210 - 60 * sz), t, dark=True)
+        if 0.35 < u < 0.55 or 0.8 < u < 0.9:
+            lightning(img, 40 + int(u * 60), t, int(u * 10))
+            flash(img, (190, 200, 255), 0.25)
+        return np.roll(img, shake(t, LAND + 0.4, 0.3, 4), 1)
+    if t < CHARGE:                                                                      # YILDIRIM BAYEZİD!
+        u = t - NO
+        vgrad(img, [(90, 16, 26), (150, 26, 30), (226, 52, 44)], 0, CH)
+        rays(img, 90, 120, t, 22, 60, 94, GOLD, 2)
+        lightning(img, 24, t, 3); lightning(img, 160, t, 7)
+        glow(img, 90, 130, 90, GOLD, 0.3)
+        bayezid_bust(img, 90, 146, t)
+        if u < 0.2:
+            flash(img, (255, 236, 190), 0.8 * (1 - u / 0.2))
+        img = zoom(img, 90, 140, 1.0 + 0.08 * u)
+        stamp(img, t, NO + 0.2, y=58)
+        return np.roll(img, shake(t, NO, 0.6, 7), 1)
+    u = t - CHARGE                                                                      # Haçlıları dağıtıyor, en önde Bayezid
+    nigbolu_bg(img, t)
+    for k in range(10):
+        x = int(-30 + (k % 5) * 44 + (k // 5) * 22 + u * 50) % (CW + 40) - 20
+        akinci(img, x, 150 + (k // 5) * 14, t, k, 0.9 + 0.2 * (k // 5))
+    for k in range(3):                                                                  # düşen Haçlı sancakları
+        fx = 20 + k * 60; a = min(1.2, u * 1.5)
+        ex, ey = int(fx + 30 * math.sin(a)), int(176 - 30 * math.cos(a))
+        cv2.line(img, (fx, 176), (ex, ey), BROWND, 1)
+        cv2.rectangle(img, (ex, ey), (ex + 8, ey + 8), TW, -1); cv2.line(img, (ex + 4, ey), (ex + 4, ey + 8), RED, 2)
+    lift = int(16 * min(1, u / 0.25))
+    hx, hy = 128, 150 - lift
+    cv2.line(img, (124, 204), (hx, hy + 6), CAF, 10); cv2.line(img, (130, 204), (hx + 4, hy + 8), CAFD, 4)
+    cv2.line(img, (hx - 6, hy - 2), (hx + 8, hy - 2), GOLD, 3)
+    cv2.line(img, (hx + 1, hy - 4), (hx + 22, hy - 64), GREYL, 4)
+    cv2.line(img, (hx + 3, hy - 4), (hx + 24, hy - 64), TW, 1)
+    cv2.circle(img, (hx, hy), 6, SK3, -1)
+    if u > 0.25:
+        gx, gy = hx + 22, hy - 64
+        cv2.line(img, (gx - 7, gy), (gx + 7, gy), TW, 1); cv2.line(img, (gx, gy - 7), (gx, gy + 7), TW, 1)
+        glow(img, gx, gy, 16, (255, 236, 190), 0.6)
+    glow(img, 84, 150, 60, GOLD, 0.2)
+    bayezid_bust(img, 84, 164, t)
+    if u < 0.18:
+        flash(img, (255, 236, 190), 0.6 * (1 - u / 0.18))
+    stamp(img, t, NO + 0.2, y=58)
+    name_tag(img, "YILDIRIM BAYEZİD", 214)
+    return np.roll(img, shake(t, CHARGE + 0.3, 0.3, 4), 1)
+
+
 # ================================================================= SON KART
 _THUMBS = {}
 
@@ -794,7 +966,7 @@ _THUMBS = {}
 def _thumbs():
     if not _THUMBS:
         spec = [(s_hamid, 5.0, (20, 60, 160, 235)), (s_caesar, 15.2, (20, 60, 160, 235)),
-                (s_leon, 25.6, (20, 60, 160, 235)), (s_mete, 35.9, (20, 60, 160, 235))]
+                (s_leon, 25.6, (20, 60, 160, 235)), (s_bayezid, 35.9, (20, 60, 160, 235))]
         for k, (fn, tt, (x0, y0, x1, y1)) in enumerate(spec):
             _THUMBS[k] = cv2.resize(fn(tt)[y0:y1, x0:x1], (64, 80), interpolation=cv2.INTER_AREA)
     return _THUMBS
@@ -830,7 +1002,7 @@ def frame_at(t):
     elif t < HORSE:
         img = s_leon(t)
     elif t < END:
-        img = s_mete(t)
+        img = s_bayezid(t)
     else:
         img = s_end(t)
     img = pal8(img)
