@@ -3,6 +3,15 @@ name: sekiz-bit-aksam-video
 description: EŞİK kanalı için '8-bit akşam' tarzında Türkçe 9:16 kısa video (Shorts/Reels/TikTok) yapar - yandan bakış piksel sahneler, mor-pembe-turuncu noktalı (dither) akşam gökyüzü, katmanlı şehir silüetleri, yanan pencereler ve etraflarında noktalı parıltılar, çizgi bulutlar. Kullanıcı '8-bit', 'piksel akşam', 'gün batımı piksel', 'retro piksel', 'şu örnekteki gibi (roketli piksel video)' derse ya da piksel tarzı isteyip izometrik/ada demezse MUTLAKA bunu kullan. İzometrik ada/diorama istenirse izometrik-piksel-video kullanılır.
 ---
 
+## ÖNCE İÇERİK: kanal verisi (Aralık 2026)
+Korku/gerilim hikâye dizisi "Sakın Cevap Verme" 3.100 ve 1.100 izlendi; ansiklopedik tarih videosu (Nusret) 4 izlendi.
+Bu skill ile video yapmadan önce metni şu kurala göre yaz:
+- "Sen" dili: izleyici olayın içinde ("1958'de bir pilotsun…"), olay değil insan + tehdit anlatılır.
+- Korku/gerilim/gizem duygusu; her 5-7 saniyede yeni bir merak ("ama sonra…").
+- Başlık emir/uyarı: "Sakın…", "Bunu gece izleme", "Bu sesi duyarsan…". Mümkünse dizi ("Bölüm 1").
+- Kanca formülü (3 vuruş, ilk 3 sn) + 16. saniyede ikinci kanca; görsel aynı anda vurur.
+
+
 # 8-bit akşam – 9:16 kısa video
 
 Kullanıcının beğendiği referans: yandan bakış, iri pikselli bir akşam sahnesi (roket rampası, şehir silüeti,
@@ -31,6 +40,11 @@ Bu dosyaları baştan yazma, kullan:
   - `upscale` (crop ile kamera), `captions`, `pill`, `signature`.
 - `render8.py <sahne.py> sheet|frame|video <çıktı>` – kontrol görüntüsü / tek kare / sessiz video.
 - `chipaudio.py <sahne.py> <çıktı.wav> [ses.mp3]` – sakin 8-bit müzik + efektler; ses verilirse müziği ~14 dB altında tutar, konuşmada kısar.
+  - **Korku/gerilim/gizem konularında sakin müziği KULLANMA** (kullanıcı: "müzik sıkıcı"). Sahneye
+    `MUSIC = dict(style='gerilim', bpm=96, root=..., parts=[(sn, seviye)...], hits=[sn...])` yaz:
+    seviye 0 karanlık drone, 1 + kalp atışı/tik-tak, 2 + bas ostinatosu, 3 + yarım ton melodi; -1 = vuruş öncesi
+    kısa sessizlik (16. sn kancasından ~0.25 sn önce koy). Seviye yükselmeden önce otomatik riser çalar.
+    Müzik hikâyeyle birlikte inip çıkmalı: kanca 1→ olay 2-3 → 16. sn sessizlik+darbe → 0'dan tekrar tırman → final 0. Örnek: `ornek_tybee.py`.
 - `ornek_fener.py` – ikinci örnek: fırtınada fener. Fırtına denizi = uzaktan yakına 12 dolu, üst üste binen dalga katmanı; her katman 3-4 dalganın karışımı (biri ters yönde) + dalga setleri + kabarma, dantel köpük, yatay su parlamaları, ufka yakın katmanlarda gök yansıması, tepelerde seyrek güneş parıltısı (ince çizgi dalga YETMEZ, kullanıcı "durgun su gibi" dedi), kayaya koşan kıvrık dev dalga (`breaker`), fenere kadar fışkıran köpük sütunu + su sisi + kayadan akan şelale, 360° dönen huzme, kameraya gelince göz kamaşması (`glare_fx`), çarpmada kamera sarsıntısı, yağmur.
 - `ornek_kuslar.py` – tam örnek sahne dosyası (15 sn, 4 sahne). Yeni videoda kopyalayıp konuya göre değiştir.
   Sahne dosyası şunları tanımlar: `DUR`, `FPS`, `CAPS`, `SFX`, `SIG_T`, `frame_at(t)`.
@@ -117,3 +131,25 @@ görünen 8-bit nesne. Dönen nesne, uzay aracı, gemi, araç, bina, makine anla
    `ffmpeg -i video.mp4 -i ses.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart son.mp4`
 6. Ağır işleri teker teker çalıştır (bellek sınırlı).
 7. SendUserFile ile gönder; kısa Türkçe özet: süre, sahne sayısı, sesle ne yapıldı, müzik seviyesi, düzeltme teklifi.
+
+## Ses temizleme (kullanıcı kaydı için standart zincir)
+Kullanıcı "cızırtı, hışırtı kaldır" dediğinden beri her seste bu zincir kullanılır (önce sessizlik kısaltma `kesik.wav`):
+```
+ffmpeg -i kesik.wav -af "adeclick=w=55:o=75,adeclip,highpass=f=85,lowpass=f=11000,afftdn=nr=24:nf=-40:tn=1,afftdn=nr=10:nf=-46,agate=threshold=0.01:ratio=6:range=0.06:attack=4:release=140,deesser=i=0.4,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=9" -ar 44100 ses_islenmis.wav
+```
+Sonuç (Lagari kaydı): konuşma aralarındaki gürültü -49 dB'den -80 dB'ye indi, konuşma seviyesi aynı kaldı. Temizlikten sonra faster-whisper ile kelimelerin kesilmediğini kontrol et.
+
+
+## "Tarihin En Aura Anları" serisi (seslendirmesiz, müzikli) – veriden çıkan kurallar
+Örnekler: `ornek_aura_anlari.py` (B1, 34.5B izlenme), `ornek_aura_anlari_2.py` (B2, 4B).
+- Zamanlama `aura.py`'deki gibi şarkı vuruşlarına oturur (Aura Farming 1:14.5: drop 4.0 sn, ara 22.4 sn, 2. drop 30.12 sn, ölçü 2.176 sn).
+- **İlk kare:** net, anlaşılır bir sahne + ters köşe cümlesi hemen ("Vuruldu... ama durmadı", "Bu adam İKİ atom bombasından kurtuldu"). Beyaz flaşla açma, yabancı isimle açma.
+- Kapak = ters köşe cümlesi (B1 kapağı: "VURULDU... / AMA DURMADI!").
+- Türk kahramanları (Ulubatlı, Barbaros, Seyit Onbaşı) paylaşım getiriyor; her bölümde en az biri olsun.
+- Son kart en fazla 2-3 sn: "Bence en aura N'dir. Peki sence hangisi?" + "Bölüm X için takip et".
+- Kullanıcı şarkıyı Instagram'dan ekler; müziksiz (efektli) versiyon asıl teslimdir. Müzikli versiyon yalnız kullanıcıya (repoya koyma).
+- **Karakter çizim kuralı (kullanıcı, B7: "suikastçılar, korsanlar kötü olmuş"):** konuşan/olaya katılan HER insan
+  (yan karakterler dahil: muhafız, suikastçı, korsan, elçi, eş) ana kahraman gibi **omuzdan yukarı yakın plan** (`*_bust`:
+  `head` + `eyes` + gölgeli giysi + şapka/sakal detayı) çizilir. `figure()` ile kutu gövdeli küçük boydan figür KULLANMA;
+  yalnız uzak kalabalık (ordu, süvari dalgası) için olur. Örnek: `ornek_aura_anlari_7.py` → `guard_bust`, `anarchist_bust`,
+  `pirate_bust`, `envoy_bust`, `wife_bust`.

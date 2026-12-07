@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="./gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PoppinsB"; src: url("./Poppins-Bold.ttf") format("truetype"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #4fbaff; }
+      #root { width: 1080px; height: 1920px; position: relative; }
+      svg { position: absolute; inset: 0; }
+      text { font-family: "PoppinsB"; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.5" data-width="1080" data-height="1920">
+      <svg class="clip" data-start="0" data-duration="6.5" data-track-index="0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fbaff"/><stop offset="0.65" stop-color="#bfeaff"/></linearGradient>
+          <radialGradient id="isik"><stop offset="0" stop-color="#fff6b0" stop-opacity="0.9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>
+          <g id="bulut"><ellipse cx="0" cy="0" rx="90" ry="45"/><ellipse cx="-70" cy="15" rx="60" ry="35"/><ellipse cx="75" cy="18" rx="65" ry="33"/><ellipse cx="10" cy="-30" rx="55" ry="40"/></g>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#gok)"/>
+        <circle cx="820" cy="330" r="260" fill="url(#isik)"/>
+        <g transform="translate(820,330)"><g id="gunes">
+          <g fill="#ffd23b" id="isinlar"></g>
+          <circle r="115" fill="#ffd93b"/><circle r="95" fill="#ffe46b"/>
+        </g></g>
+        <g fill="#fff"><g id="bulut1" transform="translate(300,470) scale(1.1)"><use href="#bulut"/></g><g id="bulut2" transform="translate(900,640) scale(0.8)"><use href="#bulut"/></g></g>
+        <path d="M 0 1180 Q 260 1020 540 1150 T 1080 1110 L 1080 1920 L 0 1920 Z" fill="#5fae47"/>
+        <path d="M 0 1260 Q 300 1180 640 1250 T 1080 1240 L 1080 1920 L 0 1920 Z" fill="#78c95a"/>
+        <rect x="0" y="1380" width="1080" height="110" fill="#f1d9a4"/><rect x="0" y="1376" width="1080" height="8" fill="#e2c389"/>
+        <rect x="135" y="980" width="50" height="300" rx="10" fill="#8a5a36"/>
+        <circle cx="160" cy="930" r="130" fill="#3f9a3a"/><circle cx="90" cy="1000" r="80" fill="#4aad42"/><circle cx="235" cy="990" r="85" fill="#4aad42"/>
+        <g fill="#c98b52"><rect x="606" y="1230" width="28" height="140" rx="6"/><rect x="746" y="1230" width="28" height="140" rx="6"/><rect x="886" y="1230" width="28" height="140" rx="6"/><rect x="1026" y="1230" width="28" height="140" rx="6"/></g>
+        <g fill="#b97a44"><rect x="580" y="1265" width="500" height="18" rx="6"/><rect x="580" y="1320" width="500" height="18" rx="6"/></g>
+        <g id="cicekler"></g>
+        <!-- kuş -->
+        <g id="kusPos"><g id="kus" transform="scale(-1.4,1.4)">
+          <ellipse cx="0" cy="0" rx="48" ry="36" fill="#3aa0ff"/><ellipse cx="-6" cy="10" rx="30" ry="20" fill="#bfe4ff"/>
+          <circle cx="38" cy="-24" r="26" fill="#3aa0ff"/><circle cx="46" cy="-30" r="6" fill="#1d1d1d"/>
+          <path d="M 62 -24 L 84 -18 L 62 -12 Z" fill="#ffb02e"/><path d="M -44 -6 L -80 -20 L -70 8 Z" fill="#2a86e0"/>
+          <path id="kanat" d="M -5 -10 Q -40 -80 -70 -50 Q -40 -20 -5 -10 Z" fill="#2a86e0"/>
+          <path d="M -6 34 L -6 52 M 10 34 L 10 52" stroke="#ffb02e" stroke-width="5" stroke-linecap="round"/>
+        </g></g>
+        <!-- adam -->
+        <g id="adam"><g id="govde">
+          <ellipse cx="0" cy="0" rx="70" ry="14" fill="rgba(0,0,0,0.18)"/>
+          <g transform="translate(0,-170)">
+            <g id="bacakA"><rect x="-14" y="0" width="28" height="170" rx="14" fill="#2f4a8a"/><ellipse cx="14" cy="168" rx="30" ry="14" fill="#3a2a20"/></g>
+            <g id="bacakB"><rect x="-14" y="0" width="28" height="170" rx="14" fill="#36549a"/><ellipse cx="14" cy="168" rx="30" ry="14" fill="#3a2a20"/></g>
+          </g>
+          <g transform="translate(0,-330)">
+            <g transform="translate(0,15)"><g id="kolArka"><rect x="-12" y="0" width="24" height="130" rx="12" fill="#e8553a"/><circle cx="0" cy="136" r="16" fill="#f2c299"/></g></g>
+            <rect x="-55" y="0" width="110" height="180" rx="40" fill="#ff6b4a"/>
+            <g transform="translate(0,15)"><g id="kolOn"><rect x="-12" y="0" width="24" height="130" rx="12" fill="#ff7d5e"/><circle cx="0" cy="136" r="16" fill="#f8cfa8"/></g></g>
+          </g>
+          <g transform="translate(8,-395)">
+            <circle r="62" fill="#f8cfa8"/>
+            <path d="M -62 -8 Q -55 -75 5 -70 Q 62 -66 62 -12 Q 30 -40 -10 -30 Q -40 -25 -62 -8 Z" fill="#4a2e1c"/>
+            <circle cx="28" cy="-5" r="7" fill="#2b2b2b"/>
+            <path d="M 22 25 Q 38 36 52 22" stroke="#7a3b2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="44" cy="14" r="9" fill="#ff9b8a" opacity="0.6"/>
+          </g>
+        </g></g>
+        <!-- konuşma balonu -->
+        <g id="balonPos" transform="translate(650,850)"><g id="balon">
+          <path d="M -40 70 L -120 160 L 10 80 Z" fill="#fff" stroke="#2b2b2b" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="-230" y="-90" width="460" height="170" rx="60" fill="#fff" stroke="#2b2b2b" stroke-width="8"/>
+          <rect x="-50" y="66" width="70" height="20" fill="#fff"/>
+          <text x="0" y="22" text-anchor="middle" font-size="84" fill="#ff6b4a">Merhaba!</text>
+        </g></g>
+        <g id="notalar" fill="#2a86e0" font-size="70"><text id="n1" x="740" y="1100">♪</text><text id="n2" x="785" y="1100">♪</text><text id="n3" x="830" y="1100">♪</text></g>
+      </svg>
+    </div>
+    <script>
+      // Statik süsler: güneş ışınları ve çiçekler
+      const NS = "http://www.w3.org/2000/svg";
+      const isin = document.getElementById("isinlar");
+      for (let i = 0; i < 12; i++) { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", -8); r.setAttribute("y", -200); r.setAttribute("width", 16); r.setAttribute("height", 60); r.setAttribute("rx", 8); r.setAttribute("transform", `rotate(${i * 30})`); isin.appendChild(r); }
+      const cic = document.getElementById("cicekler");
+      [[80,1560],[300,1640],[520,1590],[760,1680],[960,1580],[180,1780],[640,1810],[880,1790]].forEach(([cx, cy], i) => {
+        const g = document.createElementNS(NS, "g"); g.setAttribute("transform", `translate(${cx},${cy})`);
+        [0,72,144,216,288].forEach(a => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", Math.cos(a*Math.PI/180)*14); c.setAttribute("cy", Math.sin(a*Math.PI/180)*14); c.setAttribute("r", 11); c.setAttribute("fill", i % 2 ? "#ff7eb6" : "#fff"); g.appendChild(c); });
+        const m = document.createElementNS(NS, "circle"); m.setAttribute("r", 9); m.setAttribute("fill", "#ffcf3b"); g.appendChild(m); cic.appendChild(g);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#balon", { scale: 0, transformOrigin: "-80px 120px" });
+      gsap.set(["#n1", "#n2", "#n3"], { opacity: 0 });
+      gsap.set(["#bacakA", "#bacakB", "#kolOn", "#kolArka"], { transformOrigin: "50% 0%" });
+      gsap.set("#kanat", { transformOrigin: "100% 100%" });
+      gsap.set("#gunes", { transformOrigin: "50% 50%" });
+      gsap.set("#kusPos", { x: 1250, y: 620 });
+      gsap.set("#adam", { x: -160, y: 1440 });
+      // güneş döner, bulutlar kayar
+      tl.to("#gunes", { rotation: 78, duration: 6.5, ease: "none" }, 0);
+      tl.to("#bulut1", { x: -160, duration: 6.5, ease: "none" }, 0);
+      tl.to("#bulut2", { x: -100, duration: 6.5, ease: "none" }, 0);
+      // adam yürür (0 → 3.2 sn), adımlar
+      tl.to("#adam", { x: 400, duration: 3.2, ease: "power1.out" }, 0);
+      tl.fromTo("#bacakA", { rotation: 28 }, { rotation: -28, duration: 0.25, ease: "sine.inOut", repeat: 11, yoyo: true }, 0);
+      tl.fromTo("#bacakB", { rotation: -28 }, { rotation: 28, duration: 0.25, ease: "sine.inOut", repeat: 11, yoyo: true }, 0);
+      tl.fromTo("#kolOn", { rotation: -24 }, { rotation: 24, duration: 0.25, ease: "sine.inOut", repeat: 11, yoyo: true }, 0);
+      tl.fromTo("#kolArka", { rotation: 24 }, { rotation: -24, duration: 0.25, ease: "sine.inOut", repeat: 11, yoyo: true }, 0);
+      tl.fromTo("#govde", { y: 0 }, { y: -8, duration: 0.125, ease: "sine.inOut", repeat: 23, yoyo: true }, 0);
+      tl.to(["#bacakA", "#bacakB", "#kolArka", "#govde"], { rotation: 0, y: 0, duration: 0.2 }, 3.0);
+      tl.to("#kolOn", { rotation: 0, duration: 0.2 }, 3.0);
+      // kuş sağ üstten süzülüp çite konar (1.2 → 3.0 sn)
+      tl.to("#kusPos", { keyframes: [ { x: 1050, y: 760, duration: 0.9, ease: "sine.out" }, { x: 760, y: 1195, duration: 0.9, ease: "sine.in" } ] }, 1.2);
+      tl.fromTo("#kanat", { rotation: -35 }, { rotation: 35, duration: 0.1, repeat: 17, yoyo: true, ease: "none" }, 1.2);
+      tl.to("#kanat", { rotation: 0, duration: 0.15 }, 3.0);
+      // adam el sallar, balon patlar
+      tl.to("#kolOn", { rotation: -120, duration: 0.3, ease: "back.out(2)" }, 3.5);
+      tl.to("#kolOn", { rotation: -105, duration: 0.18, repeat: 7, yoyo: true, ease: "sine.inOut" }, 3.8);
+      tl.to("#balon", { scale: 1, duration: 0.5, ease: "back.out(2.6)" }, 3.7);
+      // kuş zıplar, kanat çırpar, notalar yükselir
+      tl.to("#kus", { y: -18, duration: 0.12, repeat: 5, yoyo: true, ease: "sine.out" }, 4.6);
+      tl.fromTo("#kanat", { rotation: -25 }, { rotation: 25, duration: 0.08, repeat: 9, yoyo: true, ease: "none" }, 4.6);
+      ["#n1", "#n2", "#n3"].forEach((n, i) => {
+        tl.fromTo(n, { opacity: 1, y: 0 }, { opacity: 0.2, y: -160, duration: 1.2, ease: "power1.out", immediateRender: false }, 4.7 + i * 0.25);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
