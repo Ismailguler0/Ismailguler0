@@ -44,12 +44,12 @@ CAPS = [(0.0, END, "Tarihin En [Aura] Anları #6", 230),
         (SECRET, REVEAL, "...ve kralın bir [sırrı] var", CY1),
         (REVEAL, CHARGE, "[Cüzzam]! Ellerini bile [hissetmiyor]", CY1),
         (CHARGE, NENE, "Yine de [en önde] saldırıyor ve [kazanıyor]!", CY1),
-        (NENE, BRO, "[11 yaşında] tahta çıktı... ama sözü [geçmiyor]", CY1),
-        (BRO, CRADLE, "Zorbalar sarayı [basıyor]!", CY1),
-        (CRADLE, VOW, "Veziri [gözünün önünde] öldürüyorlar...", CY1),
-        (VOW, RUN, "Genç padişah [intikam] yemini ediyor", CY1),
-        (RUN, N_ST, "Elebaşlarını [tek tek] cezalandırıyor!", CY1),
-        (N_ST, PIL, "...sonra [Bağdat]'ı geri alıyor!", CY1),
+        (NENE, BRO, "Anlatılır ki [dev bir İranlı] meydan okudu", CY1),
+        (BRO, CRADLE, "\"En [cesurunuz] çıksın!\"", CY1),
+        (CRADLE, VOW, "Saflardan biri [çıktı]... ama asker [değildi]", CY1),
+        (VOW, RUN, "Bu [PADİŞAH]'tı! [IV. Murad]!", CY1),
+        (RUN, N_ST, "[Tek] kılıç darbesiyle...", CY1),
+        (N_ST, PIL, "...devi yıktı, [Bağdat]'ı aldı!", CY1),
         (PIL, CAUGHT, "Yüzünden vuruldu, [gözünü] kaybetti...", CY1),
         (CAUGHT, INSIDE, "Doktor kesmedi... parmaklarını [kendi kopardı]!", CY1),
         (INSIDE, ESCAPE, "Uçağı denize düştü, [yüzerek] kıyıya çıktı", CY1),
@@ -62,8 +62,8 @@ SFX = [(0.0, 'whoosh'), (0.15, 'crash'), (0.7, 'crash'), (TWIST, 'boom'), (TWIST
        (ORDER, 'boom'), (ORDER + 0.05, 'sparkle'),
        (BAL, 'farboom'), (BAL + 0.2, 'rumble'), (KING, 'whoosh'), (KING + 0.1, 'wind'), (SECRET, 'rumble'),
        (REVEAL, 'boom'), (REVEAL + 0.05, 'glare'), (CHARGE, 'boom'), (CHARGE + 0.1, 'crash'), (CHARGE + 0.35, 'sparkle'),
-       (NENE, 'farboom'), (NENE + 0.3, 'chime'), (BRO, 'crash'), (BRO + 0.1, 'rumble'), (CRADLE, 'wind'), (CRADLE + 1.3, 'boom'), (CRADLE + 1.35, 'glare'),
-       (VOW, 'boom'), (VOW + 0.05, 'rumble'), (RUN, 'boom'), (RUN + 0.27, 'boom'), (RUN + 0.54, 'boom'), (RUN + 0.81, 'boom'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
+       (NENE, 'farboom'), (NENE + 0.3, 'rumble'), (BRO, 'boom'), (BRO + 0.05, 'crash'), (CRADLE, 'wind'),
+       (VOW, 'boom'), (VOW + 0.05, 'glare'), (RUN, 'whoosh'), (RUN + 0.3, 'boom'), (RUN + 0.32, 'glare'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
        (PIL, 'boom'), (PIL + 0.05, 'glare'), (CAUGHT, 'whoosh'), (CAUGHT + 0.9, 'boom'), (CAUGHT + 0.95, 'glare'),
        (INSIDE, 'crash'), (INSIDE + 0.3, 'wind'), (ESCAPE, 'boom'), (ESCAPE + 0.05, 'sparkle'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
@@ -856,7 +856,7 @@ def tavern_bg(img, t):
         cv2.circle(img, (sx, sy), 4 + k % 3, (150, 140, 128), -1) if k % 3 == 0 else None
 
 
-def s_murad(t):
+def s_murad_intikam(t):                                                                 # eski sürüm (kullanılmıyor)
     img = np.zeros((CH, CW, 3), np.uint8)
     if t < BRO:                                                                         # 11 yaşında tahtta
         palace_bg(img, t)
@@ -968,6 +968,174 @@ def s_murad(t):
         cv2.rectangle(img, (x - 8, 100), (x + 8, 186), (220, 164, 124), -1)
     cv2.ellipse(img, (70, 100), (14, 14), 0, 180, 360, (60, 120, 160), -1)               # turkuaz kubbe
     cv2.ellipse(img, (66, 96), (5, 6), 0, 180, 360, (120, 180, 210), -1)
+    flagpole(img, 90, 102, t, 1.0)
+    horse(img, 70, 214, (60, 46, 40), t, 0, 0.2, 1.6)
+    cv2.fillPoly(img, [np.array([(65, 194), (75, 194), (77, 206), (63, 206)])], KZL)
+    cv2.line(img, (75, 196), (86, 176), (230, 234, 240), 2)                              # kaldırılmış kılıç
+    cv2.circle(img, (70, 190), 4, SK2, -1); cv2.ellipse(img, (70, 193), (4, 3), 0, 0, 180, BLK, -1)
+    sultan_kavuk(img, 70, 187, 0.6)
+    glow(img, 90, 90, 60, GOLD, 0.25)
+    stamp(img, t, N_ST + 0.3, y=58)
+    name_tag(img, "IV. MURAD")
+    return img
+
+
+PER, PERD, MAIL, MAILD = (70, 46, 34), (40, 28, 24), (150, 156, 168), (100, 106, 118)   # İranlı dev: deri + zırh
+
+
+def baghdad_bg(img, t):
+    vgrad(img, [(60, 30, 50), (180, 90, 80), (250, 170, 110), (255, 210, 140)], 0, 186)
+    cv2.circle(img, (40, 160), 16, (255, 220, 150), -1); glow(img, 40, 160, 60, (255, 200, 130), 0.35)
+    img[186:] = (190, 140, 90)
+    rng = np.random.default_rng(4)
+    for _ in range(90):
+        img[int(rng.uniform(188, CH)), int(rng.uniform(0, CW))] = (220, 170, 110)
+    for (px, ph) in ((16, 0), (164, 1)):                                                 # hurmalar
+        cv2.line(img, (px, 186), (px + 3, 140), (110, 70, 50), 2)
+        for a in range(6):
+            ang = a / 6 * 6.28 + 0.3 * math.sin(t * 2 + ph)
+            cv2.line(img, (px + 3, 140), (int(px + 3 + math.cos(ang) * 14), int(140 + math.sin(ang) * 6 + 4)), (80, 88, 50), 2)
+    cv2.rectangle(img, (30, 120), (150, 186), (200, 140, 104), -1)                        # surlar
+    cv2.rectangle(img, (100, 120), (150, 186), (150, 96, 70), -1)
+    for x in range(30, 151, 7):
+        cv2.rectangle(img, (x, 114), (x + 4, 120), (200, 140, 104) if x < 100 else (150, 96, 70), -1)
+    for x in (30, 90, 150):
+        cv2.rectangle(img, (x - 8, 100), (x + 8, 186), (220, 164, 124), -1)
+    cv2.ellipse(img, (70, 100), (14, 14), 0, 180, 360, (60, 120, 160), -1)               # turkuaz kubbe
+    cv2.ellipse(img, (66, 96), (5, 6), 0, 180, 360, (120, 180, 210), -1)
+
+
+def taj(img, x, y, k=1.0):
+    """Kızılbaş tacı: beyaz sarık + uzun kırmızı külah (alt kenar y)."""
+    cv2.ellipse(img, (x, int(y - 4 * k)), (int(9 * k), int(6 * k)), 0, 0, 360, TW, -1)
+    cv2.line(img, (int(x - 8 * k), int(y - 5 * k)), (int(x + 8 * k), int(y - 3 * k)), TS, 1)
+    cv2.fillPoly(img, [np.array([(int(x - 4 * k), int(y - 8 * k)), (int(x + 4 * k), int(y - 8 * k)), (int(x + 2 * k), int(y - 26 * k)), (int(x - 2 * k), int(y - 26 * k))])], (226, 52, 44))
+    cv2.line(img, (int(x + 2 * k), int(y - 8 * k)), (int(x + 1 * k), int(y - 26 * k)), (150, 26, 30), max(1, int(k)))
+
+
+def outline_paste(img, L, col=None):
+    m = L.sum(-1) > 0; e = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    img[e & ~m] = OUT if col is None else col; img[m] = L[m]
+
+
+def giant(img, x, yb, t, h=110, sword_up=True, roar=False):
+    """Dev İranlı savaşçı (önden): zırhlı gövde, kızılbaş tacı, kocaman bıyık, iri kılıç."""
+    L = np.zeros_like(img)
+    figure(L, x, yb, h, MAIL, None, arms='none', legs=PERD)
+    k = h / 40; hy = int(yb - h + 5 * k)
+    cv2.rectangle(L, (x - int(7 * k), int(hy + 9 * k)), (x + int(7 * k), int(hy + 11 * k)), PER, -1)    # kemer
+    cv2.rectangle(L, (x - int(2 * k), int(hy + 4 * k)), (x + int(2 * k), int(hy + 14 * k)), MAILD, -1)
+    for sx in (-1, 1):                                                                  # çatık kaş + göz
+        cv2.line(L, (x + sx * int(1 * k), int(hy - 1 * k)), (x + sx * int(4 * k), int(hy - 2 * k)), BLK, max(1, int(k)))
+        L[int(hy), x + sx * int(2 * k)] = BLK
+    cv2.line(L, (x - int(4 * k), int(hy + 2 * k)), (x + int(4 * k), int(hy + 2 * k)), BLK, max(1, int(k)))  # bıyık
+    if roar:
+        cv2.ellipse(L, (x, int(hy + 3.2 * k)), (int(1.6 * k), int(1.2 * k)), 0, 0, 360, (90, 16, 26), -1)
+    taj(L, x, int(hy - 3.5 * k), k * 0.7)
+    ax, ay = x + int(8 * k), int(hy + 4 * k)
+    sw = 2 * math.sin(t * 5)
+    if sword_up:
+        cv2.line(L, (x + int(5 * k), int(hy + 6 * k)), (ax, ay - int(4 * k)), MAIL, max(2, int(2 * k)))
+        cv2.line(L, (ax, ay - int(4 * k)), (int(ax + 6 * k + sw), int(ay - 22 * k)), (230, 234, 240), max(2, int(1.2 * k)))
+        cv2.line(L, (ax - int(2 * k), ay - int(5 * k)), (ax + int(3 * k), ay - int(3 * k)), GOLD, max(1, int(k)))
+    outline_paste(img, L)
+
+
+def giant_bust(img, x, y, t):
+    """Yakın plan: bağıran dev. Ağız açık, kalın kaşlar, zırh."""
+    cv2.ellipse(img, (x, y + 56), (70, 28), 0, 180, 360, MAIL, -1); cv2.rectangle(img, (x - 70, y + 56), (x + 70, CH), MAIL, -1)
+    for yy in range(y + 60, CH, 6):                                                      # zincir zırh deseni
+        for xx in range(x - 66, x + 63, 6):
+            img[yy, xx + (yy // 6) % 2 * 3] = MAILD
+    cv2.rectangle(img, (x - 12, y + 18), (x + 12, y + 40), SK3, -1)
+    cv2.ellipse(img, (x, y + 2), (22, 26), 0, 0, 360, SK2, -1)
+    cv2.ellipse(img, (x + 9, y + 4), (13, 22), 0, -70, 90, SK3, -1)
+    cv2.fillPoly(img, [np.array([(x - 18, y - 8), (x - 4, y - 1), (x - 4, y + 2), (x - 18, y - 5)])], BLK)
+    cv2.fillPoly(img, [np.array([(x + 4, y - 1), (x + 18, y - 8), (x + 18, y - 5), (x + 4, y + 2)])], BLK)
+    for sx in (-1, 1):
+        cv2.ellipse(img, (x + sx * 10, y + 4), (5, 3), 0, 0, 360, TW, -1); cv2.circle(img, (x + sx * 10 - sx, y + 4), 2, BLK, -1)
+    cv2.ellipse(img, (x, y + 20), (9, 8), 0, 0, 360, (90, 16, 26), -1)                    # bağıran ağız
+    cv2.rectangle(img, (x - 6, y + 13), (x + 6, y + 15), TW, -1)
+    cv2.fillPoly(img, [np.array([(x - 22, y + 18), (x - 6, y + 10), (x + 6, y + 10), (x + 22, y + 18), (x + 8, y + 13), (x - 8, y + 13)])], BLK)   # dev bıyık
+    taj(img, x, y - 16, 2.4)
+
+
+def s_murad(t):
+    """IV. Murad: dev İranlı meydan okur, saflardan padişah çıkar, tek darbe, Bağdat (düello efsanedir)."""
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < BRO:                                                                         # dev meydan okuyor
+        u = t - NENE
+        baghdad_bg(img, t)
+        giant(img, 112, 236, t, 88, True, roar=(u % 0.6) < 0.3)
+        for k in range(7):                                                              # Osmanlı safları
+            janissary(img, 4 + k * 10, 250 + (k % 2) * 6, t, k, h=40)
+        img = zoom(img, 96, 186, 1.15)
+        blink_in(img, t, NENE, CREAM, 0.35)
+        return np.roll(img, shake(t, NENE, 0.3, 3), 1)
+    if t < CRADLE:                                                                      # "En cesurunuz çıksın!"
+        u = t - BRO
+        vgrad(img, [(60, 30, 50), (180, 90, 80), (250, 170, 110)], 0, CH)
+        rays(img, 90, 120, t, 18, 60, 90, (226, 52, 44), 2)
+        giant_bust(img, 90, 140, t)
+        img = zoom(img, 90, 150, 1.0 + u * 0.12)
+        return np.roll(img, shake(t, BRO, 0.6, 6), 1)
+    if t < VOW:                                                                         # saflardan biri çıkıyor (siluet)
+        u = t - CRADLE
+        baghdad_bg(img, t)
+        for k in range(9):
+            jx = 6 + k * 20
+            if abs(jx - 90) > 12:
+                janissary(img, jx, 214 + (k % 2) * 4, 0.0, k, h=40)
+        L = np.zeros_like(img)                                                          # karşı ışıkta kim olduğu belli değil
+        yb = int(232 - min(u, 2.0) * 10)
+        glow(img, 90, yb - 40, 50, GOLD, 0.25)
+        figure(L, 90, yb, 64, (20, 16, 40), None, arms='none', ph=t * 8, legs=(20, 16, 40))
+        L[L.sum(-1) > 0] = (20, 16, 40)
+        cv2.ellipse(L, (90, yb - 64), (10, 13), 0, 0, 360, (20, 16, 40), -1)
+        outline_paste(img, L, (255, 214, 60))
+        cv2.line(img, (100, yb - 34), (118, yb - 54), (230, 234, 240), 2)               # kılıcı parlıyor
+        return zoom(img, 90, 180, 1.2 + u * 0.06)
+    if t < RUN:                                                                         # "Bu PADİŞAH'tı!"
+        u = t - VOW
+        vgrad(img, [(60, 30, 50), (180, 90, 80), (250, 170, 110), (255, 210, 140)], 0, CH)
+        rays(img, 90, 120, t, 20, 60, 90, GOLD, 2)
+        glow(img, 90, 130, 90, GOLD, 0.3)
+        murad_bust(img, 90, 144, t)
+        if u < 0.2:
+            flash(img, (255, 236, 190), 0.7 * (1 - u / 0.2))
+        img = zoom(img, 90, 140, 1.0 + min(u, 2.4) * 0.05)
+        return np.roll(img, shake(t, VOW, 0.4, 5), 1)
+    if t < N_ST:                                                                        # tek kılıç darbesi
+        u = t - RUN
+        baghdad_bg(img, t)
+        hit = u > 0.3
+        if not hit:
+            giant(img, 124, 236, t, 88, True)
+        else:                                                                           # dev sırtüstü yere seriliyor
+            L = np.zeros_like(img)
+            cv2.rectangle(L, (100, 226), (148, 238), MAIL, -1); cv2.rectangle(L, (120, 226), (124, 238), PER, -1)
+            cv2.rectangle(L, (82, 228), (100, 232), PERD, -1); cv2.rectangle(L, (82, 233), (100, 237), PERD, -1)   # bacaklar
+            cv2.circle(L, (156, 231), 8, SK2, -1)
+            cv2.line(L, (152, 234), (160, 234), BLK, 2)
+            cv2.ellipse(L, (166, 231), (5, 8), 0, 0, 360, TW, -1)                        # düşmüş taç
+            cv2.line(L, (118, 244), (150, 246), (230, 234, 240), 2)                      # elinden düşen kılıç
+            outline_paste(img, L)
+        L = np.zeros_like(img)                                                          # padişah, kılıç savurmuş
+        mx = int(46 + min(u, 0.3) * 60)
+        figure(L, mx, 240, 72, KZL, None, arms='none', legs=KZD)
+        cv2.rectangle(L, (mx - 10, 184), (mx - 6, 240), FUR, -1); cv2.rectangle(L, (mx + 6, 184), (mx + 10, 240), FUR, -1)
+        sultan_kavuk(L, mx, 168, 1.3)
+        if not hit:
+            cv2.line(L, (mx + 8, 190), (mx + 12, 170), KZL, 3); cv2.line(L, (mx + 12, 170), (mx + 6, 140), (230, 234, 240), 2)
+        else:
+            cv2.line(L, (mx + 8, 190), (mx + 22, 200), KZL, 3); cv2.line(L, (mx + 22, 200), (mx + 50, 214), (230, 234, 240), 2)
+        outline_paste(img, L)
+        if 0.3 < u < 0.5:                                                               # kılıç izi
+            cv2.ellipse(img, (mx + 20, 190), (60, 44), 0, -80, 40, (255, 236, 190), 3)
+            flash(img, (255, 236, 190), 0.6 * (1 - (u - 0.3) / 0.2))
+        img = zoom(img, 92, 196, 1.15)
+        return np.roll(img, shake(t, RUN + 0.3, 0.4, 6), 1)
+    baghdad_bg(img, t)                                                                  # Bağdat alındı
     flagpole(img, 90, 102, t, 1.0)
     horse(img, 70, 214, (60, 46, 40), t, 0, 0.2, 1.6)
     cv2.fillPoly(img, [np.array([(65, 194), (75, 194), (77, 206), (63, 206)])], KZL)
