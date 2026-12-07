@@ -1,6 +1,6 @@
 # EŞİK – Tarihin En Aura Anları #6 (8-bit, seslendirmesiz)
 
-**Kapak:** `kapak_aura_anlari_6.jpg`: "KALEYİ DÖVDÜ... / O KULEYE DOKUNMADI!" + Selahaddin yakın plan + "+1000 AURA". Paylaşırken **"Kapak düzenle"**den bu kapağı seçmeyi unutma (B5'te bir ekranda videonun ortasından kare göründü).
+**Kapak:** `kapak_aura_anlari_6.jpg`: "DÜŞMANININ DÜĞÜNÜNE / TAŞ ATMADI!" + Selahaddin yakın plan + "+1000 AURA". Paylaşırken **"Kapak düzenle"**den bu kapağı seçmeyi unutma (B5'te bir ekranda videonun ortasından kare göründü).
 **Şarkı:** Aura Farming'i Instagram'dan **1:14**'ten ekle.
 
 | | Dosya |
@@ -17,7 +17,7 @@
 - Murad'ın ilk hali karışıktı (tahta → isyancılar → kılık değiştirme → tütün içen adam). Tek hikâyeye indirildi: Bağdat düellosu efsanesi, sürpriz ("asker değildi... PADİŞAH'tı!") ortada, tek darbe ve Bağdat sonda.
 
 ## Kanca kontrolü
-- **Kapak:** ters köşe "KALEYİ DÖVDÜ... O KULEYE DOKUNMADI!" + tanınan yüz (Selahaddin) + "+1000 AURA".
+- **Kapak:** ters köşe "DÜŞMANININ DÜĞÜNÜNE TAŞ ATMADI!" + tanınan yüz (Selahaddin) + "+1000 AURA".
 - **0 sn:** net sahne: mancınıklar kaleyi dövüyor, taşlar kulelere çarpıyor.
 - **1 sn (ters köşe):** "...ama TEK bir kuleye dokunmuyor!", kamera ışıklı düğün kulesine yaklaşıyor, parıltı halkası.
 - **4 sn (drop):** "Çünkü o kulede düğün var! Hem de düşmanının düğünü", kulenin içinde gelin ve damat, dışarıda taşlar düşüyor.
