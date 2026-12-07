@@ -148,3 +148,8 @@ Sonuç (Lagari kaydı): konuşma aralarındaki gürültü -49 dB'den -80 dB'ye i
 - Türk kahramanları (Ulubatlı, Barbaros, Seyit Onbaşı) paylaşım getiriyor; her bölümde en az biri olsun.
 - Son kart en fazla 2-3 sn: "Bence en aura N'dir. Peki sence hangisi?" + "Bölüm X için takip et".
 - Kullanıcı şarkıyı Instagram'dan ekler; müziksiz (efektli) versiyon asıl teslimdir. Müzikli versiyon yalnız kullanıcıya (repoya koyma).
+- **Karakter çizim kuralı (kullanıcı, B7: "suikastçılar, korsanlar kötü olmuş"):** konuşan/olaya katılan HER insan
+  (yan karakterler dahil: muhafız, suikastçı, korsan, elçi, eş) ana kahraman gibi **omuzdan yukarı yakın plan** (`*_bust`:
+  `head` + `eyes` + gölgeli giysi + şapka/sakal detayı) çizilir. `figure()` ile kutu gövdeli küçük boydan figür KULLANMA;
+  yalnız uzak kalabalık (ordu, süvari dalgası) için olur. Örnek: `ornek_aura_anlari_7.py` → `guard_bust`, `anarchist_bust`,
+  `pirate_bust`, `envoy_bust`, `wife_bust`.

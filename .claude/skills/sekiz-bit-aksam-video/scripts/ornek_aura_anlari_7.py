@@ -173,6 +173,47 @@ def guard(img, x, yb, h=60):
     outline_paste(img, L)
 
 
+def anarchist_bust(img, x, y, t, scared=True):
+    """Suikastçı (Belçikalı anarşist): melon şapka, pala bıyık, kahverengi ceket, beyaz yaka; korkmuş bakış."""
+    cv2.ellipse(img, (x, y + 54), (56, 24), 0, 180, 360, BROWN, -1); cv2.rectangle(img, (x - 56, y + 54), (x + 56, CH), BROWN, -1)
+    cv2.ellipse(img, (x + 22, y + 58), (36, 22), 0, 180, 360, BROWND, -1); cv2.rectangle(img, (x + 14, y + 56), (x + 56, CH), BROWND, -1)
+    cv2.fillPoly(img, [np.array([(x - 10, y + 34), (x + 10, y + 34), (x + 3, y + 64), (x - 3, y + 64)])], TW)
+    for sx in (-1, 1):                                                                  # ceket yakası
+        cv2.line(img, (x + sx * 10, y + 34), (x + sx * 4, y + 66), BROWND if sx < 0 else (50, 32, 24), 2)
+    cv2.fillPoly(img, [np.array([(x - 4, y + 36), (x + 4, y + 36), (x + 2, y + 54), (x - 2, y + 54)])], RDD)   # kravat
+    head(img, x, y, skin=(SK2, SK3, SK1))
+    eyes(img, x, y + 2, 9, brow='up' if scared else 'angry')
+    if scared:
+        for sx in (-1, 1):
+            img[y + 1, x + sx * 9] = TW                                                  # küçülmüş göz bebeği
+    cv2.fillPoly(img, [np.array([(x - 14, y + 13), (x - 2, y + 10), (x + 2, y + 10), (x + 14, y + 13), (x + 12, y + 17), (x, y + 13), (x - 12, y + 17)])], BROWND)   # pala bıyık
+    cv2.ellipse(img, (x, y + 20), (3, 2), 0, 0, 360, RDD, -1)
+    if scared:
+        cv2.circle(img, (x + 19, y - 4), 2, (150, 200, 255), -1); cv2.line(img, (x + 19, y - 6), (x + 19, y - 9), (150, 200, 255), 1)   # ter damlası
+    cv2.ellipse(img, (x, y - 14), (17, 14), 0, 180, 360, COATD, -1)                     # melon şapka
+    cv2.ellipse(img, (x - 4, y - 20), (6, 4), 0, 180, 360, COAT, -1)
+    cv2.rectangle(img, (x - 17, y - 17), (x + 17, y - 14), (90, 30, 30), -1)
+    cv2.line(img, (x - 24, y - 13), (x + 24, y - 13), COATD, 3)
+
+
+def guard_bust(img, x, y, t, face=1):
+    """Osmanlı muhafızı: fes, lacivert üniforma, altın düğme ve apolet, kalın bıyık; suikastçının koluna uzanıyor."""
+    NAVY, NAVYD = (30, 78, 118), (18, 50, 84)
+    cv2.ellipse(img, (x, y + 54), (54, 24), 0, 180, 360, NAVY, -1); cv2.rectangle(img, (x - 54, y + 54), (x + 54, CH), NAVY, -1)
+    cv2.ellipse(img, (x - face * 22, y + 58), (34, 22), 0, 180, 360, NAVYD, -1)
+    cv2.rectangle(img, (min(x - face * 14, x - face * 54), y + 56), (max(x - face * 14, x - face * 54), CH), NAVYD, -1)
+    for k in range(5):
+        cv2.circle(img, (x, y + 44 + k * 11), 1, GOLD, -1)
+    cv2.rectangle(img, (x + face * 30, y + 38), (x + face * 46, y + 42), GOLD, -1)       # apolet
+    head(img, x, y, skin=(SK3, SK4, SK2))
+    eyes(img, x + face * 2, y + 2, 9, brow='angry')
+    cv2.fillPoly(img, [np.array([(x - 13, y + 14), (x, y + 10), (x + 13, y + 14), (x + 9, y + 16), (x, y + 13), (x - 9, y + 16)])], BLK)   # bıyık
+    cv2.rectangle(img, (x - 15, y - 34), (x + 15, y - 12), RD, -1)                       # fes
+    cv2.rectangle(img, (x + 5, y - 34), (x + 15, y - 12), RDD, -1)
+    cv2.ellipse(img, (x, y - 34), (15, 3), 0, 0, 360, RED, -1)
+    cv2.line(img, (x, y - 35), (x - 12, y - 28), BLK, 2)
+
+
 def blast(img, x, y, u):
     """Bomba: genişleyen ateş topu + duman + savrulan parçalar."""
     r = int(14 + 70 * min(1, u / 0.5))
@@ -225,19 +266,20 @@ def s_hamid(t):
         for x in range(8, CW, 18):
             cv2.rectangle(img, (x, 0), (x + 4, 220), GREYD, -1)
         img[220:] = (40, 28, 24)
-        glow(img, 90, 150, 70, CREAM, 0.2)
-        anarchist(img, 90, 236, 120)
-        guard(img, 40, 236, 108); guard(img, 140, 236, 108)
+        glow(img, 90, 140, 80, CREAM, 0.25)
+        u = t - CATCH
+        guard_bust(img, 22, 150, t, face=1); guard_bust(img, 158, 150, t, face=-1)
+        anarchist_bust(img, 90, 146 + int(4 * min(1, u / 0.25)), t)
+        for sx in (-1, 1):                                                              # muhafızların elleri omuzlarında
+            hx = 90 + sx * 44
+            cv2.line(img, (90 + sx * 76, 214), (hx, 204), (18, 50, 84), 9)
+            cv2.circle(img, (hx, 202), 6, SK3, -1); cv2.circle(img, (hx - sx * 2, 200), 6, SK2, -1)
         blink_in(img, t, CATCH, CREAM, 0.35)
         return np.roll(img, shake(t, CATCH, 0.3, 4), 1)
     u = t - PARDON                                                                      # affediyor, ajan yapıyor
     vgrad(img, [(90, 16, 26), (150, 26, 30), (190, 130, 40)], 0, CH)
-    rays(img, 112, 120, t, 20, 56, 86, GOLD, 2)
-    hamid_bust(img, 112, 130, t)
-    anarchist(img, 34, 236, 70, bow=int(4 * min(1, u / 0.3)))
-    px, py = 52, 200 - int(10 * min(1, u / 0.3))                                         # altın kesesi
-    cv2.circle(img, (px, py), 6, GOLD, -1); cv2.circle(img, (px, py - 6), 2, GOLDD, -1)
-    glow(img, px, py, 18, GOLD, 0.5)
+    rays(img, 90, 120, t, 20, 56, 86, GOLD, 2)
+    hamid_bust(img, 90, 130, t)
     stamp(img, t, PARDON + 0.2, y=58)
     name_tag(img, "II. ABDÜLHAMİD", 214)
     return img
@@ -288,6 +330,29 @@ def pirate(img, x, yb, t, h=70, ph=0.0, laugh=False, flip=1):
     outline_paste(img, L)
 
 
+def pirate_bust(img, x, y, t, face=1, laugh=False, saber=True):
+    """Kilikyalı korsan yakın plan: kırmızı bandana, kara sakal, yeşil yelek, altın küpe, havada pala."""
+    VEST, VESTD = (120, 130, 70), (80, 88, 50)
+    if saber:                                                                           # pala (arkada, havada)
+        bx = x + face * 40
+        cv2.line(img, (bx, y + 70), (bx + face * 6, y + 46), BROWND, 4)
+        cv2.ellipse(img, (bx + face * 22, y + 46), (20, 40), 0, 180 if face > 0 else 270, 270 if face > 0 else 360, GREYL, 3)
+        cv2.ellipse(img, (bx + face * 22, y + 46), (20, 40), 0, 180 if face > 0 else 270, 270 if face > 0 else 360, GREY, 1)
+    cv2.ellipse(img, (x, y + 54), (54, 24), 0, 180, 360, (150, 120, 96), -1); cv2.rectangle(img, (x - 54, y + 54), (x + 54, CH), (150, 120, 96), -1)
+    for sx in (-1, 1):                                                                  # yelek
+        cv2.fillPoly(img, [np.array([(x + sx * 12, y + 34), (x + sx * 54, y + 50), (x + sx * 54, CH), (x + sx * 10, CH)])], VEST if sx == face else VESTD)
+    cv2.line(img, (x - 50, y + 90), (x + 50, y + 90), RD, 4)                             # kuşak
+    head(img, x, y, skin=(SK3, SK4, SK2))
+    eyes(img, x + face * 2, y + 2, 9, brow='angry')
+    beard = np.array([(x - 17, y + 6), (x - 13, y + 26), (x, y + 36), (x + 13, y + 26), (x + 17, y + 6), (x + 7, y + 15), (x - 7, y + 15)])
+    cv2.fillPoly(img, [beard], BLK)
+    mouth(img, x, y + 18, 'laugh' if laugh else 'calm')
+    cv2.ellipse(img, (x, y - 12), (20, 12), 0, 180, 360, RED, -1); cv2.rectangle(img, (x - 20, y - 14), (x + 20, y - 10), RED, -1)
+    cv2.ellipse(img, (x - 6, y - 16), (6, 4), 0, 180, 360, (255, 110, 90), -1)
+    cv2.line(img, (x - face * 18, y - 12), (x - face * 26, y + 4), RD, 3)
+    cv2.circle(img, (x + face * 18, y + 10), 2, GOLD, -1)
+
+
 def captain_bust(img, x, y, t):
     cv2.ellipse(img, (x, y + 54), (58, 24), 0, 180, 360, (120, 130, 70), -1); cv2.rectangle(img, (x - 58, y + 54), (x + 58, CH), (120, 130, 70), -1)
     cv2.ellipse(img, (x + 22, y + 58), (38, 22), 0, 180, 360, (80, 88, 50), -1); cv2.rectangle(img, (x + 14, y + 56), (x + 58, CH), (80, 88, 50), -1)
@@ -306,19 +371,14 @@ def s_caesar(t):
     img = np.zeros((CH, CW, 3), np.uint8)
     if t < RANSOM:                                                                      # korsanlar kaçırıyor
         deck_bg(img, t)
-        L = np.zeros_like(img)
-        figure(L, 90, 232, 96, TW, None, arms='none', legs=TS)                          # Sezar (toga, sakin)
-        k = 96 / 40; hy = int(232 - 96 + 5 * k)
-        cv2.line(L, (78, 150), (102, 150), RD, 3)
-        cv2.circle(L, (90, hy), int(5 * k), SK2, -1)
-        cv2.ellipse(L, (90, hy - 3), (12, 9), 0, 180, 360, BROWND, -1)
-        L[hy + 1, 86] = BLK; L[hy + 1, 94] = BLK
-        cv2.line(L, (87, hy + 6), (93, hy + 5), (150, 70, 60), 1)
-        cv2.line(L, (78, 158), (102, 158), TM, 6)                                       # kollar bağlı
-        outline_paste(img, L)
-        pirate(img, 38, 236, t, 80, 0, flip=1); pirate(img, 144, 236, t, 80, 1, flip=-1)
+        u = t - CAES
+        pirate_bust(img, 24, 140, t, face=1, saber=False); pirate_bust(img, 156, 140, t, face=-1, saber=False)
+        toga_bust(img, 90, 150 + int(4 * min(1, u / 0.25)), t, 'calm')
+        for k in (0, 1):                                                                # bağlı ip
+            cv2.line(img, (34, 222 + k * 10), (146, 212 + k * 10), (176, 130, 70), 3)
+            cv2.line(img, (34, 223 + k * 10), (146, 213 + k * 10), (120, 84, 44), 1)
         blink_in(img, t, CAES, CREAM, 0.35)
-        return zoom(img, 90, 176, 1.05)
+        return zoom(img, 90, 170, 1.0 + 0.03 * u)
     if t < LAUGH:                                                                       # 20 talent fidye
         vgrad(img, [(70, 46, 34), (110, 70, 50), (150, 96, 70)], 0, CH)
         captain_bust(img, 70, 140, t)
@@ -337,22 +397,19 @@ def s_caesar(t):
         if not threat:
             press_text(img, "50", 150, 60, 16, GOLD)
         else:
-            pirate(img, 22, 300, t, 70, 0, laugh=True, flip=1); pirate(img, 158, 300, t, 70, 1, laugh=True, flip=-1)
-            press_text(img, "HA HA", 34, 196 + int(2 * math.sin(t * 20)), 8, CREAM); press_text(img, "HA HA", 146, 196 - int(2 * math.sin(t * 20)), 8, CREAM)
+            press_text(img, "HA HA", 34, 80 + int(2 * math.sin(t * 20)), 10, CREAM); press_text(img, "HA HA", 146, 96 - int(2 * math.sin(t * 20)), 10, CREAM)
         if u < 0.18:
             flash(img, (255, 236, 190), 0.6 * (1 - u / 0.18))
         img = zoom(img, 90, 140, 1.0 + 0.05 * u)
         return np.roll(img, shake(t, THREAT if threat else LAUGH, 0.4, 5), 1)
     u = t - KEPT                                                                        # Roma gemileri, korsanlar yakalandı
-    vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, 150)
-    A.sea(img, 150, t)
-    A.galley(img, 50 + int(min(u, 0.6) * 30), 168, 1.2, sail=RED, flag=GOLD, oar_ph=t * 6)
-    A.galley(img, 130, 180, 1.0, sail=(44, 40, 60), flag=BLK, oar_ph=0, tilt=0.18 if u > 0.3 else 0.0)
+    vgrad(img, [(60, 120, 160), (120, 180, 210), (230, 246, 250)], 0, 120)
+    A.sea(img, 120, t)
+    A.galley(img, 152, 142, 1.0, sail=(44, 40, 60), flag=BLK, oar_ph=0, tilt=0.18 if u > 0.3 else 0.0)
+    A.galley(img, 96 + int(min(u, 0.6) * 20), 130, 1.0, sail=RED, flag=GOLD, oar_ph=t * 6)
     if u > 0.3:
-        glow(img, 130, 170, 40, (255, 236, 190), 0.35)
-    L = np.zeros_like(img)
-    figure(L, 64 + int(min(u, 0.6) * 30), 162, 40, TW, None, arms='none', legs=TS)
-    outline_paste(img, L)
+        glow(img, 150, 130, 30, (255, 236, 190), 0.35)
+    toga_bust(img, 58, 160, t, 'stern')
     stamp(img, t, KEPT + 0.3, y=58)
     name_tag(img, "JÜL SEZAR", 214)
     return img
@@ -553,6 +610,52 @@ def rider(img, x, yb, t, ph=0.0, s=1.4, bow=True):
         cv2.line(img, (x + int(8 * k), yb - int(21 * k)), (x + int(8 * k), yb - int(7 * k)), TS, 1)
 
 
+def wife_bust(img, x, y, t):
+    """Mete'nin eşi: kırmızı kaftan, altın süslü uzun başlık, beyaz örtü, uzun örgüler; başı dik, sakin."""
+    cv2.ellipse(img, (x, y + 54), (50, 22), 0, 180, 360, RED, -1); cv2.rectangle(img, (x - 50, y + 54), (x + 50, CH), RED, -1)
+    cv2.ellipse(img, (x + 20, y + 58), (30, 20), 0, 180, 360, RD, -1); cv2.rectangle(img, (x + 12, y + 56), (x + 50, CH), RD, -1)
+    cv2.fillPoly(img, [np.array([(x - 12, y + 34), (x + 12, y + 34), (x, y + 60)])], GOLD)            # yaka süsü
+    for k in range(4):
+        cv2.circle(img, (x - 18 + k * 12, y + 76), 2, GOLD, -1)
+    cv2.fillPoly(img, [np.array([(x - 22, y - 10), (x - 26, y + 50), (x - 12, y + 50), (x - 12, y)])], TW)   # örtü
+    cv2.fillPoly(img, [np.array([(x + 22, y - 10), (x + 26, y + 50), (x + 12, y + 50), (x + 12, y)])], TM)
+    for sx in (-1, 1):                                                                  # örgüler
+        for k in range(6):
+            cv2.circle(img, (x + sx * 15, y + 18 + k * 7), 3, BLK, -1)
+    head(img, x, y, rx=15, ry=21, skin=(SK2, SK3, SK1))
+    cv2.ellipse(img, (x, y - 8), (16, 12), 0, 180, 360, BLK, -1)
+    for sx in (-1, 1):
+        ex = x + sx * 8
+        cv2.line(img, (ex - 4, y + 2), (ex + 4, y + 2), BLK, 2); img[y + 3, ex] = (40, 28, 24)
+    cv2.line(img, (x - 3, y + 13), (x + 3, y + 13), RD, 2)
+    cv2.circle(img, (x - 9, y + 9), 2, (240, 150, 140), -1); cv2.circle(img, (x + 9, y + 9), 2, (240, 150, 140), -1)
+    cv2.fillPoly(img, [np.array([(x - 14, y - 16), (x + 14, y - 16), (x + 8, y - 46), (x - 8, y - 46)])], RD)   # uzun başlık
+    cv2.rectangle(img, (x - 15, y - 20), (x + 15, y - 15), GOLD, -1)
+    for k in range(3):
+        cv2.circle(img, (x, y - 26 - k * 7), 2, GOLD, -1)
+
+
+def envoy_bust(img, x, y, t, point=True):
+    """Doğu Hu elçisi: mor kürklü kaftan, kürk börk, ince sarkık bıyık; bağırarak çorak araziyi gösteriyor."""
+    PUR, PURD = (100, 60, 120), (60, 42, 96)
+    cv2.ellipse(img, (x, y + 54), (52, 22), 0, 180, 360, PUR, -1); cv2.rectangle(img, (x - 52, y + 54), (x + 52, CH), PUR, -1)
+    cv2.ellipse(img, (x - 20, y + 58), (32, 20), 0, 180, 360, PURD, -1); cv2.rectangle(img, (x - 52, y + 56), (x - 12, CH), PURD, -1)
+    cv2.fillPoly(img, [np.array([(x - 14, y + 34), (x + 14, y + 34), (x + 4, y + 70), (x - 4, y + 70)])], BROWN)
+    if point:
+        cv2.line(img, (x + 40, y + 66), (x + 84, y + 40), PUR, 10)
+        cv2.line(img, (x + 40, y + 72), (x + 84, y + 46), PURD, 3)
+        cv2.circle(img, (x + 88, y + 39), 6, SK3, -1); cv2.line(img, (x + 92, y + 37), (x + 100, y + 34), SK3, 3)
+    head(img, x, y, skin=(SK3, SK4, SK2))
+    eyes(img, x + 2, y + 2, 9, brow='angry')
+    cv2.line(img, (x - 4, y + 13), (x - 12, y + 26), BLK, 2); cv2.line(img, (x + 4, y + 13), (x + 12, y + 26), BLK, 2)   # sarkık bıyık
+    cv2.line(img, (x - 4, y + 13), (x + 4, y + 13), BLK, 2)
+    mouth(img, x, y + 18, 'shout')
+    cv2.ellipse(img, (x, y - 14), (18, 14), 0, 180, 360, PURD, -1)                       # börk
+    cv2.rectangle(img, (x - 21, y - 18), (x + 21, y - 10), BROWN, -1)
+    for k in range(8):
+        img[y - 14, x - 18 + k * 5] = BROWND
+
+
 def s_mete(t):
     img = np.zeros((CH, CW, 3), np.uint8)
     if t < WIFE:                                                                        # en iyi atını ver → veriyor
@@ -568,25 +671,14 @@ def s_mete(t):
         u = t - WIFE
         steppe_bg(img, t)
         yurt(img, 150, 172, 1.0)
-        hx = int(64 - max(0, u - 0.9) * 40)
-        horse(img, hx, 186, BROWN, t, 0, 0.6 if u > 0.9 else 0.0, 2.0)
-        L = np.zeros_like(img)                                                          # atın üstünde kırmızı elbiseli eş
-        cv2.fillPoly(L, [np.array([(hx - 6, 154), (hx + 6, 154), (hx + 9, 176), (hx - 9, 176)])], RED)
-        cv2.circle(L, (hx, 148), 6, SK2, -1); cv2.ellipse(L, (hx, 146), (7, 6), 0, 180, 360, TW, -1)
-        outline_paste(img, L)
+        wife_bust(img, int(46 - max(0, u - 0.9) * 30), 150, t)
         mete_bust(img, 128, 172, t)
         return img
     if t < NO:                                                                          # çorak toprağı ver
         steppe_bg(img, t, barren=True)
-        L = np.zeros_like(img)
-        figure(L, 60, 236, 90, (100, 60, 120), None, arms='none', legs=(60, 42, 96))  # elçi, çorak araziyi gösteriyor
-        cv2.line(L, (66, 180), (110, 162), (100, 60, 120), 5)
-        cv2.ellipse(L, (60, 150), (12, 8), 0, 180, 360, (60, 42, 96), -1)               # başlık
-        L[160, 56] = BLK; L[160, 64] = BLK
-        cv2.line(L, (55, 166), (65, 166), BLK, 2)
-        outline_paste(img, L)
-        glow(img, 140, 176, 40, (255, 214, 60), 0.2)
-        cv2.circle(img, (140, 176), 22, GOLD, 1)
+        envoy_bust(img, 50, 150, t)
+        glow(img, 150, 150, 30, (255, 214, 60), 0.2)
+        cv2.circle(img, (150, 150), 18, GOLD, 1)
         return img
     if t < CHARGE:                                                                      # TOPRAK VERİLMEZ!
         u = t - NO
