@@ -44,12 +44,12 @@ CAPS = [(0.0, END, "Tarihin En [Aura] Anları #6", 230),
         (SECRET, REVEAL, "...ve kralın bir [sırrı] var", CY1),
         (REVEAL, CHARGE, "[Cüzzam]! Ellerini bile [hissetmiyor]", CY1),
         (CHARGE, NENE, "Yine de [en önde] saldırıyor ve [kazanıyor]!", CY1),
-        (NENE, BRO, "[1623]. Tahta [11 yaşında] bir çocuk çıkıyor", CY1),
+        (NENE, BRO, "[11 yaşında] tahta çıktı... ama sözü [geçmiyor]", CY1),
         (BRO, CRADLE, "Zorbalar sarayı [basıyor]!", CY1),
-        (CRADLE, VOW, "Büyüyünce geceleri [kılık değiştiriyor]...", CY1),
-        (VOW, RUN, "Tütün içene: \"[Padişah] benim!\"", CY1),
-        (RUN, N_ST, "26 yaşında ordunun [en önünde]...", CY1),
-        (N_ST, PIL, "...[Bağdat]'ı geri alıyor!", CY1),
+        (CRADLE, VOW, "Veziri [gözünün önünde] öldürüyorlar...", CY1),
+        (VOW, RUN, "Genç padişah [intikam] yemini ediyor", CY1),
+        (RUN, N_ST, "Elebaşlarını [tek tek] cezalandırıyor!", CY1),
+        (N_ST, PIL, "...sonra [Bağdat]'ı geri alıyor!", CY1),
         (PIL, CAUGHT, "Yüzünden vuruldu, [gözünü] kaybetti...", CY1),
         (CAUGHT, INSIDE, "Doktor kesmedi... parmaklarını [kendi kopardı]!", CY1),
         (INSIDE, ESCAPE, "Uçağı denize düştü, [yüzerek] kıyıya çıktı", CY1),
@@ -62,8 +62,8 @@ SFX = [(0.0, 'whoosh'), (0.15, 'crash'), (0.7, 'crash'), (TWIST, 'boom'), (TWIST
        (ORDER, 'boom'), (ORDER + 0.05, 'sparkle'),
        (BAL, 'farboom'), (BAL + 0.2, 'rumble'), (KING, 'whoosh'), (KING + 0.1, 'wind'), (SECRET, 'rumble'),
        (REVEAL, 'boom'), (REVEAL + 0.05, 'glare'), (CHARGE, 'boom'), (CHARGE + 0.1, 'crash'), (CHARGE + 0.35, 'sparkle'),
-       (NENE, 'farboom'), (NENE + 0.3, 'chime'), (BRO, 'crash'), (BRO + 0.1, 'rumble'), (CRADLE, 'wind'), (VOW, 'boom'), (VOW + 0.05, 'glare'),
-       (RUN, 'rumble'), (RUN + 0.2, 'whoosh'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
+       (NENE, 'farboom'), (NENE + 0.3, 'chime'), (BRO, 'crash'), (BRO + 0.1, 'rumble'), (CRADLE, 'wind'), (CRADLE + 1.3, 'boom'), (CRADLE + 1.35, 'glare'),
+       (VOW, 'boom'), (VOW + 0.05, 'rumble'), (RUN, 'boom'), (RUN + 0.27, 'boom'), (RUN + 0.54, 'boom'), (RUN + 0.81, 'boom'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
        (PIL, 'boom'), (PIL + 0.05, 'glare'), (CAUGHT, 'whoosh'), (CAUGHT + 0.9, 'boom'), (CAUGHT + 0.95, 'glare'),
        (INSIDE, 'crash'), (INSIDE + 0.3, 'wind'), (ESCAPE, 'boom'), (ESCAPE + 0.05, 'sparkle'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
@@ -883,49 +883,78 @@ def s_murad(t):
         img = np.roll(img, shake(t, BRO, 0.4, 4), 1)
         blink_in(img, t, BRO, (255, 160, 80), 0.4)
         return img
-    if t < VOW:                                                                         # gece kılık değiştirip dolaşıyor
+    if t < VOW:                                                                         # veziri gözünün önünde öldürüyorlar
         u = t - CRADLE
-        ist_night(img, t, u * 14)
-        Lc = np.zeros_like(img); cloaked(Lc, 84, 206, t, lantern=False)                 # ay ışığında kenar çizgisi
-        mc = Lc.sum(-1) > 0; ec = cv2.dilate(mc.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
-        img[ec & ~mc] = (150, 156, 168); img[mc] = Lc[mc]
-        lx, ly = 96, 186 + int(math.sin(t * 6))
-        cv2.line(img, (90, 180), (lx, ly - 4), (44, 40, 60), 2)
-        cv2.rectangle(img, (lx - 2, ly - 3), (lx + 2, ly + 3), (255, 200, 110), -1); glow(img, lx, ly, 36, (255, 190, 100), 0.45)
-        return zoom(img, 90, 170, 1.2)
-    if t < RUN:                                                                         # "Padişah benim!"
-        tavern_bg(img, t)
+        vgrad(img, [(14, 8, 14), (50, 16, 24), (96, 34, 34)], 0, 200)                    # gece, saray avlusu
+        cv2.rectangle(img, (0, 70), (CW, 200), (110, 70, 50), -1)
+        for x in range(10, CW, 30):                                                     # revak kemerleri
+            cv2.ellipse(img, (x + 10, 120), (11, 16), 0, 180, 360, (40, 30, 34), -1); cv2.rectangle(img, (x - 1, 120), (x + 21, 170), (40, 30, 34), -1)
+        cv2.rectangle(img, (0, 66), (CW, 72), TS, -1)
+        img[200:] = (60, 64, 76)
+        for x in range(0, CW, 10):
+            img[206 + (x // 10) % 2 * 8, x:x + 6] = (80, 84, 96)
+        mob = [(118 + k * 12 + (k % 2) * 3, 214 + (k % 3) * 6) for k in range(6)]
+        for k, (jx, jy) in enumerate(mob):                                              # isyancılar, meşaleler
+            janissary(img, jx, jy, t, k, torch=(k % 2 == 0), h=34)
+        glow(img, 150, 170, 70, (255, 140, 60), 0.3)
+        fall = u > 1.3
+        vx = int(64 + min(u, 1.3) * 26)                                                  # vezir (beyaz kaftan) isyancılara yürüyor
+        if not fall:
+            figure(img, vx, 222, 40, TW, None, arms='none', legs=TS)
+            cv2.ellipse(img, (vx, 186), (6, 7), 0, 180, 360, TW, -1)
+            cv2.rectangle(img, (vx - 3, 192), (vx + 3, 196), (210, 214, 222), -1)
+        else:
+            cv2.ellipse(img, (vx + 8, 220), (16, 4), 0, 0, 360, TW, -1)                  # yere düşmüş
+            cv2.ellipse(img, (vx - 8, 218), (5, 4), 0, 0, 360, TW, -1)
+        L = np.zeros_like(img)                                                          # genç padişah (önde, solda) bakıyor
+        figure(L, 36, 250, 70, KZL, None, arms='none', legs=KZD)
+        cv2.rectangle(L, (26, 200), (30, 250), FUR, -1); cv2.rectangle(L, (42, 200), (46, 250), FUR, -1)
+        sultan_kavuk(L, 36, 186, 1.3)
+        m = L.sum(-1) > 0; e = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        img[e & ~m] = OUT; img[m] = L[m]
+        if fall and u < 1.5:
+            flash(img, (200, 30, 30), 0.55 * (1 - (u - 1.3) / 0.2))
+        img = zoom(img, 96, 186, 1.12)
+        return np.roll(img, shake(t, CRADLE + 1.3, 0.4, 5), 1)
+    if t < RUN:                                                                         # intikam yemini
         u = t - VOW
-        rays(img, 104, 120, t, 20, 60, 86, GOLD, 2)
-        murad_bust(img, 104, 144, t)
-        if u < 0.4:                                                                     # pelerin aşağı kayıyor
-            v = u / 0.4
-            off = int(v * 140)
-            cv2.fillPoly(img, [np.array([(40, 40 + off), (168, 40 + off), (178, CH), (30, CH)])], (44, 40, 60))
-            cv2.fillPoly(img, [np.array([(104, 40 + off), (168, 40 + off), (178, CH), (110, CH)])], (20, 16, 40))
-        smoker(img, 28, 226, t, drop=min(1.0, u / 0.5))
+        vgrad(img, [(20, 6, 10), (70, 14, 20), (130, 30, 30)], 0, CH)
+        rays(img, 90, 120, t, 20, 60, 90, (226, 52, 44), 2)
+        glow(img, 90, 130, 90, (226, 52, 44), 0.3)
+        murad_bust(img, 90, 144, t)
         if u < 0.18:
-            flash(img, (255, 236, 190), 0.55 * (1 - u / 0.18))
-        return np.roll(img, shake(t, VOW, 0.4, 5), 1)
-    u = t - RUN
+            flash(img, (255, 236, 190), 0.5 * (1 - u / 0.18))
+        img = zoom(img, 90, 140, 1.0 + min(u, 2.4) * 0.06)
+        return np.roll(img, shake(t, VOW, 0.4, 4), 1)
+    if t < N_ST:                                                                        # elebaşlarını tek tek cezalandırıyor
+        u = t - RUN
+        palace_bg(img, t)
+        L = np.zeros_like(img)                                                          # padişah sağda, kılıcı uzatmış
+        figure(L, 146, 216, 76, KZL, None, arms='none', legs=KZD)
+        cv2.rectangle(L, (135, 162), (139, 216), FUR, -1); cv2.rectangle(L, (153, 162), (157, 216), FUR, -1)
+        sultan_kavuk(L, 146, 146, 1.4)
+        cv2.line(L, (136, 172), (110, 162), KZL, 3); cv2.line(L, (110, 162), (84, 152), (230, 234, 240), 2)
+        m = L.sum(-1) > 0; e = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        img[e & ~m] = OUT; img[m] = L[m]
+        for k in range(4):
+            jx = 16 + k * 26; ht = RUN + k * 0.27
+            if t < ht:
+                janissary(img, jx, 212, t, k, torch=(k % 2 == 0), h=50)
+            else:
+                v = t - ht
+                cv2.ellipse(img, (jx, 210), (14, 5), 0, 0, 360, (30, 78, 118), -1)        # yere düştü
+                cv2.fillPoly(img, [np.array([(jx + 10, 212), (jx + 20, 212), (jx + 17, 196), (jx + 13, 196)])], TW)
+                if v < 0.12:
+                    glow(img, jx, 190, 40, (255, 236, 190), 0.8 * (1 - v / 0.12))
+        k = min(3, int(max(0, u) / 0.27))
+        return np.roll(img, shake(t, RUN + k * 0.27, 0.2, 4), 1)
+    u = t - N_ST                                                                        # Bağdat
     vgrad(img, [(60, 30, 50), (180, 90, 80), (250, 170, 110), (255, 210, 140)], 0, 186)
     cv2.circle(img, (40, 160), 16, (255, 220, 150), -1); glow(img, 40, 160, 60, (255, 200, 130), 0.35)
     img[186:] = (190, 140, 90)
     rng = np.random.default_rng(4)
     for _ in range(90):
         img[int(rng.uniform(188, CH)), int(rng.uniform(0, CW))] = (220, 170, 110)
-    if t < N_ST:                                                                        # ordunun en önünde
-        for k in range(16):
-            janissary(img, int(-20 + k * 9 + u * 30) - (k % 2) * 4, 206 + (k % 3) * 6, t, k, h=26)
-        for k in range(3):
-            bx = int(10 + k * 34 + u * 30); cv2.line(img, (bx, 206), (bx, 168), (110, 70, 50), 1)
-            cv2.rectangle(img, (bx, 168), (bx + 12, 176), KZ, -1); cv2.circle(img, (bx + 6, 172), 2, TW, -1)
-        hx = int(118 + u * 30)
-        horse(img, hx, 200, (60, 46, 40), t, 0, 1.0, 1.6)
-        cv2.fillPoly(img, [np.array([(hx - 5, 180), (hx + 5, 180), (hx + 7, 192), (hx - 7, 192)])], KZL)
-        cv2.circle(img, (hx, 176), 4, SK2, -1); cv2.ellipse(img, (hx, 179), (4, 3), 0, 0, 180, BLK, -1)
-        sultan_kavuk(img, hx, 173, 0.6)
-        return np.roll(img, shake(t, RUN, 0.3, 3), 1)
     for (px, ph) in ((16, 0), (164, 1)):                                                 # Bağdat: hurmalar, kubbe, surlar
         cv2.line(img, (px, 186), (px + 3, 140), (110, 70, 50), 2)
         for a in range(6):
