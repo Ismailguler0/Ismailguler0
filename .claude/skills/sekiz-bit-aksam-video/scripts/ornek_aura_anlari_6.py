@@ -1,5 +1,5 @@
 """EŞİK – Tarihin En Aura Anları #6. 8-bit, seslendirmesiz (Aura Farming 1:14.5, kullanıcı Instagram'dan ekler).
-Dörtlü: Selahaddin Eyyubi (açılış, Kerak 1183) / IV. Baldwin (16. sn kancası, Montgisard 1177) / Nene Hatun (Aziziye 1877) / Witold Pilecki (Auschwitz 1940-43).
+Dörtlü: Selahaddin Eyyubi (açılış, Kerak 1183) / IV. Baldwin (16. sn kancası, Montgisard 1177) / IV. Murad (1623-1638) / Adrian Carton de Wiart ("öldürülemeyen asker").
 Merdiven: kale dövülüyor → tek kuleye dokunmuyor → kulede düşmanın düğünü → gelinin annesi yemek yolluyor → "O kuleyi vurmayın!" (+1000)."""
 import math, sys, importlib.util
 import numpy as np, cv2
@@ -44,16 +44,16 @@ CAPS = [(0.0, END, "Tarihin En [Aura] Anları #6", 230),
         (SECRET, REVEAL, "...ve kralın bir [sırrı] var", CY1),
         (REVEAL, CHARGE, "[Cüzzam]! Ellerini bile [hissetmiyor]", CY1),
         (CHARGE, NENE, "Yine de [en önde] saldırıyor ve [kazanıyor]!", CY1),
-        (NENE, BRO, "[1877]. Erzurum. Ruslar [tabyayı] aldı!", CY1),
-        (BRO, CRADLE, "Genç bir annenin ağabeyi [şehit] düşüyor", CY1),
-        (CRADLE, VOW, "Beşikte [3 aylık] bebeği var...", CY1),
-        (VOW, RUN, "\"Onu bana Allah verdi, [Allah] korur\"", CY1),
-        (RUN, N_ST, "Baltayı kapıp [tabyaya] koşuyor!", CY1),
-        (N_ST, PIL, "Tabya [geri alınıyor]!", CY1),
-        (PIL, CAUGHT, "[1940]. Herkes o kamptan [kaçmak] istiyor", CY1),
-        (CAUGHT, INSIDE, "Bu adam ise [kendini] yakalatıyor!", CY1),
-        (INSIDE, ESCAPE, "İçeride gizlice [direniş] kuruyor", CY1),
-        (ESCAPE, END, "Sonra [kaçıp] dünyaya [gerçeği] anlatıyor!", CY1),
+        (NENE, BRO, "[1623]. Tahta [11 yaşında] bir çocuk çıkıyor", CY1),
+        (BRO, CRADLE, "Zorbalar sarayı [basıyor]!", CY1),
+        (CRADLE, VOW, "Büyüyünce geceleri [kılık değiştiriyor]...", CY1),
+        (VOW, RUN, "Tütün içene: \"[Padişah] benim!\"", CY1),
+        (RUN, N_ST, "26 yaşında ordunun [en önünde]...", CY1),
+        (N_ST, PIL, "...[Bağdat]'ı geri alıyor!", CY1),
+        (PIL, CAUGHT, "Yüzünden vuruldu, [gözünü] kaybetti...", CY1),
+        (CAUGHT, INSIDE, "Doktor kesmedi... parmaklarını [kendi kopardı]!", CY1),
+        (INSIDE, ESCAPE, "Uçağı denize düştü, [yüzerek] kıyıya çıktı", CY1),
+        (ESCAPE, END, "[62 yaşında] esir kampından [kaçtı]!", CY1),
         (END + 0.1, DUR, "Bunu tarih seven [arkadaşına] gönder", 150),
         (END + 0.3, DUR, "Bence en [AURA] [2] sence [hangisi]?", 1312),
         (END + 0.6, DUR, "Bölüm 7 için [takip et]", 1398)]
@@ -62,9 +62,10 @@ SFX = [(0.0, 'whoosh'), (0.15, 'crash'), (0.7, 'crash'), (TWIST, 'boom'), (TWIST
        (ORDER, 'boom'), (ORDER + 0.05, 'sparkle'),
        (BAL, 'farboom'), (BAL + 0.2, 'rumble'), (KING, 'whoosh'), (KING + 0.1, 'wind'), (SECRET, 'rumble'),
        (REVEAL, 'boom'), (REVEAL + 0.05, 'glare'), (CHARGE, 'boom'), (CHARGE + 0.1, 'crash'), (CHARGE + 0.35, 'sparkle'),
-       (NENE, 'farboom'), (NENE + 0.6, 'crash'), (BRO, 'wind'), (CRADLE, 'chime'), (VOW, 'boom'), (VOW + 0.05, 'glare'),
+       (NENE, 'farboom'), (NENE + 0.3, 'chime'), (BRO, 'crash'), (BRO + 0.1, 'rumble'), (CRADLE, 'wind'), (VOW, 'boom'), (VOW + 0.05, 'glare'),
        (RUN, 'rumble'), (RUN + 0.2, 'whoosh'), (N_ST, 'boom'), (N_ST + 0.05, 'sparkle'),
-       (PIL, 'wind'), (CAUGHT, 'boom'), (INSIDE, 'tick'), (INSIDE + 1.0, 'tick'), (ESCAPE, 'boom'), (ESCAPE + 0.05, 'sparkle'),
+       (PIL, 'boom'), (PIL + 0.05, 'glare'), (CAUGHT, 'whoosh'), (CAUGHT + 0.9, 'boom'), (CAUGHT + 0.95, 'glare'),
+       (INSIDE, 'crash'), (INSIDE + 0.3, 'wind'), (ESCAPE, 'boom'), (ESCAPE + 0.05, 'sparkle'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
 
 SKIN, GOLD, CREAM, RED, OUT = A.SKIN, A.GOLD, A.CREAM, A.RED, A.OUT
@@ -666,302 +667,393 @@ def s_baldwin(t):
     return img
 
 
-# ================================================================= 3) NENE HATUN – AZİZİYE (1877)
-def snow_night(img, t, dawn=0.0):
-    a = [(10, 12, 30), (24, 30, 60), (40, 50, 90)]
-    b = [(60, 50, 90), (180, 110, 110), (250, 180, 130)]
-    vgrad(img, [tuple(int(a[i][j] * (1 - dawn) + b[i][j] * dawn) for j in range(3)) for i in range(3)], 0, 180)
-    if dawn < 0.5:
-        stars(img, t, 80)
+# ================================================================= 3) IV. MURAD (1623-1638)
+KZ, KZD, KZL = (150, 26, 30), (90, 16, 26), (226, 52, 44)                 # padişah kaftanı (kırmızı)
+FUR, FURD = (150, 96, 70), (110, 70, 50)                                  # kürk yaka
+BLK = (40, 28, 24)
 
 
-def snowfall(img, t, n=60, wind=10):
-    for k in range(n):
-        x = int((k * 37 + t * wind + 6 * math.sin(t + k)) % CW); y = int((k * 53 + t * (16 + k % 5 * 3)) % CH)
-        img[y, x] = (236, 240, 250)
+def palace_bg(img, t):
+    vgrad(img, [(60, 16, 26), (110, 30, 36), (150, 60, 50)], 0, 200)
+    for x in (14, 166):                                                                 # sütunlar
+        cv2.rectangle(img, (x - 7, 30), (x + 7, 200), TM, -1); cv2.rectangle(img, (x + 2, 30), (x + 7, 200), TS, -1)
+        cv2.rectangle(img, (x - 9, 26), (x + 9, 32), GOLD, -1); cv2.rectangle(img, (x - 9, 194), (x + 9, 200), GOLD, -1)
+    cv2.ellipse(img, (90, 60), (60, 50), 0, 180, 360, (90, 16, 26), -1)                 # kemer
+    for k in range(9):
+        a = math.pi + k / 8 * math.pi
+        cv2.circle(img, (int(90 + math.cos(a) * 56), int(60 + math.sin(a) * 46)), 2, GOLD, -1)
+    img[200:] = (150, 26, 30)
+    for x in range(0, CW, 12):                                                          # halı deseni
+        cv2.rectangle(img, (x, 206), (x + 6, 210), GOLD, -1); cv2.rectangle(img, (x + 6, 218), (x + 12, 222), (30, 78, 118), -1)
 
 
-def tabya(img, t, flag='ru'):
-    cv2.fillPoly(img, [np.array([(0, 176), (40, 150), (70, 160), (120, 140), (CW, 156), (CW, 200), (0, 200)])], (110, 120, 160))   # uzak karlı dağlar
-    cv2.fillPoly(img, [np.array([(30, 150), (40, 150), (50, 156)])], (220, 226, 240))
-    cv2.fillPoly(img, [np.array([(0, 214), (40, 170), (60, 150), (130, 150), (152, 168), (CW, 190), (CW, 214)])], (210, 216, 236))   # karlı tepe
-    cv2.fillPoly(img, [np.array([(130, 150), (152, 168), (CW, 190), (CW, 214), (150, 214)])], (166, 174, 206))
-    img[212:] = (196, 204, 228)
-    W, WD = (140, 128, 124), (100, 92, 96)
-    cv2.rectangle(img, (54, 126), (136, 152), W, -1)                                     # tabya surları (taş, toprak tabya)
-    cv2.rectangle(img, (110, 126), (136, 152), WD, -1)
-    cv2.line(img, (54, 126), (54, 152), (190, 180, 176), 1)
-    for x in range(54, 137, 6):
-        cv2.rectangle(img, (x, 121), (x + 3, 126), W if x < 110 else WD, -1)
-        img[121, x:x + 4] = (236, 240, 250)
-    for yy in range(132, 152, 5):
-        cv2.line(img, (54, yy), (136, yy), (120, 110, 108), 1)
-    cv2.rectangle(img, (88, 138), (100, 152), (40, 30, 34), -1)                          # kapı
-    if flag == 'ru':
-        cv2.line(img, (95, 121), (95, 92), (90, 70, 60), 1)
-        for i, c in enumerate(((240, 240, 240), (40, 80, 180), (200, 40, 40))):
-            cv2.rectangle(img, (96, 93 + i * 4), (110 + int(math.sin(t * 7 + i)), 96 + i * 4), c, -1)
-    elif flag == 'tr':
-        flagpole(img, 95, 122, t, 1.0)
+def throne(img, x, yb):
+    cv2.rectangle(img, (x - 30, yb - 70), (x + 30, yb), GOLD, -1)                        # arkalık
+    cv2.rectangle(img, (x + 10, yb - 70), (x + 30, yb), GOLDD, -1)
+    cv2.ellipse(img, (x, yb - 70), (30, 16), 0, 180, 360, GOLD, -1)
+    cv2.rectangle(img, (x - 24, yb - 60), (x + 24, yb - 24), KZ, -1)                     # kırmızı minder
+    cv2.rectangle(img, (x - 36, yb - 26), (x + 36, yb), GOLD, -1); cv2.rectangle(img, (x + 14, yb - 26), (x + 36, yb), GOLDD, -1)
+    for k in range(-30, 31, 10):
+        cv2.circle(img, (x + k, yb - 13), 2, (226, 52, 44), -1)
 
 
-def houses(img, y, t):
-    for (x, w, h) in ((0, 22, 16), (24, 18, 12), (44, 26, 18), (6, 16, 10)):
-        cv2.rectangle(img, (x, y - h), (x + w, y), (60, 50, 60), -1)
-        cv2.rectangle(img, (x - 1, y - h - 2), (x + w + 1, y - h), (220, 226, 240), -1)
-        cv2.rectangle(img, (x + 4, y - h + 4), (x + 7, y - h + 7), (255, 200, 110), -1)
+def sultan_kavuk(img, x, y, s=1.0):
+    """Padişah kavuğu: uzun beyaz sarık, altın sorguç ve siyah-beyaz tüy (merkez x, alt kenar y)."""
+    k = s
+    cv2.ellipse(img, (x, int(y - 9 * k)), (int(10 * k), int(12 * k)), 0, 0, 360, TM, -1)
+    cv2.ellipse(img, (int(x - 3 * k), int(y - 11 * k)), (int(6 * k), int(9 * k)), 0, 0, 360, TW, -1)
+    for j in range(3):
+        cv2.line(img, (int(x - 9 * k), int(y - (4 + j * 5) * k)), (int(x + 9 * k), int(y - (7 + j * 5) * k)), TS, 1)
+    cv2.circle(img, (x, int(y - 9 * k)), max(1, int(2 * k)), GOLD, -1)
+    cv2.line(img, (x, int(y - 10 * k)), (int(x + 3 * k), int(y - 26 * k)), BLK, max(1, int(1.5 * k)))
+    cv2.line(img, (int(x - 1 * k), int(y - 10 * k)), (int(x - 2 * k), int(y - 24 * k)), TW, max(1, int(k)))
 
 
-def nene_full(img, x, yb, t, axe=False, run=False, h=40):
-    k = h / 40; ph = t * 14 if run else 0
-    figure(img, x, yb, h, (70, 40, 50), None, arms='none', ph=ph, legs=(50, 30, 40))
-    hy = int(yb - h + 5 * k)
-    cv2.ellipse(img, (x, hy), (int(6 * k), int(6 * k)), 0, 180, 360, (190, 30, 40), -1)   # kırmızı yazma
-    cv2.fillPoly(img, [np.array([(x - int(6 * k), hy), (x - int(7 * k), hy + int(8 * k)), (x - int(3 * k), hy + int(5 * k))])], (190, 30, 40))
-    for i in range(3):
-        img[hy - int(3 * k) + i, x - 2 + i * 2] = WHITE
-    if axe:
-        ax, ay = x + int(8 * k), hy - int(6 * k)
-        cv2.line(img, (x + int(5 * k), hy + int(8 * k)), (ax, ay), (130, 90, 50), max(1, int(2 * k)))
-        cv2.fillPoly(img, [np.array([(ax - int(1 * k), ay - int(1 * k)), (ax + int(6 * k), ay - int(4 * k)), (ax + int(6 * k), ay + int(3 * k)), (ax + int(1 * k), ay + int(3 * k))])], (200, 206, 216))
+def child_sultan(img, x, yb):
+    cv2.fillPoly(img, [np.array([(x - 7, yb - 22), (x + 7, yb - 22), (x + 9, yb), (x - 9, yb)])], KZL)
+    cv2.rectangle(img, (x - 7, yb - 22), (x - 5, yb), FUR, -1); cv2.rectangle(img, (x + 5, yb - 22), (x + 7, yb), FUR, -1)
+    cv2.circle(img, (x, yb - 28), 6, SK2, -1)
+    img[yb - 28, x - 2] = BLK; img[yb - 28, x + 2] = BLK
+    cv2.line(img, (x - 1, yb - 25), (x + 1, yb - 25), SK4, 1)
+    sultan_kavuk(img, x, yb - 32, 1.0)
 
 
-def nene_bust(img, x, y, t):
-    """Yakın plan Nene Hatun (saygılı, kararlı): kırmızı yazma beyaz oyalı, koyu entari, omuzda balta."""
-    SK, SKD = (220, 172, 132), (184, 132, 98)
-    R, RD = (190, 30, 40), (140, 20, 30)
-    cv2.line(img, (x + 40, CH), (x + 30, y - 40), (130, 90, 50), 4)                       # balta sapı
-    cv2.fillPoly(img, [np.array([(x + 26, y - 40), (x + 50, y - 54), (x + 54, y - 30), (x + 32, y - 28)])], (196, 202, 214))
-    cv2.line(img, (x + 50, y - 54), (x + 54, y - 30), (250, 250, 255), 2)
-    cv2.ellipse(img, (x, y + 48), (56, 22), 0, 180, 360, (70, 40, 50), -1); cv2.rectangle(img, (x - 56, y + 48), (x + 56, CH), (70, 40, 50), -1)
-    cv2.rectangle(img, (x + 12, y + 48), (x + 56, CH), (50, 28, 36), -1)
-    for yy in range(y + 60, CH, 8):
-        cv2.line(img, (x - 50, yy), (x - 20, yy), (100, 60, 70), 1)
-    cv2.ellipse(img, (x, y - 2), (30, 34), 0, 0, 360, R, -1)                              # yazma
-    cv2.fillPoly(img, [np.array([(x - 30, y), (x - 36, y + 50), (x + 36, y + 50), (x + 30, y)])], R)
-    cv2.fillPoly(img, [np.array([(x + 10, y), (x + 36, y + 50), (x + 30, y)])], RD)
-    for k in range(12):                                                                  # beyaz oya
-        a = math.pi + k / 11 * math.pi
-        img[int(y - 2 + math.sin(a) * 34), int(x + math.cos(a) * 30)] = WHITE
-    cv2.ellipse(img, (x, y + 4), (18, 22), 0, 0, 360, SK, -1)
-    cv2.ellipse(img, (x + 7, y + 5), (11, 20), 0, -60, 90, SKD, -1)
-    cv2.line(img, (x - 13, y - 4), (x - 4, y - 3), (60, 40, 30), 2); cv2.line(img, (x + 4, y - 3), (x + 13, y - 4), (60, 40, 30), 2)
-    cv2.ellipse(img, (x - 8, y + 2), (4, 2), 0, 0, 360, WHITE, -1); cv2.ellipse(img, (x + 8, y + 2), (4, 2), 0, 0, 360, WHITE, -1)
-    cv2.circle(img, (x - 8, y + 2), 1, (40, 28, 22), -1); cv2.circle(img, (x + 8, y + 2), 1, (40, 28, 22), -1)
-    cv2.line(img, (x, y + 3), (x - 1, y + 11), SKD, 1)
-    cv2.line(img, (x - 4, y + 17), (x + 4, y + 17), (150, 80, 70), 1)
-    cv2.ellipse(img, (x - 30, y + 60), (9, 8), 0, 0, 360, SK, -1)                         # sapı tutan el
+def vizier(img, x, yb, h=40, bow=0):
+    figure(img, x, yb, h, (30, 78, 118), None, arms='none', legs=(18, 50, 84))
+    k = h / 40; hy = int(yb - h + 5 * k)
+    cv2.ellipse(img, (x, hy - int(4 * k)), (int(5 * k), int(6 * k)), 0, 180, 360, TW, -1)
+    cv2.rectangle(img, (x - int(3 * k), hy + int(2 * k)), (x + int(3 * k), hy + int(6 * k)), (210, 214, 222), -1)   # ak sakal
 
 
-def room_candle(img, t):
-    vgrad(img, [(14, 10, 20), (40, 26, 30), (60, 40, 40)], 0, CH)
-    glow(img, 140, 160, 90, (255, 170, 90), 0.3 + 0.04 * math.sin(t * 13))
-    cv2.rectangle(img, (138, 166), (142, 182), WHITE, -1)
-    fl = 2 + int(math.sin(t * 17)); cv2.circle(img, (140, 163), fl, (255, 210, 110), -1)
-    cv2.rectangle(img, (20, 60), (60, 100), (30, 34, 60), -1); cv2.rectangle(img, (20, 60), (60, 100), (90, 60, 50), 2)   # pencere
-    cv2.line(img, (40, 60), (40, 100), (90, 60, 50), 1); cv2.line(img, (20, 80), (60, 80), (90, 60, 50), 1)
-    for k in range(10):
-        img[int(62 + (k * 7 + t * 14) % 36), int(22 + (k * 11) % 36)] = (230, 236, 250)
-    img[200:] = (60, 36, 30)
-    for x in range(0, CW, 14):
-        cv2.rectangle(img, (x, 206), (x + 7, 210), (150, 40, 40), -1)
+def janissary(img, x, yb, t, ph=0.0, torch=False, h=30):
+    figure(img, x, yb, h, (30, 78, 118), None, arms='none', ph=t * 12 + ph, legs=(18, 50, 84))
+    k = h / 40; hy = int(yb - h + 5 * k)
+    cv2.fillPoly(img, [np.array([(x - int(4 * k), hy - int(3 * k)), (x + int(4 * k), hy - int(3 * k)), (x + int(2 * k), hy - int(14 * k)), (x - int(2 * k), hy - int(14 * k))])], TW)   # börk
+    cv2.line(img, (x + int(2 * k), hy - int(13 * k)), (x + int(9 * k), hy + int(2 * k)), TM, max(1, int(2 * k)))   # arkaya düşen yatırtma
+    if torch:
+        tx, ty = x + int(8 * k), hy - int(6 * k) + int(2 * math.sin(t * 9 + ph))
+        cv2.line(img, (x + int(5 * k), hy + int(8 * k)), (tx, ty), (110, 70, 50), 1)
+        fl = 2 + int(math.sin(t * 15 + ph))
+        cv2.circle(img, (tx, ty - 2), fl, (255, 160, 60), -1); glow(img, tx, ty - 2, 14, (255, 160, 80), 0.35)
 
 
-def cradle(img, x, yb, t):
-    a = 0.12 * math.sin(t * 2.4)
-    cx = x + int(10 * a * 6)
-    cv2.ellipse(img, (x, yb), (26, 6), 0, 180, 360, (110, 70, 40), 2)                    # salıncak kızağı
-    cv2.rectangle(img, (cx - 20, yb - 22), (cx + 20, yb - 8), (150, 100, 56), -1)
-    cv2.line(img, (cx - 20, yb - 22), (cx + 20, yb - 22), (190, 140, 80), 1)
-    for k in range(-16, 20, 6):
-        cv2.line(img, (cx + k, yb - 22), (cx + k, yb - 30), (130, 86, 48), 1)
-    cv2.line(img, (cx - 22, yb - 30), (cx + 22, yb - 30), (150, 100, 56), 2)
-    cv2.ellipse(img, (cx, yb - 24), (12, 5), 0, 0, 360, (230, 214, 190), -1)             # kundak
-    cv2.circle(img, (cx - 10, yb - 25), 4, SKIN, -1)
-    img[yb - 26, cx - 11] = (60, 40, 30)
-    cv2.line(img, (cx - 4, yb - 22), (cx + 10, yb - 22), (200, 60, 70), 1)
+def ist_night(img, t, scroll=0.0):
+    vgrad(img, [(10, 8, 20), (20, 16, 40), (36, 28, 66), (60, 42, 96)], 0, 200)
+    stars(img, t, 90)
+    cv2.circle(img, (140, 40), 10, (230, 236, 250), -1); cv2.circle(img, (144, 37), 9, (20, 16, 40), -1)   # hilal
+    glow(img, 140, 40, 30, (200, 210, 255), 0.25)
+    cv2.ellipse(img, (60, 120), (22, 18), 0, 180, 360, (36, 28, 66), -1)                # uzak cami
+    cv2.rectangle(img, (34, 120), (86, 140), (36, 28, 66), -1)
+    for mx in (30, 90):
+        cv2.rectangle(img, (mx - 2, 70), (mx + 2, 140), (36, 28, 66), -1)
+        cv2.fillPoly(img, [np.array([(mx - 3, 70), (mx, 60), (mx + 3, 70)])], (36, 28, 66))
+    off = int(scroll) % 60
+    for i in range(-1, 5):                                                              # ahşap cumbalı evler
+        x = i * 60 - off
+        cv2.rectangle(img, (x + 2, 130), (x + 56, 200), (110, 70, 50), -1)
+        cv2.rectangle(img, (x + 8, 140), (x + 50, 166), (150, 96, 70), -1)               # cumba
+        cv2.fillPoly(img, [np.array([(x, 132), (x + 29, 116), (x + 58, 132)])], (70, 46, 34))
+        for wx in (x + 14, x + 32):
+            lit_on = (i * 7 + wx) % 3 != 0
+            cv2.rectangle(img, (wx, 146), (wx + 6, 156), (255, 200, 110) if lit_on else (40, 28, 24), -1)
+        cv2.rectangle(img, (x + 22, 178), (x + 32, 200), (40, 28, 24), -1)
+    img[200:] = (60, 64, 76)
+    for x in range(0, CW, 8):
+        img[204 + (x // 8) % 2 * 6, x:x + 5] = (100, 106, 118)                          # arnavut kaldırımı
 
 
-def s_nene(t):
-    img = np.zeros((CH, CW, 3), np.uint8)
-    if t < BRO:
-        snow_night(img, t)
-        tabya(img, t, 'ru')
-        rng = np.random.default_rng(int(t * 8))
-        for _ in range(3):                                                               # namlu ateşi
-            fx, fy = int(rng.uniform(56, 134)), int(rng.uniform(118, 124))
-            cv2.circle(img, (fx, fy), 2, (255, 210, 120), -1); glow(img, fx, fy, 12, (255, 160, 80), 0.4)
-        glow(img, 95, 130, 60, (255, 120, 60), 0.2)
-        houses(img, 226, t)
-        snowfall(img, t)
-        blink_in(img, t, NENE, CREAM, 0.4)
-        return img
-    if t < CRADLE:
-        room_candle(img, t)
-        cv2.rectangle(img, (40, 190), (130, 200), (200, 190, 170), -1)                  # döşek
-        cv2.rectangle(img, (52, 182), (118, 192), (90, 80, 70), -1)                      # yatan ağabey (kilim örtülü)
-        cv2.circle(img, (46, 186), 5, SKIN, -1); cv2.rectangle(img, (41, 180), (51, 183), WHITE, -1)
-        nene_full(img, 70, 182, t, h=34)
-        return zoom(img, 84, 170, 1.7)
-    if t < VOW:
-        room_candle(img, t)
-        cradle(img, 90, 198, t)
-        nene_full(img, 140, 200, t, h=46)
-        z = 1.6 + 0.2 * ss((t - CRADLE) / 2.6)
-        return zoom(img, 108, 176, z)
-    if t < RUN:
-        vgrad(img, [(14, 14, 30), (40, 40, 70), (90, 70, 90)], 0, CH)
-        cv2.rectangle(img, (40, 40), (140, 230), (40, 50, 90), -1)                       # açık kapı: karlı gece
-        cv2.rectangle(img, (36, 36), (144, 40), (90, 60, 40), -1)
-        cv2.rectangle(img, (36, 36), (40, 230), (90, 60, 40), -1); cv2.rectangle(img, (140, 36), (144, 230), (90, 60, 40), -1)
-        snowfall(img, t, 40, 30)
-        glow(img, 90, 130, 80, (255, 220, 200), 0.18)
-        nene_bust(img, 90, 140, t)
-        blink_in(img, t, VOW, CREAM, 0.5)
-        return np.roll(img, shake(t, VOW, 0.3, 3), 1)
-    dawn = min(1.0, (t - RUN) / 2.0)
-    snow_night(img, t, 0.6 + 0.4 * dawn)
-    if t < N_ST:
-        tabya(img, t, 'ru')
-        u = t - RUN
-        for k in range(9):                                                               # mahalleli: balta, kürek, yaba
-            x = int(-10 + k * 8 + u * 30); y = 214 - int(max(0, x) * 0.7) + (k % 2) * 5
-            figure(img, x, y, 22, [(70, 50, 40), (60, 60, 80), (90, 60, 50)][k % 3], None, arms='none', ph=t * 16 + k)
-            cv2.line(img, (x + 3, y - 14), (x + 6, y - 26), (130, 90, 50), 1)
-        nx = int(26 + u * 30); nene_full(img, nx, 210 - int(nx * 0.7), t, axe=True, run=True, h=34)
-        snowfall(img, t, 40)
-        return np.roll(img, shake(t, RUN, 0.3, 3), 1)
-    tabya(img, t, 'tr')
-    glow(img, 132, 80, 60, GOLD, 0.25)
-    nene_full(img, 74, 122, t, axe=True, h=34)
+def cloaked(img, x, yb, t, lantern=True):
+    sw = int(1.5 * math.sin(t * 8))
+    cv2.fillPoly(img, [np.array([(x - 6, yb - 34), (x + 6, yb - 34), (x + 11 + sw, yb), (x - 11 - sw, yb)])], (44, 40, 60))
+    cv2.fillPoly(img, [np.array([(x + 1, yb - 34), (x + 6, yb - 34), (x + 11 + sw, yb), (x + 2, yb)])], (20, 16, 40))
+    cv2.ellipse(img, (x, yb - 38), (7, 8), 0, 0, 360, (44, 40, 60), -1)                 # kukuleta
+    cv2.ellipse(img, (x + 2, yb - 37), (4, 5), 0, 0, 360, (20, 16, 40), -1)
+    img[yb - 37, x + 3] = (255, 230, 170)                                                # gölgede parlayan göz
+    if lantern:
+        lx, ly = x + 12, yb - 20 + int(math.sin(t * 6))
+        cv2.line(img, (x + 6, yb - 26), (lx, ly - 4), (44, 40, 60), 2)
+        cv2.rectangle(img, (lx - 2, ly - 3), (lx + 2, ly + 3), (255, 200, 110), -1)
+        glow(img, lx, ly, 30, (255, 190, 100), 0.4)
+
+
+def murad_bust(img, x, y, t):
+    """Yakın plan IV. Murad (saygılı, sert ve kararlı bakış): uzun padişah kavuğu + sorguç, siyah sakal, kırmızı kürklü kaftan."""
+    cv2.ellipse(img, (x, y + 52), (60, 24), 0, 180, 360, KZ, -1); cv2.rectangle(img, (x - 60, y + 52), (x + 60, CH), KZ, -1)
+    cv2.ellipse(img, (x + 22, y + 56), (40, 22), 0, 180, 360, KZD, -1); cv2.rectangle(img, (x + 14, y + 54), (x + 60, CH), KZD, -1)
+    for yy in range(y + 64, CH, 10):                                                    # altın işleme
+        for xx in range(x - 52, x - 16, 9):
+            cv2.circle(img, (xx + (yy // 10) % 2 * 4, yy), 1, GOLD, -1)
+    cv2.fillPoly(img, [np.array([(x - 12, y + 32), (x + 12, y + 32), (x + 6, CH), (x - 6, CH)])], TW)
+    for sx in (-1, 1):                                                                  # kürk yaka
+        cv2.fillPoly(img, [np.array([(x + sx * 12, y + 32), (x + sx * 24, y + 36), (x + sx * 16, CH), (x + sx * 6, CH)])], FUR)
+        for k in range(0, 80, 4):
+            img[min(CH - 1, y + 36 + k), x + sx * (20 - k // 10)] = FURD
+    cv2.rectangle(img, (x - 9, y + 16), (x + 9, y + 34), SK3, -1); cv2.rectangle(img, (x + 3, y + 16), (x + 9, y + 34), SK4, -1)
+    cv2.ellipse(img, (x, y + 2), (18, 24), 0, 0, 360, SK2, -1)
+    cv2.ellipse(img, (x + 8, y + 4), (11, 21), 0, -70, 90, SK3, -1)
+    cv2.ellipse(img, (x - 9, y - 2), (5, 7), 0, 0, 360, SK1, -1)
+    cv2.ellipse(img, (x - 19, y + 3), (3, 6), 0, 0, 360, SK3, -1); cv2.ellipse(img, (x + 19, y + 3), (3, 6), 0, 0, 360, SK4, -1)
+    cv2.rectangle(img, (x - 16, y - 14), (x + 16, y - 11), SK3, -1)
+    cv2.fillPoly(img, [np.array([(x - 15, y - 6), (x - 4, y - 2), (x - 4, y), (x - 15, y - 4)])], BLK)    # çatık, sert kaşlar
+    cv2.fillPoly(img, [np.array([(x + 4, y - 2), (x + 15, y - 6), (x + 15, y - 4), (x + 4, y)])], BLK)
+    for sx in (-1, 1):
+        ex = x + sx * 9
+        cv2.ellipse(img, (ex, y + 3), (5, 2), 0, 0, 360, TW, -1)
+        cv2.circle(img, (ex, y + 3), 2, (40, 28, 24), -1); img[y + 2, ex - 1] = TW
+        cv2.line(img, (ex - 5, y + 1), (ex + 5, y + 1), BLK, 1)
+    cv2.line(img, (x + 1, y + 2), (x + 3, y + 12), SK4, 1); cv2.line(img, (x - 1, y + 2), (x - 1, y + 10), SK1, 1)
+    img[y + 13, x - 2] = SK4; img[y + 13, x + 3] = SK4
+    beard = np.array([(x - 18, y + 4), (x - 15, y + 20), (x - 8, y + 32), (x, y + 36), (x + 8, y + 32), (x + 15, y + 20), (x + 18, y + 4),
+                      (x + 12, y + 12), (x + 5, y + 19), (x - 5, y + 19), (x - 12, y + 12)])
+    cv2.fillPoly(img, [beard], BLK)
     for k in range(6):
-        figure(img, 112 + k * 6 - (k % 2) * 60, 122, 18, (70, 50, 40), None, arms='none')
-    snowfall(img, t, 30)
-    img = zoom(img, 92, 140, 1.3)
+        cv2.line(img, (x - 13 + k * 3, y + 12 + abs(k - 2)), (x - 12 + k * 3, y + 26 + k), (70, 46, 34), 1)
+    cv2.ellipse(img, (x, y + 15), (9, 3), 0, 180, 360, BLK, -1)
+    cv2.line(img, (x - 9, y + 15), (x - 12, y + 12), BLK, 2); cv2.line(img, (x + 9, y + 15), (x + 12, y + 12), BLK, 2)   # kalkık bıyık uçları
+    cv2.line(img, (x - 4, y + 18), (x + 4, y + 18), (150, 70, 60), 1)
+    # uzun padişah kavuğu
+    cv2.ellipse(img, (x, y - 34), (24, 30), 0, 0, 360, TM, -1)
+    cv2.ellipse(img, (x - 6, y - 38), (15, 24), 0, 0, 360, TW, -1)
+    cv2.ellipse(img, (x + 9, y - 28), (14, 20), 0, -60, 90, TS, -1)
+    for j in range(6):
+        yy = y - 12 - j * 8
+        cv2.line(img, (x - 22 + j, yy), (x + 22 - j, yy - 5), TS, 1)
+    cv2.ellipse(img, (x, y - 34), (24, 30), 0, 0, 360, (150, 140, 128), 1)
+    cv2.ellipse(img, (x, y - 10), (25, 5), 0, 0, 180, TS, -1)
+    cv2.ellipse(img, (x - 2, y - 36), (5, 7), 0, 0, 360, GOLD, -1)                      # altın sorguç
+    cv2.circle(img, (x - 2, y - 36), 2, (30, 120, 70), -1); img[y - 38, x - 3] = TW
+    for k in range(7):                                                                  # siyah balıkçıl tüyü
+        cv2.line(img, (x - 1 + k, y - 42 - k * 4), (x + 2 + k, y - 46 - k * 4), BLK, 2)
+    img[y - 70, x + 7] = TW
+
+
+def smoker(img, x, yb, t, drop=0.0):
+    cv2.rectangle(img, (x - 14, yb - 8), (x + 16, yb), (110, 70, 50), -1)               # minder
+    figure(img, x, yb - 6, 26, (120, 130, 70), None, arms='none', legs=(80, 88, 50))
+    cv2.ellipse(img, (x, yb - 30), (5, 3), 0, 180, 360, (150, 26, 30), -1)              # fes benzeri başlık
+    if drop <= 0:
+        cv2.line(img, (x + 3, yb - 26), (x + 20, yb - 18), (110, 70, 50), 1)             # uzun çubuk
+        cv2.rectangle(img, (x + 19, yb - 20), (x + 22, yb - 17), (150, 96, 70), -1)
+        for k in range(4):
+            sy = int(yb - 26 - ((t * 14 + k * 5) % 22)); sx = x + 21 + int(math.sin(t * 2 + k) * 3)
+            cv2.circle(img, (sx, sy), 1 + k % 2, (176, 166, 150), -1)
+    else:
+        py = int(yb - 18 + drop * 18)
+        cv2.line(img, (x + 6, py - 6), (x + 20, py), (110, 70, 50), 1)
+        img[yb - 32 - int(3 * min(1, drop * 3)), x - 1:x + 2] = (255, 236, 190)          # irkilme
+
+
+def tavern_bg(img, t):
+    vgrad(img, [(30, 18, 20), (70, 40, 34), (110, 70, 50)], 0, 200)
+    for x in range(0, CW, 16):
+        cv2.line(img, (x, 0), (x, 200), (60, 36, 30), 1)
+    for (lx, ly) in ((30, 50), (150, 50)):
+        cv2.line(img, (lx, 0), (lx, ly - 6), (40, 28, 24), 1)
+        cv2.rectangle(img, (lx - 3, ly - 6), (lx + 3, ly + 2), (255, 200, 110), -1); glow(img, lx, ly, 30, (255, 180, 100), 0.35)
+    img[200:] = (70, 46, 34)
+    for k in range(10):                                                                 # havada tütün dumanı
+        sx = int((k * 37 + t * 6) % CW); sy = int(60 + (k * 23) % 100)
+        cv2.circle(img, (sx, sy), 4 + k % 3, (150, 140, 128), -1) if k % 3 == 0 else None
+
+
+def s_murad(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < BRO:                                                                         # 11 yaşında tahtta
+        palace_bg(img, t)
+        throne(img, 90, 200)
+        child_sultan(img, 90, 176)
+        for (vx, b) in ((34, 0), (146, 0), (56, 0), (124, 0)):
+            vizier(img, vx, 214, 40 if vx in (34, 146) else 36)
+        glow(img, 90, 150, 50, GOLD, 0.2)
+        img = zoom(img, 90, 172, 1.45)
+        blink_in(img, t, NENE, CREAM, 0.35)
+        return img
+    if t < CRADLE:                                                                      # zorbalar sarayı basıyor
+        vgrad(img, [(20, 10, 16), (60, 20, 26), (110, 40, 36)], 0, 200)
+        cv2.rectangle(img, (40, 60), (140, 200), (150, 140, 128), -1)                    # saray kapısı (Bab-üs Selam)
+        cv2.rectangle(img, (40, 60), (140, 66), TW, -1)
+        for x in (40, 140):
+            cv2.rectangle(img, (x - 10, 40), (x + 10, 200), TM, -1)
+            cv2.fillPoly(img, [np.array([(x - 12, 40), (x, 18), (x + 12, 40)])], (30, 78, 118))
+        cv2.ellipse(img, (90, 200), (26, 50), 0, 180, 360, (20, 16, 40), -1)
+        glow(img, 90, 180, 70, (255, 140, 60), 0.3)
+        img[200:] = (60, 64, 76)
+        for k in range(14):
+            janissary(img, 8 + k * 12 + (k % 2) * 4, 220 + (k % 3) * 5, t, k, torch=(k % 2 == 0), h=32)
+        img = np.roll(img, shake(t, BRO, 0.4, 4), 1)
+        blink_in(img, t, BRO, (255, 160, 80), 0.4)
+        return img
+    if t < VOW:                                                                         # gece kılık değiştirip dolaşıyor
+        u = t - CRADLE
+        ist_night(img, t, u * 14)
+        Lc = np.zeros_like(img); cloaked(Lc, 84, 206, t, lantern=False)                 # ay ışığında kenar çizgisi
+        mc = Lc.sum(-1) > 0; ec = cv2.dilate(mc.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        img[ec & ~mc] = (150, 156, 168); img[mc] = Lc[mc]
+        lx, ly = 96, 186 + int(math.sin(t * 6))
+        cv2.line(img, (90, 180), (lx, ly - 4), (44, 40, 60), 2)
+        cv2.rectangle(img, (lx - 2, ly - 3), (lx + 2, ly + 3), (255, 200, 110), -1); glow(img, lx, ly, 36, (255, 190, 100), 0.45)
+        return zoom(img, 90, 170, 1.2)
+    if t < RUN:                                                                         # "Padişah benim!"
+        tavern_bg(img, t)
+        u = t - VOW
+        rays(img, 104, 120, t, 20, 60, 86, GOLD, 2)
+        murad_bust(img, 104, 144, t)
+        if u < 0.4:                                                                     # pelerin aşağı kayıyor
+            v = u / 0.4
+            off = int(v * 140)
+            cv2.fillPoly(img, [np.array([(40, 40 + off), (168, 40 + off), (178, CH), (30, CH)])], (44, 40, 60))
+            cv2.fillPoly(img, [np.array([(104, 40 + off), (168, 40 + off), (178, CH), (110, CH)])], (20, 16, 40))
+        smoker(img, 28, 226, t, drop=min(1.0, u / 0.5))
+        if u < 0.18:
+            flash(img, (255, 236, 190), 0.55 * (1 - u / 0.18))
+        return np.roll(img, shake(t, VOW, 0.4, 5), 1)
+    u = t - RUN
+    vgrad(img, [(60, 30, 50), (180, 90, 80), (250, 170, 110), (255, 210, 140)], 0, 186)
+    cv2.circle(img, (40, 160), 16, (255, 220, 150), -1); glow(img, 40, 160, 60, (255, 200, 130), 0.35)
+    img[186:] = (190, 140, 90)
+    rng = np.random.default_rng(4)
+    for _ in range(90):
+        img[int(rng.uniform(188, CH)), int(rng.uniform(0, CW))] = (220, 170, 110)
+    if t < N_ST:                                                                        # ordunun en önünde
+        for k in range(16):
+            janissary(img, int(-20 + k * 9 + u * 30) - (k % 2) * 4, 206 + (k % 3) * 6, t, k, h=26)
+        for k in range(3):
+            bx = int(10 + k * 34 + u * 30); cv2.line(img, (bx, 206), (bx, 168), (110, 70, 50), 1)
+            cv2.rectangle(img, (bx, 168), (bx + 12, 176), KZ, -1); cv2.circle(img, (bx + 6, 172), 2, TW, -1)
+        hx = int(118 + u * 30)
+        horse(img, hx, 200, (60, 46, 40), t, 0, 1.0, 1.6)
+        cv2.fillPoly(img, [np.array([(hx - 5, 180), (hx + 5, 180), (hx + 7, 192), (hx - 7, 192)])], KZL)
+        cv2.circle(img, (hx, 176), 4, SK2, -1); cv2.ellipse(img, (hx, 179), (4, 3), 0, 0, 180, BLK, -1)
+        sultan_kavuk(img, hx, 173, 0.6)
+        return np.roll(img, shake(t, RUN, 0.3, 3), 1)
+    for (px, ph) in ((16, 0), (164, 1)):                                                 # Bağdat: hurmalar, kubbe, surlar
+        cv2.line(img, (px, 186), (px + 3, 140), (110, 70, 50), 2)
+        for a in range(6):
+            ang = a / 6 * 6.28 + 0.3 * math.sin(t * 2 + ph)
+            cv2.line(img, (px + 3, 140), (int(px + 3 + math.cos(ang) * 14), int(140 + math.sin(ang) * 6 + 4)), (80, 88, 50), 2)
+    cv2.rectangle(img, (30, 120), (150, 186), (200, 140, 104), -1)
+    cv2.rectangle(img, (100, 120), (150, 186), (150, 96, 70), -1)
+    for x in range(30, 151, 7):
+        cv2.rectangle(img, (x, 114), (x + 4, 120), (200, 140, 104) if x < 100 else (150, 96, 70), -1)
+    for x in (30, 90, 150):
+        cv2.rectangle(img, (x - 8, 100), (x + 8, 186), (220, 164, 124), -1)
+    cv2.ellipse(img, (70, 100), (14, 14), 0, 180, 360, (60, 120, 160), -1)               # turkuaz kubbe
+    cv2.ellipse(img, (66, 96), (5, 6), 0, 180, 360, (120, 180, 210), -1)
+    flagpole(img, 90, 102, t, 1.0)
+    horse(img, 70, 214, (60, 46, 40), t, 0, 0.2, 1.6)
+    cv2.fillPoly(img, [np.array([(65, 194), (75, 194), (77, 206), (63, 206)])], KZL)
+    cv2.line(img, (75, 196), (86, 176), (230, 234, 240), 2)                              # kaldırılmış kılıç
+    cv2.circle(img, (70, 190), 4, SK2, -1); cv2.ellipse(img, (70, 193), (4, 3), 0, 0, 180, BLK, -1)
+    sultan_kavuk(img, 70, 187, 0.6)
+    glow(img, 90, 90, 60, GOLD, 0.25)
     stamp(img, t, N_ST + 0.3, y=58)
-    name_tag(img, "NENE HATUN")
+    name_tag(img, "IV. MURAD")
     return img
 
 
-# ================================================================= 4) WITOLD PILECKI (1940-43)
-def wire_fence(img, x0, x1, base, t, h=60):
-    for x in range(x0, x1, 22):
-        cv2.line(img, (x, base), (x, base - h), (150, 150, 160), 2)
-        cv2.line(img, (x, base - h), (x + 6, base - h - 6), (150, 150, 160), 2)
-    for k in range(6):
-        y = base - 8 - k * 10
-        cv2.line(img, (x0, y), (x1, y), (110, 110, 130), 1)
-        for x in range(x0 + 3, x1, 7):
-            img[y - 1:y + 2, x] = (130, 130, 150)
-    glow(img, x0 + 40, base - 40, 20, (255, 240, 200), 0.1)
+# ================================================================= 4) ADRIAN CARTON DE WIART ("öldürülemeyen asker")
+KH, KHD, KHL = (120, 130, 70), (80, 88, 50), (176, 166, 150)               # haki üniforma
 
 
-def watchtower(img, x, base, t):
-    W = (60, 50, 50)
-    for s in (-1, 1):
-        cv2.line(img, (x + s * 10, base), (x + s * 6, base - 70), W, 2)
-    cv2.line(img, (x - 9, base - 30), (x + 9, base - 50), W, 1); cv2.line(img, (x + 9, base - 30), (x - 9, base - 50), W, 1)
-    cv2.rectangle(img, (x - 12, base - 88), (x + 12, base - 70), W, -1)
-    cv2.fillPoly(img, [np.array([(x - 15, base - 88), (x, base - 98), (x + 15, base - 88)])], (40, 34, 36))
-    a = math.sin(t * 1.2) * 0.9 - 0.4                                                    # tarayan projektör
-    ex, ey = x - 4 + math.cos(math.pi * 0.75 + a) * 200, base - 80 + math.sin(math.pi * 0.75 + a) * 200 * -0.0 + 120
-    m = np.zeros((CH, CW), np.uint8)
-    cv2.fillPoly(m, [np.array([(x - 6, base - 80), (int(ex - 26), int(ey)), (int(ex + 26), int(ey))])], 1)
-    mm = (m > 0) & (BAY < 0.4)
-    img[mm] = (img[mm] * 0.5 + np.array((230, 230, 200)) * 0.5).astype(np.uint8)
-    cv2.circle(img, (x - 6, base - 80), 3, (255, 250, 220), -1); glow(img, x - 6, base - 80, 18, (255, 250, 220), 0.4)
+def carton_bust(img, x, y, t):
+    """Yakın plan: haki general üniforması, kırmızı yaka işaretleri, siper kasketi, bıyık, siyah göz bandı."""
+    cv2.ellipse(img, (x, y + 52), (58, 24), 0, 180, 360, KH, -1); cv2.rectangle(img, (x - 58, y + 52), (x + 58, CH), KH, -1)
+    cv2.ellipse(img, (x + 22, y + 56), (38, 22), 0, 180, 360, KHD, -1); cv2.rectangle(img, (x + 14, y + 54), (x + 58, CH), KHD, -1)
+    cv2.fillPoly(img, [np.array([(x - 14, y + 32), (x + 14, y + 32), (x, y + 62)])], KHL)                       # gömlek
+    cv2.fillPoly(img, [np.array([(x - 3, y + 34), (x + 3, y + 34), (x + 2, y + 66), (x - 2, y + 66)])], KHD)    # kravat
+    for sx in (-1, 1):
+        cv2.rectangle(img, (x + sx * 24 - 5, y + 44), (x + sx * 24 + 5, y + 50), (226, 52, 44), -1)             # kırmızı yaka işareti
+    for k, c in enumerate(((226, 52, 44), (30, 78, 118), GOLD, (226, 52, 44))):                                # madalya şeritleri
+        cv2.rectangle(img, (x - 44 + k * 6, y + 66), (x - 40 + k * 6, y + 70), c, -1)
+    cv2.circle(img, (x - 38, y + 76), 3, (150, 96, 70), -1)                                                     # Viktorya Haçı
+    cv2.rectangle(img, (x - 9, y + 16), (x + 9, y + 34), SK3, -1)
+    cv2.ellipse(img, (x, y + 2), (17, 23), 0, 0, 360, SK2, -1)
+    cv2.ellipse(img, (x + 7, y + 4), (10, 20), 0, -70, 90, SK3, -1)
+    cv2.ellipse(img, (x - 18, y + 3), (3, 6), 0, 0, 360, SK3, -1)
+    cv2.ellipse(img, (x + 18, y + 4), (3, 5), 0, 0, 360, SK4, -1)                       # yarım kulak
+    cv2.line(img, (x - 14, y - 4), (x - 4, y - 3), (110, 70, 50), 2); cv2.line(img, (x + 4, y - 3), (x + 14, y - 4), (110, 70, 50), 2)
+    cv2.ellipse(img, (x - 8, y + 2), (4, 2), 0, 0, 360, TW, -1); cv2.circle(img, (x - 8, y + 2), 1, (30, 78, 118), -1)
+    cv2.ellipse(img, (x + 8, y + 2), (6, 5), 0, 0, 360, BLK, -1)                         # siyah göz bandı
+    cv2.line(img, (x - 17, y - 6), (x + 17, y + 6), BLK, 1)
+    cv2.line(img, (x + 1, y + 2), (x + 2, y + 11), SK4, 1)
+    cv2.fillPoly(img, [np.array([(x - 10, y + 14), (x - 2, y + 12), (x + 2, y + 12), (x + 10, y + 14), (x + 6, y + 16), (x - 6, y + 16)])], (110, 70, 50))   # bıyık
+    cv2.line(img, (x - 4, y + 19), (x + 4, y + 19), (150, 70, 60), 1)
+    cv2.ellipse(img, (x, y - 14), (22, 9), 0, 0, 360, KH, -1)                            # siper kasket
+    cv2.rectangle(img, (x - 18, y - 22), (x + 18, y - 12), KH, -1)
+    cv2.rectangle(img, (x - 18, y - 14), (x + 18, y - 11), (226, 52, 44), -1)            # kırmızı general bandı
+    cv2.ellipse(img, (x, y - 10), (20, 4), 0, 0, 180, (40, 28, 24), -1)                  # siper
+    cv2.circle(img, (x, y - 18), 2, GOLD, -1)
 
 
-def cold_night(img, t):
-    vgrad(img, [(6, 8, 16), (16, 22, 36), (30, 40, 56)], 0, 200)
-    stars(img, t, 70)
-    img[200:] = (40, 46, 60)
-
-
-def pilecki(img, x, yb, t, h=44, arms='none', walk=False, coat=(80, 84, 90)):
-    k = h / 44
-    figure(img, x, yb, h, coat, None, arms=arms, ph=(t * 10 if walk else 0), legs=(50, 50, 60))
-    hy = int(yb - h + 5 * k)
-    cv2.rectangle(img, (x - int(7 * k), hy - int(5 * k)), (x + int(7 * k), hy - int(4 * k)), (40, 40, 46), -1)    # şapka
-    cv2.rectangle(img, (x - int(4 * k), hy - int(9 * k)), (x + int(4 * k), hy - int(5 * k)), (40, 40, 46), -1)
-    img[hy, x - int(2 * k)] = (20, 16, 30); img[hy, x + int(2 * k)] = (20, 16, 30)
-
-
-def soldier_grey(img, x, yb, t, h=36):
-    figure(img, x, yb, h, (100, 104, 96), None, arms='none', legs=(70, 72, 66))
-    k = h / 40; hy = int(yb - h + 5 * k)
-    cv2.ellipse(img, (x, hy - int(1 * k)), (int(6 * k), int(5 * k)), 0, 180, 360, (70, 74, 70), -1)
-    cv2.line(img, (x - int(7 * k), hy + int(10 * k)), (x - int(10 * k), hy - int(8 * k)), (60, 50, 40), 1)
-
-
-def s_pilecki(t):
+def s_carton(t):
     img = np.zeros((CH, CW, 3), np.uint8)
-    if t < CAUGHT:
-        cold_night(img, t)
-        cv2.rectangle(img, (0, 150), (CW, 200), (24, 28, 40), -1)
-        for x in range(0, CW, 30):                                                       # barakalar
-            cv2.rectangle(img, (x + 4, 160), (x + 24, 196), (36, 36, 46), -1)
-            cv2.fillPoly(img, [np.array([(x + 2, 160), (x + 14, 152), (x + 26, 160)])], (28, 28, 38))
-        watchtower(img, 150, 200, t)
-        wire_fence(img, 0, CW, 214, t, 56)
-        snowfall(img, t, 30, 4)
-        blink_in(img, t, PIL, (200, 210, 240), 0.3)
-        return img
-    if t < INSIDE:
-        vgrad(img, [(70, 80, 100), (130, 130, 140), (190, 170, 150)], 0, 200)
-        for (x, w, h) in ((0, 40, 110), (44, 34, 90), (82, 46, 120), (132, 48, 100)):    # Varşova sokağı
-            cv2.rectangle(img, (x, 200 - h), (x + w, 200), (110, 100, 100), -1)
-            for wy in range(200 - h + 8, 190, 14):
-                for wx in range(x + 5, x + w - 5, 10):
-                    cv2.rectangle(img, (wx, wy), (wx + 4, wy + 6), (60, 60, 76), -1)
-        img[200:] = (90, 86, 86)
-        cv2.rectangle(img, (128, 176), (CW, 204), (70, 74, 64), -1)                      # kamyon
-        cv2.circle(img, (140, 206), 5, (30, 30, 30), -1); cv2.circle(img, (168, 206), 5, (30, 30, 30), -1)
-        for gx in (118, 132, 150):
-            soldier_grey(img, gx, 214, t)
+    if t < CAUGHT:                                                                      # vuruldu, gözünü kaybetti
+        vgrad(img, [(90, 120, 190), (180, 170, 160), (240, 200, 150)], 0, CH)
+        cv2.fillPoly(img, [np.array([(0, 230), (60, 200), (120, 214), (CW, 196), (CW, CH), (0, CH)])], (200, 140, 104))
+        u = t - PIL
+        glow(img, 90, 130, 80, (255, 236, 190), 0.2)
+        carton_bust(img, 90, 140, t)
+        if u < 0.2:
+            flash(img, (255, 236, 190), 0.7 * (1 - u / 0.2))
+        return np.roll(img, shake(t, PIL, 0.4, 6), 1)
+    if t < INSIDE:                                                                      # sahra hastanesi
         u = t - CAUGHT
-        for k in range(5):                                                               # kaçışan insanlar
-            figure(img, int(60 - k * 12 - u * 40), 216 + (k % 2) * 4, 26, [(90, 60, 50), (60, 70, 90)][k % 2], None, arms='none', ph=t * 16 + k)
-        px = int(58 + min(1.0, u / 1.8) * 34)
-        pilecki(img, px, 216, t, 46, arms='none', walk=u < 1.8)
-        glow(img, px, 190, 18, (255, 240, 200), 0.12)
-        blink_in(img, t, CAUGHT, CREAM, 0.4)
-        return np.roll(img, shake(t, CAUGHT, 0.3, 3), 1)
-    if t < ESCAPE:
-        vgrad(img, [(10, 10, 16), (24, 22, 30), (36, 32, 40)], 0, CH)
-        for x in (6, 136):                                                               # ranzalar
-            for k in range(3):
-                cv2.rectangle(img, (x, 80 + k * 40), (x + 40, 84 + k * 40), (80, 60, 44), -1)
-            cv2.line(img, (x, 70), (x, 210), (80, 60, 44), 2); cv2.line(img, (x + 40, 70), (x + 40, 210), (80, 60, 44), 2)
-        img[210:] = (30, 26, 26)
-        cv2.rectangle(img, (64, 186), (120, 190), (100, 74, 50), -1)                     # masa
-        cv2.rectangle(img, (110, 174), (112, 186), WHITE, -1)
-        cv2.circle(img, (111, 172), 2 + int(math.sin(t * 15)), (255, 200, 100), -1); glow(img, 111, 172, 40, (255, 180, 100), 0.35)
-        pilecki(img, 84, 210, t, 42, coat=(110, 110, 120))
-        cv2.rectangle(img, (90, 182), (102, 186), (236, 230, 210), -1)                   # küçük not
-        cv2.line(img, (92, 184), (92 + int((t * 8) % 8), 184), (40, 40, 60), 1)
-        cv2.rectangle(img, (70, 196), (100, 208), (50, 44, 40), -1)                      # tahta altında gizli telsiz
-        for k in range(3):
-            c = (255, 140, 60) if (int(t * 6) + k) % 2 else (120, 60, 30)
-            cv2.circle(img, (76 + k * 8, 202), 2, c, -1)
-        glow(img, 84, 202, 16, (255, 140, 60), 0.25)
-        return img
-    cold_night(img, t)
-    cv2.circle(img, (140, 50), 10, (230, 236, 250), -1); glow(img, 140, 50, 40, (200, 220, 255), 0.3)
-    wire_fence(img, 0, 50, 206, t, 50)
-    for x in range(110, CW, 12):                                                         # orman
-        cv2.fillPoly(img, [np.array([(x - 8, 210), (x, 150 + (x % 3) * 8), (x + 8, 210)])], (20, 40, 36))
-    u = t - ESCAPE
-    for k, (dx, dy) in enumerate(((0, 0), (-12, 4), (-22, -2))):
-        x = int(50 + dx + u * 26); y = 214 + dy
-        pilecki(img, x, y, t, 34 if k == 0 else 30, walk=True, coat=(90, 96, 104))
-    rng = np.random.default_rng(int(t * 6))
-    for _ in range(5):                                                                   # uçuşan rapor sayfaları
-        px, py = int(rng.uniform(20, 160)), int(rng.uniform(60, 180))
-        cv2.rectangle(img, (px, py), (px + 4, py + 5), (236, 230, 210), -1)
-    img = np.roll(img, shake(t, ESCAPE, 0.3, 3), 1)
+        vgrad(img, [(150, 140, 100), (200, 180, 140), (226, 206, 170)], 0, 200)
+        cv2.fillPoly(img, [np.array([(0, 0), (90, 30), (CW, 0)])], (176, 166, 150))
+        img[200:] = (110, 90, 70)
+        cv2.rectangle(img, (110, 190), (176, 196), (100, 106, 118), -1)                  # sedye
+        jump = int(6 * math.sin(min(1.0, max(0.0, (u - 0.9) / 0.3)) * math.pi)) if u > 0.9 else 0
+        figure(img, 46, 214 - jump, 44, (246, 242, 232), None, arms='none', legs=(100, 106, 118))   # doktor
+        img[176 - jump, 44] = BLK; img[176 - jump, 48] = BLK
+        cv2.line(img, (40, 170 - jump), (52, 170 - jump), (210, 214, 222), 1)           # doktor alın aynası bandı
+        figure(img, 120, 214, 46, KH, None, arms='none', legs=KHD)                       # Carton
+        cv2.rectangle(img, (115, 168), (125, 172), KH, -1); cv2.rectangle(img, (115, 171), (125, 172), (226, 52, 44), -1)
+        img[176, 122] = BLK; img[176, 121] = BLK
+        cv2.line(img, (114, 186), (104, 170), KH, 3)                                     # kaldırılmış sargılı el
+        cv2.circle(img, (103, 168), 3, TW, -1)
+        if u > 0.9:
+            press_text(img, "!", 46, 150 - jump, 16, (226, 52, 44))
+            v = u - 0.9
+            if v < 0.15:
+                flash(img, (255, 236, 190), 0.6 * (1 - v / 0.15))
+            img = np.roll(img, shake(t, CAUGHT + 0.9, 0.4, 5), 1)
+        return zoom(img, 84, 190, 1.75)
+    if t < ESCAPE:                                                                      # uçak denize düştü, yüzüyor
+        u = t - INSIDE
+        vgrad(img, [(10, 8, 20), (20, 16, 40), (36, 28, 66)], 0, 150)
+        stars(img, t, 100)
+        cv2.circle(img, (40, 40), 9, (230, 236, 250), -1); glow(img, 40, 40, 34, (200, 210, 255), 0.3)
+        A.sea(img, 150, t)
+        sink = min(1.0, u / 2.0)
+        py = int(150 + sink * 26)
+        cv2.fillPoly(img, [np.array([(30, py), (60, py - 30), (70, py - 30), (52, py)])], (100, 106, 118))   # batan uçağın kuyruğu
+        cv2.line(img, (60, py - 30), (70, py - 30), (150, 156, 168), 1)
+        cv2.circle(img, (46, py - 6), 4 + int(math.sin(t * 20)), (255, 160, 60), -1); glow(img, 46, py - 6, 26, (255, 140, 60), 0.4)
+        cv2.fillPoly(img, [np.array([(140, 150), (CW, 140), (CW, 170), (150, 162)])], (200, 170, 120))         # kıyı
+        sx = int(70 + u * 26); sy = 162 + int(math.sin(t * 6) * 1.5)
+        cv2.circle(img, (sx, sy), 4, SK2, -1); img[sy - 1, sx + 1:sx + 3] = BLK                                 # yüzen kafa + bant
+        for k in (-1, 1):
+            cv2.line(img, (sx + k * 4, sy + 2), (sx + k * 9, sy + int(2 * math.sin(t * 8 + k))), SK3, 2)
+        return zoom(img, 100, 158, 1.4)
+    u = t - ESCAPE                                                                      # 62 yaşında esir kampından kaçış
+    vgrad(img, [(10, 8, 20), (20, 16, 40), (36, 28, 66), (60, 42, 96)], 0, 200)
+    stars(img, t, 90)
+    cv2.circle(img, (150, 36), 10, (230, 236, 250), -1); glow(img, 150, 36, 36, (200, 210, 255), 0.3)
+    cv2.fillPoly(img, [np.array([(0, 200), (40, 150), (140, 150), (CW, 190), (CW, 200)])], (36, 50, 40))
+    cv2.rectangle(img, (40, 96), (130, 152), (100, 106, 118), -1)                        # İtalyan şatosu
+    cv2.rectangle(img, (100, 70), (124, 152), (100, 106, 118), -1)
+    cv2.rectangle(img, (112, 70), (124, 152), (60, 64, 76), -1)
+    for x in range(40, 131, 6):
+        cv2.rectangle(img, (x, 91), (x + 3, 96), (100, 106, 118), -1)
+    cv2.rectangle(img, (106, 82), (110, 88), (255, 200, 110), -1)
+    img[200:] = (24, 30, 26)
+    cv2.ellipse(img, (40, 204), (10, 5), 0, 0, 360, (12, 10, 16), -1)                    # tünel ağzı
+    x = int(44 + u * 34); yb = 214
+    figure(img, x, yb, 38, (110, 70, 50), None, arms='none', ph=t * 14, legs=(70, 46, 34))   # köylü kılığında
+    cv2.ellipse(img, (x, yb - 35), (6, 3), 0, 180, 360, (70, 46, 34), -1)
+    img[yb - 33, x + 1:x + 3] = BLK
     stamp(img, t, ESCAPE + 0.3)
-    name_tag(img, "WITOLD PILECKI")
+    name_tag(img, "CARTON DE WIART")
     return img
 
 
@@ -972,7 +1064,7 @@ _THUMBS = {}
 def _thumbs():
     if not _THUMBS:
         spec = [(s_kerak, 9.4, (20, 88, 160, 263)), (s_baldwin, 16.4, (20, 60, 160, 235)),
-                (s_nene, 26.0, (20, 60, 160, 235)), (s_pilecki, 35.5, (40, 120, 140, 245))]
+                (s_murad, 26.0, (34, 50, 174, 225)), (s_carton, 31.5, (20, 80, 160, 255))]
         for k, (fn, tt, (x0, y0, x1, y1)) in enumerate(spec):
             _THUMBS[k] = cv2.resize(fn(tt)[y0:y1, x0:x1], (64, 80), interpolation=cv2.INTER_AREA)
     return _THUMBS
@@ -1006,9 +1098,9 @@ def frame_at(t):
     elif t < NENE:
         img = s_baldwin(t)
     elif t < PIL:
-        img = s_nene(t)
+        img = s_murad(t)
     elif t < END:
-        img = s_pilecki(t)
+        img = s_carton(t)
     else:
         img = s_end(t)
     img = pal8(img)
