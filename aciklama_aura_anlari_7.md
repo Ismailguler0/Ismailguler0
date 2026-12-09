@@ -1,80 +1,81 @@
-# EŞİK – Tarihin En Aura Anları #7 (8-bit, seslendirmesiz)
+# EŞİK – Tarihin En Aura Anları #7 (YENİ, 8-bit, seslendirmesiz)
 
-**Kapak:** `kapak_aura_anlari_7.jpg`: "BOMBA PATLADI... / KILI KIPIRDAMADI!" (B1'deki "VURULDU... AMA DURMADI!" gibi sonuçlu ters köşe) + Abdülhamid yakın plan, arkasında patlama + "+1000 AURA". Paylaşırken **"Kapak düzenle"**den bu kapağı seç.
-**Şarkı:** Aura Farming'i Instagram'dan **1:14**'ten ekle. Başka şarkı KOYMA (B6'da başka şarkı vardı, kesmeler oturmadı).
+> Eski B7 (Abdülhamid / Sezar / Leonidas / Bayezid) müziksiz yayınlanıp silindi. Instagram'ın yeniden yüklemeyi kopya sayma riski yüzünden B7 bambaşka dört karakterle yeniden yapıldı. Eski B7 ve v2 dosyalarını YÜKLEME.
+
+**Kapak:** `kapak_aura_anlari_7_yeni.jpg`: "TÜFEKLER DOĞRULDU... / PALTOSUNU AÇTI!" (B1'deki "VURULDU... AMA DURMADI!" gibi sonuçlu ters köşe) + paltosu açık Napolyon, önünde tüfekler + "+1000 AURA". Paylaşırken **"Kapak düzenle"**den bunu seç.
+**Şarkı:** Aura Farming, **1:14**'ten. **Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle** (düzenleme ekranında müzik simgesi).
 
 | | Dosya |
 |---|---|
-| Instagram / YouTube | `esik_aura_anlari_7_muziksiz.mp4` |
-| TikTok (yazılar daha yukarıda) | `esik_aura_anlari_7_tiktok_muziksiz.mp4` |
-| Müzikli (yalnız sende, repoda yok) | `esik_aura_anlari_7_muzikli.mp4` |
+| Instagram / YouTube | `esik_aura_anlari_7_yeni_muziksiz.mp4` |
+| TikTok (yazılar daha yukarıda) | `esik_aura_anlari_7_yeni_tiktok_muziksiz.mp4` |
+| Müzikli (yalnız sende, repoda yok) | `esik_aura_anlari_7_yeni_muzikli.mp4` |
 
-## B6'dan çıkan dersler, bu bölümde ne yaptık (B1 formülü)
-- B6'nın ilk karesi manzaraydı, 2. saniyede izleyicinin ~%60'ı gitti → B7'nin ilk karesi ekranın büyük kısmını kaplayan **padişah yüzü**, 1. saniyede yanında **bomba patlıyor** (B1: "göğsünden VURULUYOR!").
-- Ters köşe bir eylem: "kılını bile kıpırdatmıyor" → "affediyor... ve kendi AJANI yapıyor!".
-- **Tek duygu:** dördü de "ölüm/imkânsız tehdit karşısında dimdik durmak" (bomba, korsan, dev ordu, övünen Haçlı ordusu).
-- **Tanınan isimler:** Abdülhamid, Sezar, Leonidas (300 filmi), Yıldırım Bayezid. İkisi Türk.
-- **Merdiven küçükten büyüğe:** her hikâyede en büyük vuruş sonda.
-- **Zıtlık kalıbı:** Haçlılar "Gök düşse mızraklarımızla tutarız!" diye övünüyor... şimşek gibi biri geliyor.
-- **Final en büyük Türk gurur anı:** "YILDIRIM BAYEZİD!".
-- Paylaşım çağrısı yok (senin kararın), takip için somut sebep: "Bölüm 8: gümüş kollu Türk".
+## B1 formülü kontrolü
+- **İlk kare:** ekranın büyük kısmı Napolyon'un yüzü, sade dağ arka planı; 1. saniyede tüfekler ona doğrultuluyor (B1: "göğsünden VURULUYOR!").
+- **Tek duygu:** dördü de "en güçlüye / ölüme karşı dimdik durmak" (tüfekler, dünya hâkimi, dev ordu, kaybeden taraf).
+- **Merdiven küçükten büyüğe:** her hikâyede en büyük vuruş sonda (askerler ona katılıyor / İskender'in itirafı / Cebelitarık / OSMANLI).
+- **Zıtlık kalıbı:** herkes İskender'e eğilir, Diogenes başını kaldırmaz; herkes kazananı seçer, Ertuğrul kaybedeni.
+- **Tanınan isimler:** Napolyon, İskender ("Gölge etme, başka ihsan istemem"), Tarık bin Ziyad (Cebelitarık), Ertuğrul Gazi (Diriliş). İki Türk/İslam kahramanı.
+- **Final en büyük Türk gurur anı:** "O topraklarda bir devlet doğdu: OSMANLI!"
+- Paylaşım çağrısı yok; takip sebebi: "Bölüm 8: gümüş kollu Türk".
+- Bütün yan karakterler (askerler, subay, İskender, Vizigotlar) yakın plan büst.
 
 ## Kanca kontrolü
-- **Kapak:** "BOMBA PATLADI... KILI KIPIRDAMADI!" + tanınan yüz + "+1000 AURA".
-- **0 sn:** padişah yakın plan, cami önünde: "1905. Padişah camiden çıkıyor..."
-- **1 sn:** patlama, sarsıntı, ateş topu: "...yanında BOMBA PATLIYOR!"
-- **4 sn (drop):** duman içinde dimdik: "26 kişi ölüyor... Padişah kılını bile kıpırdatmıyor"
-- **6,2 → 8,4 sn:** suikastçı yakalanıyor → "Affediyor... ve kendi AJANI yapıyor!" + AURA +1000 (merdivenin tepesi).
-- **10,5 sn:** yeni hikâye hemen: korsanlar Sezar'ı kaçırıyor.
-- **15 sn:** "Ben 50 ederim!" (gülüyor).
-- **16 sn (ikinci kanca):** flaş + sarsıntı: "Çıkınca hepinizi yakalayacağım!" → 17 sn "Çıktı... ve hepsini yakaladı!"
-- **25 sn:** "Cevabı: GEL DE AL!" (flaş, ışınlar).
-- **30 sn:** Haçlı şövalyeleri ve kırmızı haçlı sancaklar: "1396. Dev Haçlı ordusu geliyor".
-- **32 sn:** gülen şövalye mızrağını göğe kaldırıyor: "Gök düşse mızraklarımızla tutarız!"
-- **34,5 sn:** fırtına, şimşek, karanlıkta bir siluet: "Ama biri şimşek gibi geliyor..."
-- **35,6 sn:** flaş, iki şimşek, altın ışınlar: "YILDIRIM BAYEZİD!" + AURA +1000 → 36,7 sn kılıcı havada, arkasında akıncılar, Haçlı sancakları düşüyor.
-- **Son kart (3 sn):** 4 kart, Bayezid vurgulu + "Bence en AURA 4... ama sence?" + "Bölüm 8: gümüş kollu Türk".
+- **Kapak:** "TÜFEKLER DOĞRULDU... PALTOSUNU AÇTI!" + "+1000 AURA".
+- **0 sn:** büyük Napolyon yüzü: "1815. Sürgünden kaçan imparator..."
+- **1 sn:** flaş + sarsıntı, tüfek namluları ona dönüyor: "...karşısında TÜFEKLER!"
+- **4 sn (drop):** kırmızı ekran, kılıcını kaldırmış subay: "Subay bağırıyor: ATEŞ!"
+- **6,2 sn:** paltosunu açıyor: "Vuracak varsa, işte buradayım!"
+- **8,4 sn (merdivenin tepesi):** askerler tüfeklerini havaya kaldırıp ona katılıyor + AURA +1000.
+- **10,5 sn:** yeni hikâye hemen: "Dünyanın en güçlü adamı: İskender".
+- **16 sn (ikinci kanca):** flaş + sarsıntı, güneşin önünde İskender'in karanlık silueti, Diogenes parmağıyla gösteriyor: "Gölge etme, güneşimi kesiyorsun!"
+- **17 sn:** "İskender: Ben olmasam o olurdum!" + AURA +1000.
+- **25 sn:** flaş, gemiler alev alev: "Anlatılır ki gemileri YAKIYOR!"
+- **28,5 sn:** "O dağın adı bugün: CEBELİTARIK!" + AURA +1000.
+- **34,5 sn:** kırmızı ekran, kılıç çekiliyor: "Herkes kazananı seçer... o kaybedeni!"
+- **36,7 sn:** bayrak yükseliyor: "O topraklarda bir devlet doğdu: OSMANLI!" + AURA +1000.
+- **Son kart (3 sn):** 4 kart, Ertuğrul vurgulu + "Bence en AURA 4... ama sence?" + "Bölüm 8: gümüş kollu Türk".
 
 ## Sahneler
 | Saniye | Olay | Not |
 |---|---|---|
-| 0–10,5 | II. Abdülhamid, Yıldız suikastı | [GERÇEK OLAY] 21 Temmuz 1905, Cuma selamlığı. Ermeni Devrimci Federasyonu'nun hazırladığı saatli bomba, padişahın arabasının yanında patladı; 26 kişi öldü, çok sayıda kişi yaralandı. Padişah Şeyhülislam'la konuştuğu için birkaç dakika geç çıktı ve kurtuldu. Kaynaklar onun soğukkanlı kaldığını, arabasına binip saraya döndüğünü yazar. Belçikalı anarşist Edward Joris yakalandı, idama mahkûm edildi, sonra affedildi. **[ANLATILIR Kİ]** Bazı kaynaklara göre Joris, Avrupa'ya dönüp padişah için bilgi topladı (ajan). Açıklamada "anlatılır ki" ile geçiyor. |
-| 10,5–19,2 | Jül Sezar ve korsanlar | [GERÇEK, PLUTARKHOS] MÖ 75 civarı, genç Sezar Kilikyalı korsanlarca kaçırıldı. Korsanlar 20 talent istedi; Sezar güldü ve kendisinin en az 50 ettiğini söyledi. Esirken onları asacağını söyledi, korsanlar şaka sandı. Fidye ödenince gemi toplayıp geri döndü, hepsini yakaladı. |
-| 19,2–30,1 | Leonidas, Thermopylae | [GERÇEK, HERODOTOS/PLUTARKHOS] MÖ 480. Pers Kralı Kserkses silah bırakmalarını istedi; Leonidas'ın cevabı "Molon labe" ("Gel de al"). Spartalılar dar geçitte yaklaşık 3 gün dayandı. Ekranda "300 Spartalı" yazıyor: yanlarında başka Yunan askerleri de vardı ama 300, Leonidas'ın Spartalı muhafızlarıdır. |
-| 30,1–38,8 | Yıldırım Bayezid, Niğbolu | [SAVAŞ GERÇEK, SÖZ ANLATILIR Kİ] 25 Eylül 1396. Macar Kralı Sigismund'un önderliğinde Fransız, Macar ve başka Avrupalı şövalyelerden oluşan büyük Haçlı ordusu Niğbolu'yu (bugün Bulgaristan'da, Tuna kıyısı) kuşattı. Bayezid İstanbul kuşatmasını bırakıp ordusuyla hızla geldi ve Haçlı ordusunu tek günde ağır bir yenilgiye uğrattı. "Yıldırım" lakabı savaş alanları arasındaki hızından gelir. Ortaçağ kroniklerine göre Haçlılar "Gök düşse mızraklarımızın ucunda tutarız!" diye övünmüştü; bu söz kaynaklarda aktarılır ama kesin değildir, açıklamada "anlatılır ki" ile geçiyor. |
+| 0–10,5 | Napolyon, Laffrey | [GERÇEK] 7 Mart 1815. Elba'dan kaçan Napolyon, Grenoble yolunda Laffrey'de kendisini durdurmaya gönderilen 5. Hat Alayı'yla karşılaştı. Subay ateş emri verdi; Napolyon askerlerin önüne yürüdü, paltosunu açtı ve "İmparatorunu öldürmek isteyen bir asker varsa, işte buradayım!" dedi. Askerler ateş etmedi, "Yaşasın İmparator!" diye bağırıp ona katıldı. 20 Mart'ta Paris'e girdi (Yüz Gün). |
+| 10,5–19,2 | Diogenes ve İskender | [ANLATILIR Kİ, PLUTARKHOS] Korint'te Büyük İskender, güneşlenen filozof Diogenes'e "Ne istersen dile" dedi. Diogenes "Gölgeni üstümden çek, güneşimi kesiyorsun" diye cevap verdi. İskender'in "İskender olmasaydım Diogenes olmak isterdim" dediği aktarılır. Türkçedeki "Gölge etme, başka ihsan istemem" sözü buradan gelir. Diogenes'in büyük bir toprak küpte (pithos) yaşadığı anlatılır. |
+| 19,2–30,1 | Tarık bin Ziyad | [ÇIKARMA GERÇEK, GEMİ YAKMA ANLATILIR Kİ] 711'de Emevi komutanı Tarık bin Ziyad Kuzey Afrika'dan İspanya'ya geçti, Vizigot Kralı Roderik'in ordusunu Guadalete'de yendi; Endülüs dönemi başladı. İndiği kayalık dağa "Cebel-i Tarık" (Tarık'ın Dağı) dendi; bugünkü Gibraltar/Cebelitarık adı buradan gelir. Gemileri yaktığı ve "Arkanız deniz, önünüz düşman!" dediği sonraki kaynaklarda geçen bir anlatıdır. |
+| 30,1–38,8 | Ertuğrul Gazi | [EFSANE / ANLATILIR Kİ] Osmanlı kuruluş anlatısına göre Ertuğrul Gazi obasıyla göç ederken iki ordunun savaştığını gördü; az olan ve yenilen tarafa yardım etmeye karar verdi ve savaşın seyrini değiştirdi. Yardım ettiği tarafın Selçuklu sultanı olduğu, ödül olarak Söğüt ve Domaniç çevresinin yurt verildiği anlatılır. Oğlu Osman Bey bu topraklarda Osmanlı Beyliği'ni kurdu (Söğüt ve oğlu Osman gerçek; savaş sahnesi kesin kaynağı olmayan bir anlatı). "400 atlı" (400 çadır/aile) sayısı da geleneksel anlatıdan gelir. |
 | 38,8–41,8 | Son kart | |
 
-Kaynaklar: Wikipedia "Yıldız assassination attempt", "Edward Joris"; TDV İslam Ansiklopedisi "Abdülhamid II"; Plutarkhos, "Caesar" 1-2; Herodotos VII; Plutarkhos "Apophthegmata Laconica"; Wikipedia "Battle of Nicopolis"; TDV İslam Ansiklopedisi "Bayezid I", "Niğbolu Savaşı"; Britannica "Battle of Nicopolis".
+Kaynaklar: Wikipedia "Hundred Days", "Napoleon's return from Elba"; Plutarkhos, "İskender'in Hayatı" 14; Wikipedia "Diogenes", "Tariq ibn Ziyad", "Gibraltar"; TDV İslam Ansiklopedisi "Târık b. Ziyâd", "Ertuğrul Gazi", "Söğüt".
 
 ## YouTube başlığı
-1. Bomba Patladı… Kılı Kıpırdamadı 💣 Abdülhamid #shorts ← önerim
-2. "Gök Düşse Tutarız" Dediler… Yıldırım Geldi ⚡ #shorts
-3. Korsanlara "Ben 50 Ederim" Dedi 😳 Tarihin En Aura Anları #7 #shorts
+1. Tüfekler Ona Döndü… Paltosunu Açtı 😳 Napolyon #shorts ← önerim
+2. "Gölge Etme!" Dünya Hâkimine Tek Cümle ☀️ #shorts
+3. Herkes Kazananı Seçti… O Kaybedeni 🐺 Ertuğrul Gazi #shorts
 4. Tarihin En Aura Anları #7 🔥 #shorts
 
 ## Açıklama (YouTube / Instagram)
-Bomba yanında patladı… kılı kıpırdamadı. 💣
-1905'te II. Abdülhamid'e suikast: 26 kişi öldü, padişah dimdik durdu. Anlatılır ki suikastçıyı affedip kendi ajanı yaptı.
+Tüfekler ona döndü… paltosunu açtı. 😳
+1815'te Napolyon kendisini vurmaya gelen askerlerin önüne yürüdü: "İmparatorunu vuracak varsa, işte buradayım!"
 
-Korsanlara "Ben 50 ederim!" diyen Sezar, dev orduya "Gel de al!" diyen Leonidas… Anlatılır ki Haçlılar "Gök düşse mızraklarımızla tutarız!" diye övündü. Karşılarına şimşek gibi biri çıktı: YILDIRIM BAYEZİD ⚡🇹🇷
+Dünya hâkimine "Gölge etme!" diyen Diogenes ☀️ Anlatılır ki gemilerini yakan Tarık bin Ziyad… ve herkes kazananı seçerken kaybedenin yanına geçen Ertuğrul Gazi. O topraklarda bir devlet doğdu: OSMANLI 🇹🇷
 
 Tarihin en "aura" anları, Bölüm 7 🔥
 Bence en AURA 4. Katılmayan? 1-2-3-4 yorumlara yaz 👇
 Bölüm 8'de: gümüş kollu Türk 🔔
 
-#aura #aurafarming #tarih #abdülhamid #yıldırımbayezid #niğbolu #leonidas #sezar #osmanlı #keşfet #eşik
+#aura #aurafarming #tarih #napolyon #diogenes #tarıkbinziyad #ertuğrulgazi #osmanlı #keşfet #eşik
 
 ## TikTok (kısa)
-Bomba patladı… kılı kıpırdamadı 💣 Tarihin en AURA anları #7 🔥 Bence en AURA 4, sence hangisi? 1-2-3-4 yaz 👇
-#aura #aurafarming #tarih #abdülhamid #yıldırımbayezid #leonidas #keşfet #eşik
+Tüfekler ona döndü… paltosunu açtı 😳 Tarihin en AURA anları #7 🔥 Bence en AURA 4, sence hangisi? 1-2-3-4 yaz 👇
+#aura #aurafarming #tarih #napolyon #ertuğrulgazi #tarıkbinziyad #keşfet #eşik
 
 ## Sabit yorum
-Bence en aura Yıldırım Bayezid (4): "Gök düşse tutarız" diyen Haçlı ordusunu bir günde dağıttı ⚡ Abdülhamid'i ya da "Gel de al!" diyen Leonidas'ı savunan? 1-2-3-4 yaz 👇
+Bence en aura Ertuğrul Gazi (4): herkes kazananın yanında dururken o kaybedenin yanına geçti… ve o topraklarda OSMANLI doğdu 🐺 Napolyon'u ya da "Gölge etme!" diyen Diogenes'i savunan? 1-2-3-4 yaz 👇
 Bölüm 8'de "gümüş kollu Türk" var. Sence kim? 🔔
 
 **Yükleme:**
-- Şarkı: Aura Farming, **1:14**'ten.
+- Şarkı: Aura Farming, **1:14**'ten. **Planlı paylaşımda "Planla"dan ÖNCE ekle.**
 - Paylaşmadan önce "Kapak düzenle"den kapağı seç.
-- Bölüm 6'nın sabit yorumuna "Bölüm 7 geldi 👉 profilde" ekle.
-- İlk saatlerde yan hesaplardan yorum yapma: gerçek tepkiyi görelim.
-- Rakamlara 24 saat dolmadan bakıp karar verme. Sonra 2/5/10. sn kalan izleyici, geçme oranı, paylaşım ve kaydetmeyi B1 ile karşılaştıralım.
+- İlk saatlerde yan hesaplardan yorum yapma.
+- 24 saat sonra görüntüleme + 2. ve 10. saniyede kalan izleyici ekran görüntüsünü at; seriye devam kararını buna göre verelim (B1: 2. sn %83, 10. sn %72).
