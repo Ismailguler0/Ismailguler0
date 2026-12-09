@@ -45,6 +45,7 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - Kullanıcı: "Her şeyin doğrusunu açıklarsak gizemi kaybolur. Efsaneyse efsane, uydurmaysa uydurma; biz anlatalım."
 - Efsaneleri, şehir efsanelerini, çözülmemiş gizemleri videolardan ÇIKARMA; kancada kullan.
 - Tek şart: efsane gerçek gibi sunulmaz. "Anlatılır ki / efsaneye göre / iddia edildi ki" kalıplarıyla anlatılır.
+- **İstisna (kullanıcı kararı, 9 Aralık 2026): Aura serisinde ekran yazılarına "Anlatılır ki" KONMAZ** ("videonun aurasına engel oluyor"). Efsane/kesin olmayan kısımlar yalnız açıklamada "anlatılır ki" ile belirtilir.
 - Teknikler: gizemle aç, gerçeği sona sakla ("Peki gerçekte ne oldu?") ya da cevabı açık bırak ("Sen ne düşünüyorsun? Yorumlara yaz").
 
 ## Kancalar her yerde (kullanıcı kuralı, Aralık 2026)
