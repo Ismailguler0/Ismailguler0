@@ -3,7 +3,7 @@
 > Eski B7 (Abdülhamid / Sezar / Leonidas / Bayezid) müziksiz yayınlanıp silindi. Instagram'ın yeniden yüklemeyi kopya sayma riski yüzünden B7 bambaşka dört karakterle yeniden yapıldı. Eski B7 ve v2 dosyalarını YÜKLEME.
 
 **Kapak:** `kapak_aura_anlari_7_yeni.jpg`: "TÜFEKLER DOĞRULDU... / PALTOSUNU AÇTI!" (B1'deki "VURULDU... AMA DURMADI!" gibi sonuçlu ters köşe) + paltosu açık Napolyon, önünde tüfekler + "+1000 AURA". Paylaşırken **"Kapak düzenle"**den bunu seç.
-**Şarkı:** Aura Farming, **1:14**'ten. **Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle** (düzenleme ekranında müzik simgesi).
+**Şarkı:** Aura Farming, **0:00**'dan. **Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle** (düzenleme ekranında müzik simgesi).
 
 | | Dosya |
 |---|---|
@@ -75,7 +75,7 @@ Bence en aura Ertuğrul Gazi (4): herkes kazananın yanında dururken o kaybeden
 Bölüm 8'de "gümüş kollu Türk" var. Sence kim? 🔔
 
 **Yükleme:**
-- Şarkı: Aura Farming, **1:14**'ten. **Planlı paylaşımda "Planla"dan ÖNCE ekle.**
+- Şarkı: Aura Farming, **0:00**'dan. **Planlı paylaşımda "Planla"dan ÖNCE ekle.**
 - Paylaşmadan önce "Kapak düzenle"den kapağı seç.
 - İlk saatlerde yan hesaplardan yorum yapma.
 - 24 saat sonra görüntüleme + 2. ve 10. saniyede kalan izleyici ekran görüntüsünü at; seriye devam kararını buna göre verelim (B1: 2. sn %83, 10. sn %72).
