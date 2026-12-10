@@ -33,6 +33,7 @@ Kaynak: CLAUDE.md'deki kanal verisi + `.claude/kanca-kutuphanesi.md`.
 
 ## F. Kapak, açıklama, paylaşım
 - [ ] Kapak: büyük net yüz/durum + ters köşe yazı (≤7 kelime). Paylaşırken "Kapağı düzenle"yi hatırlat.
+- [ ] Kapak yazısı satırları en fazla ~780 px (ekran genişliğinin %72si), yanlardan en az 150 px boşluk; uzun cümle 2-3 satıra bölünür (kullanıcı: "yazı yanlardan taşıyor"). Videodaki yazılar için de aynı sınır.
 - [ ] Açıklama ilk satırı kanca; sabit yorum somut yorum sebebi veriyor.
 - [ ] Hatırlat: şarkı (Aura) "Planla"dan ÖNCE eklenir; silme yok, "Arşivle"; önce YouTube Shorts'a da yükle.
 - [ ] Paylaşımdan 1 gün sonra izleme eğrisi ekran görüntüsünü iste, 6 şekle göre teşhis koy (CLAUDE.md).
