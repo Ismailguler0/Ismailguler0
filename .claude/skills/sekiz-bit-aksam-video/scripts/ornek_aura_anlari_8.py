@@ -128,15 +128,38 @@ def fortress(img, x, y, w=60, col=(176, 150, 120)):
         cv2.rectangle(img, (x + 8 + k * 16, y + 14), (x + 11 + k * 16, y + 20), (40, 30, 40), -1)
 
 
+def forearm(img, ex, ey, ang, torn=False):
+    """Ön kol (kırmızı yen) + el + kılıç; (ex, ey) dirsek, ang yön. torn=True: dirsek ucu yırtık kumaş + duman."""
+    c, sn = math.cos(ang), math.sin(ang)
+    def R(a, b):                                                                       # a: kol boyunca, b: yana
+        return (int(ex + a * c - b * sn), int(ey + a * sn + b * c))
+    cv2.fillPoly(img, [np.array([R(0, -6), R(30, -5), R(30, 5), R(0, 6)], np.int32)], RD)
+    cv2.fillPoly(img, [np.array([R(0, -6), R(30, -5), R(30, -1), R(0, -1)], np.int32)], RED)
+    cv2.circle(img, R(35, 0), 6, SK2, -1); cv2.circle(img, R(36, -2), 2, SK1, -1)
+    cv2.line(img, R(35, -9), R(35, 9), GOLD, 3)                                       # kabza
+    cv2.line(img, R(35, 0), R(92, 0), GREYL, 4); cv2.line(img, R(35, -1), R(92, -1), TW, 1)
+    if torn:
+        for k in range(4):
+            cv2.fillPoly(img, [np.array([R(0, -6 + k * 3), R(0, -3 + k * 3), R(-6, -4 + k * 3)], np.int32)], RD)
+        cv2.circle(img, R(-6, 0), 5, (200, 196, 190), -1); cv2.circle(img, R(-12, 3), 4, (170, 166, 160), -1)
+
+
 def oruc_bust(img, x, y, t, arm='none', fear=False, shout=False):
     """Oruç Reis: beyaz sarık + kırmızı külah, gür kızıl sakal, kırmızı kaftan, altın kuşak.
     arm: 'none' (iki kol normal), 'lost' (sol yen boş, sargı), 'silver' (gümüş kol kılıç tutuyor havada)."""
     torso(img, x, y, RED, RD, 60)
     cv2.fillPoly(img, [np.array([(x - 10, y + 34), (x + 10, y + 34), (x + 5, CH), (x - 5, CH)])], (240, 220, 180))
     cv2.rectangle(img, (x - 40, y + 84), (x + 40, y + 88), RD, -1)
-    if arm == 'lost':                                                                  # boş yen + sargı (kansız)
-        cv2.fillPoly(img, [np.array([(x - 58, y + 60), (x - 44, y + 56), (x - 40, y + 100), (x - 56, y + 104)])], RD)
-        cv2.rectangle(img, (x - 58, y + 96), (x - 40, y + 104), (230, 222, 206), -1)
+    if arm == 'intact':                                                                # sol kol havada, kılıç elinde
+        sx, sy = x - 52, y + 70; ex, ey = x - 62, y + 18
+        cv2.line(img, (sx, sy), (ex, ey), RD, 12)
+        forearm(img, ex, ey, -math.pi / 2 - 0.12)
+    if arm in ('lost', 'torn'):                                                        # boş, yırtık yen (kansız)
+        cv2.fillPoly(img, [np.array([(x - 58, y + 60), (x - 44, y + 56), (x - 42, y + 86), (x - 58, y + 90)])], RD)
+        for k in range(4):                                                             # yırtık kumaş ucu
+            cv2.fillPoly(img, [np.array([(x - 58 + k * 4, y + 86), (x - 54 + k * 4, y + 86), (x - 56 + k * 4, y + 94)])], RD)
+        if arm == 'lost':
+            cv2.rectangle(img, (x - 58, y + 82), (x - 42, y + 90), (230, 222, 206), -1)
     if arm == 'silver':
         sx, sy = x - 52, y + 70                                                        # omuz → gümüş ön kol yukarı
         ex, ey = x - 62, y + 10
@@ -179,9 +202,9 @@ def s_oruc(t):
         sea_bg(img, t)
         fortress(img, 120, 110, 56)
         big_ship(img, 30, 160, 0.6, t)
-        oruc_bust(img, 82, 128, t, fear=t > 0.45)
+        oruc_bust(img, 82, 128, t, arm='intact', fear=t > 0.45)
         k = t / SHOT
-        cannonball(img, 150 - 50 * k, 50 + 40 * k, 8 + 10 * k, t)
+        cannonball(img, 170 - 140 * k, 40 + 130 * k ** 3, 8 + 10 * k, t)
         return img
     if t < DROP:                                                                       # kolunu koparıyor
         u = t - SHOT
@@ -191,7 +214,19 @@ def s_oruc(t):
             cv2.circle(img, (int(rng.uniform(10, 170)), int(rng.uniform(40, 200))), int(rng.uniform(6, 16)), (110, 70, 70), -1)
         r = int(20 + 70 * ease(u, 0.3))
         cv2.circle(img, (40, 150), r, FIRE, -1 if u < 0.35 else 2); cv2.circle(img, (40, 150), r // 2, FIRE2, -1 if u < 0.25 else 1)
-        oruc_bust(img, 92, 134, t, arm='lost', fear=True)
+        x0, y0 = 92, 134
+        if u < 0.12:                                                                   # gülle omzuna çarpıyor
+            oruc_bust(img, x0, y0, t, arm='intact', fear=True)
+            cannonball(img, x0 - 56, y0 + 44, 18, t)
+        else:                                                                          # kol kopup dönerek uçuyor
+            oruc_bust(img, x0, y0, t, arm='torn', fear=True)
+            k = u - 0.12
+            ax = x0 - 62 + 25 * k; ay = y0 + 18 - 200 * k + 170 * k * k
+            for j in range(5):                                                         # duman izi
+                kk = max(0.0, k - j * 0.08)
+                cv2.circle(img, (int(x0 - 62 + 25 * kk), int(y0 + 18 - 200 * kk + 170 * kk * kk)), 7 - j, (200, 196, 190), -1)
+            forearm(img, int(ax), int(ay), -math.pi / 2 - 0.12 - 5.0 * k, torn=True)
+            cannonball(img, x0 - 56 - 200 * k, y0 + 44 + 30 * k, 14, t)
         if u < 0.18:
             flash(img, (255, 236, 190), 0.8 * (1 - u / 0.18))
         return np.roll(img, shake(t, SHOT, 0.6, 7), 1)
