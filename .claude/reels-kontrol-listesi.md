@@ -36,3 +36,11 @@ Kaynak: CLAUDE.md'deki kanal verisi + `.claude/kanca-kutuphanesi.md`.
 - [ ] Açıklama ilk satırı kanca; sabit yorum somut yorum sebebi veriyor.
 - [ ] Hatırlat: şarkı (Aura) "Planla"dan ÖNCE eklenir; silme yok, "Arşivle"; önce YouTube Shorts'a da yükle.
 - [ ] Paylaşımdan 1 gün sonra izleme eğrisi ekran görüntüsünü iste, 6 şekle göre teşhis koy (CLAUDE.md).
+
+## G. Ekran düzeni ve izletme teknikleri (kullanıcının paylaştığı Reels dersi, 10 Aralık 2026)
+- [ ] **Güvenli bölge düzeni:** üstte görsel kanca (resim/grafik) → altında sabit **merak başlığı** (videonun başından sonuna ekranda duran tek satır, ör. "Gece 3'te asansör durursa…") → altyazı → büyük yüz/karakter. Göz ekranda dolaşmasın; önemli her şey ortada, Instagram düğmelerinin (sağ kenar, alt %15) altında kalmasın.
+- [ ] **Görsel sayaç/ilerleme:** izleyiciye sonda bir ödül olduğunu gösteren sayaç (Aura: köşede "1/4, 2/4…"; hikâye: ilerleyen saat 03:00 → 03:03 ya da kat sayacı). Ödülü MUTLAKA ver (sona bir sürpriz/büyük an sakla); ödülsüz sayaç = kandırmaca, izleyici bir daha durmaz.
+- [ ] **Yakınlaştırmayı abartma:** yakınlaştırma yalnız dikkat çekilecek anlarda (kanca, 16. sn, büyük sürpriz). Her sahnede zoom ucuz gösterir; insanlar söylemez, kaydırır.
+- [ ] **Yükselen (build-up) müzik:** sesi ve enstrümanı giderek artan müzik; büyük an/ifşa öncesi en üst noktaya çıkar. (Aura Farming ve kendi korku müziğimiz bu mantıkta; yeni formatlarda da uygula.)
+- [ ] **Başa dönen döngü:** son cümle videonun ilk cümlesine bağlansın (ör. son kart biterken ilk cümlenin başı), video tekrar izlensin.
+- [ ] **Yorum kelimesi çağrısı (isteğe bağlı):** "Bölüm 2 gelince haber vereyim mi? Yorumlara 'ASANSÖR' yaz" gibi tek kelimelik yorum sebebi.

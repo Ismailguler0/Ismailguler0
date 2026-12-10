@@ -119,6 +119,7 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
   (1) ilk saniyelerde dik düşüş, sonra düz = **kötü kanca** → ilk kare/ilk cümle; (2) düzgün gidip sonda uçurum = **kötü çağrı/son kart** → son kartı kısalt;
   (3) ortada sert düşüş = **kötü değer** (vaat karşılanmıyor); (4) tek basamak = **tek kötü an** → o saniyeyi düzelt; (5) en başta neredeyse herkes gidiyor = **kötü video/konu**;
   (6) küçük ilk düşüş + yavaş düzgün eğim = **viral** (B1 buna en yakın).
+- **Reels dersi (kullanıcının paylaştığı video, 10 Aralık 2026):** "kötü kanca" eğrisini düzeltmek için 3 basit değişiklik: (1) görsel sayaç (ama sonda gerçek ödül olmalı), (2) güvenli bölge düzeni: görsel kanca + sabit merak başlığı + altyazı + büyük yüz, (3) yükselen (build-up) müzik; yakınlaştırmayı abartma. Ayrıntı: `.claude/reels-kontrol-listesi.md` G bölümü.
 - Kural: konuları "sen" diliyle, korku/gerilim/gizem hikâyesi olarak kur; emir/uyarı başlığı ("Sakın…"); mümkünse dizi.
   Tarih/bilim konusu bile "sen" diliyle bir gerilim hikâyesine çevrilir. "Arkadaş testi": anlatınca "ciddi misin?!" dedirtmiyorsa yapma.
 - Dizi bölümleri: kancadan HEMEN sonra tek cümlelik "önceki bölümde…" özeti (2-3 sn, kancadan önce asla);
