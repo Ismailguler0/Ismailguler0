@@ -5,7 +5,7 @@
 **Başlık (merak cümlesi):** Gece 3'te asansör senin katında durursa… binme
 
 ## Kanca kontrolü
-- **Kapak:** "ASANSÖRDEN KENDİ SESİM GELDİ" + büyük, korkmuş yüz (kontrol listesi: kapakta net yüz)
+- **Kapak:** "GECE 03:00 / ASANSÖRDE BENİ GÖRDÜLER… / AMA BEN EVDEYDİM" + büyük, korkmuş yüz, sağdan kırmızı asansör ışığı. Yazı üstte (güvenli bölge, profil ızgarasında da görünür), ters köşe = Rıza Amca'nın mesajı
 - **Sabit merak başlığı + sayaç:** üstte baştan sona "GECE 3'TE ASANSÖR DURURSA…", altında 03:00:00'dan akan saat
 - **0–5 sn:** İlk kare büyük yüz + "Gece 3."; 1,3. sn'de asansör "ding" sesi, gözler kayıyor, kırmızı ışık; "…ama binada senden başka kimse yok" cümlesinde boş koridor
 - **6–10 sn:** Kat göstergesi 1'den 7'ye sayıyor, her katta bip
@@ -17,7 +17,7 @@
 - **Son kart:** A / B seçenekleri sesle birlikte beliriyor, "Ama asansörün kapısı açık kalacak…", "Bölüm 2 için takip et". Arkada apartmanda kırmızı asansör ışığı kat kat aşağı iniyor
 
 ## Açıklama (Instagram / TikTok / YouTube Shorts)
-Asansörden gelen ses… senin sesindi. 😨
+Asansörde seni gördüler… ama sen evdeydin. 😨
 Bir haftadır her gece saat 3'te asansör senin katında duruyor. Kapıcı Rıza Amca uyarmıştı: "Sakın binme."
 
 Sen olsan ne yapardın? A mı, B mi? Yorumlara yaz 👇 Bölüm 2'yi yorumlar belirleyecek.
