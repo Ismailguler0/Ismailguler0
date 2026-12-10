@@ -5,8 +5,9 @@
 **Başlık (merak cümlesi):** Gece 3'te asansör senin katında durursa… binme
 
 ## Kanca kontrolü
-- **Kapak:** "ASANSÖRDEN KENDİ SESİM GELDİ" + aynadaki karaltı
-- **0–5 sn:** "Gece 3. Asansör senin katında duruyor… ama binada senden başka kimse yok." Floresan titriyor, 1,3. sn'de asansör "ding" sesi
+- **Kapak:** "ASANSÖRDEN KENDİ SESİM GELDİ" + büyük, korkmuş yüz (kontrol listesi: kapakta net yüz)
+- **Sabit merak başlığı + sayaç:** üstte baştan sona "GECE 3'TE ASANSÖR DURURSA…", altında 03:00:00'dan akan saat
+- **0–5 sn:** İlk kare büyük yüz + "Gece 3."; 1,3. sn'de asansör "ding" sesi, gözler kayıyor, kırmızı ışık; "…ama binada senden başka kimse yok" cümlesinde boş koridor
 - **6–10 sn:** Kat göstergesi 1'den 7'ye sayıyor, her katta bip
 - **10–12 sn:** Kapı açılıyor, içi boş
 - **15,4 sn (ikinci kanca):** Rıza Amca "…SAKIN binme." Ani yakınlaşma, flaş, vuruş
@@ -33,3 +34,10 @@ Asansöre biner miydin? A mı, B mi? Tek harf yaz 👇 En çok yazılan seçenek
 - Kapıcı Rıza Amca: yaşlı, kahve kasket, gri bıyık, kahve örgü yelek, ekose gömlek. Uyarısı: "Gece asansör gelirse sakın binme."
 - Bölüm 1: Asansör bir haftadır gece 3'te 7. kata çıkıyor, kapısı açılıyor, içi boş. Bu gece içeriden "senin sesin" geliyor: "Gel… aşağıda seni bekliyorlar." Aynada senin siluetinde bir karaltı. Rıza Amca'dan mesaj: "Az önce seni asansörde gördüm… aşağı iniyordun." Kapı kapanmıyor, binada olmayan "-4" düğmesi yanıyor.
 - Seçim: A — Asansöre binip aşağı inmek / B — Kapını kilitleyip sabahı beklemek (ama asansörün kapısı açık kalacak).
+
+## Paylaşım saati
+YouTube Shorts + TikTok: 10 Aralık 21:30. Instagram: 2-3 günlük aradan sonra (12-13 Aralık) 21:30.
+
+## YouTube Shorts
+**Başlık:** Gece 3'te asansör senin katında durursa… SAKIN BİNME 😨 #shorts
+**Açıklama:** Asansörden gelen ses… senin sesindi. Bir haftadır her gece saat 3'te asansör senin katında duruyor. Kapıcı Rıza Amca uyarmıştı: "Sakın binme." A mı, B mi? Yorumlara yaz 👇 Bölüm 2'yi yorumlar belirleyecek. #korku #korkuhikayesi #gerilim #shorts
