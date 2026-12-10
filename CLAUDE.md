@@ -48,6 +48,10 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 - **İstisna (kullanıcı kararı, 9 Aralık 2026): Aura serisinde ekran yazılarına "Anlatılır ki" KONMAZ** ("videonun aurasına engel oluyor"). Efsane/kesin olmayan kısımlar yalnız açıklamada "anlatılır ki" ile belirtilir.
 - Teknikler: gizemle aç, gerçeği sona sakla ("Peki gerçekte ne oldu?") ya da cevabı açık bırak ("Sen ne düşünüyorsun? Yorumlara yaz").
 
+## ZORUNLU: Reels kontrol listesi (kullanıcı kuralı, 10 Aralık 2026)
+- Kullanıcı: "Bir daha hata yapma. Her attığım Reels şimdiye kadar öğrendiklerimize göre iyi olmalı."
+- Her videoda `.claude/reels-kontrol-listesi.md` dosyasını plan aşamasında VE teslimden önce madde madde uygula; teslim mesajında ✅/❌ listesini ver. ❌ ile teslim etme (düzeltilemiyorsa nedenini açıkça söyle).
+
 ## Kancalar her yerde (kullanıcı kuralı, Aralık 2026)
 - Hangi video yapılırsa yapılsın (Aura, korku, tarih, bilim), **kapakta, videonun içinde (0, 2-5, 16. sn, son kart), açıklamada ve sabit yorumda** uygun kancaları kendiliğinden kullan; kullanıcının istemesini bekleme.
 - Kalıplar ve teslim öncesi kontrol listesi: `.claude/kanca-kutuphanesi.md`. Her videodan önce oku, teslimde hangi kancaları nereye koyduğunu kısaca söyle.
