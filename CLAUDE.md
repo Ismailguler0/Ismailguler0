@@ -50,6 +50,7 @@ Ortamın kurulum betiği her yeni oturumda bunları kurar:
 
 ## ZORUNLU: Reels kontrol listesi (kullanıcı kuralı, 10 Aralık 2026)
 - Kullanıcı: "Bir daha hata yapma. Her attığım Reels şimdiye kadar öğrendiklerimize göre iyi olmalı."
+- Kullanıcı (10 Aralık 2026): "Diğer işlerimizde de ben söylemeden bu kuralları uygula." → Liste (G bölümü dahil: sabit merak başlığı, görsel sayaç, ölçülü zoom, yükselen müzik, döngü) her formatta (Aura, korku, hikâye, tarih) sormadan uygulanır.
 - Her videoda `.claude/reels-kontrol-listesi.md` dosyasını plan aşamasında VE teslimden önce madde madde uygula; teslim mesajında ✅/❌ listesini ver. ❌ ile teslim etme (düzeltilemiyorsa nedenini açıkça söyle).
 
 ## Kancalar her yerde (kullanıcı kuralı, Aralık 2026)
