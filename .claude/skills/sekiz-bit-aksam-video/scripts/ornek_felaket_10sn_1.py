@@ -38,6 +38,9 @@ MUSIC = dict(style='gerilim', bpm=96, root=110.0,
                     (SOS, 2), (NOHEAR - 0.25, -1), (NOHEAR, 3), (ROCK, 2), (SINK, 3), (END, 1), (DUR - 1.2, 0)],
              hits=[SLAM, ICE, HIT, NOHEAR, WHY])
 
+if _os.environ.get('MUZIKSIZ'):                                                        # müziği kullanıcı uygulamada ekler: yalnız efektler
+    MUSIC = dict(style='yok')
+
 CAPS = [(-0.3, MSG, "Bu adam bir uyarıyı [SUSTURDU].", CY1),
         (MSG, SUS, "Gelen mesaj: \"[Etrafımız buz!]\"", CY1),
         (SUS, CAL, "Cevabı: \"[Sus! Meşgulüm!]\"", CY1),

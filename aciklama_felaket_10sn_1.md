@@ -1,7 +1,13 @@
 # Felaketten 10 Saniye Önce #1 – Titanik'in son uyarısı
 
-**Dosyalar:** `esik_felaket_10sn_1_titanik.mp4` (Instagram + YouTube Shorts), `esik_felaket_10sn_1_titanik_tiktok.mp4` (yazılar TikTok düğmelerinin üstünde), `kapak_felaket_10sn_1_titanik.jpg`.
-31 sn, 8-bit gece, seslendirmesiz. Müzik bizim bestemiz (yükselen gerilim), telif yok → **şarkı ekleme**, videodaki sesle paylaş.
+**Dosyalar (kullanıcı kararı: müziği uygulamada kendisi ekliyor):**
+- `esik_felaket_10sn_1_titanik_muziksiz.mp4` → Instagram + YouTube Shorts (yalnız efektler, müziği uygulamada ekle)
+- `esik_felaket_10sn_1_titanik_tiktok_muziksiz.mp4` → TikTok (yazılar düğmelerin üstünde)
+- Yedek: `..._kendi_muzigimiz.mp4` (bizim gerilim bestemizle, telifsiz), `kapak_felaket_10sn_1_titanik.jpg`
+31 sn, 8-bit gece, seslendirmesiz.
+Müzik eklerken: gerilimli, yavaş yükselen bir ses seç; efektler duyulsun diye uygulamada efekt (orijinal ses) seviyesini ~%40-50'de tut.
+Kesmeler belirli bir şarkıya göre yapılmadı; şarkı seçilirse vuruşlarına göre yeniden kesilebilir.
+Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle.
 
 ## Kanca zaman çizelgesi
 - **Kapak:** "BU UYARIYI SUSTURDU... 40 DK SONRA ÇARPTI!" + kızgın telsizci + kırmızı "SUS!"
