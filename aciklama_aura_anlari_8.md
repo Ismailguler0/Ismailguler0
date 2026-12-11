@@ -1,8 +1,9 @@
 # EŞİK – Tarihin En Aura Anları #8 (8-bit, seslendirmesiz)
 
 > İlk taslak (Oruç Reis / Sütçü İmam / Tank Adamı / Gazi Osman Paşa) kullanıcı beğenmediği için değişti. Sebep: Osman Paşa'da havalı hamleyi Çar yapıyordu ("başkasının hamlesi aura değildir"), Oruç Reis az biliniyordu.
+> İkinci taslak (büyük göğüs büstleri, ışınlı kırmızı ekranlar) beğenilmedi; video **Bölüm 1'in görsel diliyle** yeniden çizildi: akşam/gece noktalı gökyüzü, yıldızlar, deniz, olayı gösteren geniş sahneler, Roosevelt ölçüsünde orta boy portreler, altta koyu kalabalık siluetleri, küçük piksel insanlar.
 
-**Kapak:** `kapak_aura_anlari_8.jpg`: "HERKES SUSTU... / O ATEŞ ETTİ!" (zıtlık + sonuçlu ters köşe) + silahını kaldırmış Hasan Tahsin + "+1000 AURA". Satırların hepsi 780 px içinde. Paylaşırken **"Kapak düzenle"**den bunu seç.
+**Kapak:** `kapak_aura_anlari_8.jpg`: "HERKES SUSTU... / O ATEŞ ETTİ!" (zıtlık + sonuçlu ters köşe) + akşam İzmir rıhtımında, arkasında savaş gemileri, silahını kaldırmış Hasan Tahsin + "+1000 AURA". Satırların hepsi 780 px içinde. Paylaşırken **"Kapak düzenle"**den bunu seç.
 **Şarkı:** Aura Farming, **0:00**'dan. **Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle** (düzenleme ekranındaki müzik simgesi).
 
 | | Dosya |
