@@ -1,7 +1,8 @@
 """EŞİK – Tarihin En Aura Anları #8. 8-bit, seslendirmesiz (Aura Farming 0:00'dan, kullanıcı uygulamada ekler).
-Tek duygu: "PES ETMEDİ". Oruç Reis (gümüş kol, açılış) / Sütçü İmam (Maraş 1919) / Tank Adamı (1989) / Gazi Osman Paşa (Plevne 1877, final).
-Kontrol listesi: ilk karede büyük yüz + 1. sn'de gülle; sabit merak başlığı + görsel sayaç 1/4→4/4; zoom yalnız AURA anlarında;
-ekran yazılarında "anlatılır ki" yok (açıklamada var); paylaşım çağrısı yok; son kart ≤3 sn."""
+Tek duygu: "GERİ ADIM ATMADI". Hasan Tahsin (İzmir 1919, açılış) / Leonidas ("Gel de al!", 16. sn kancası) / Tank Adamı (1989) / Mete Han (final).
+Kontrol listesi: ilk karede büyük yüz + arkada çıkarma yapan düşman ordusu; sabit merak başlığı + sayaç 1/4→4/4; zoom yalnız AURA anlarında;
+ekran yazılarında "anlatılır ki" yok (açıklamada var); paylaşım çağrısı yok; son kart ≤3 sn.
+Leonidas ve Mete Han çizimleri aura7.py'den (Leonidas aynalanıp yeniden zamanlandı). Eski Oruç Reis sürümü: aura8_oruc_yedek.py."""
 import math, sys, importlib.util
 import os as _os
 import numpy as np, cv2
@@ -39,41 +40,41 @@ ARMY, DEMAND, FEW, REPLY, WALL, L_ST = 19.23, 21.41, 22.4, 25.0, 27.4, 28.5
 HORSE, WIFE, LAND, NO, CHARGE, END = 30.12, 32.3, 34.47, 35.56, 36.65, 38.8
 HEAD_Y = 205                                                        # sabit merak başlığı + sayaç (güvenli bölge, 780 px içinde)
 
-CAPS = [(-0.3, CAES, "4'Ü DE PES ETMEDİ… [1/4]", HEAD_Y),
-        (CAES, ARMY, "4'Ü DE PES ETMEDİ… [2/4]", HEAD_Y),
-        (ARMY, HORSE, "4'Ü DE PES ETMEDİ… [3/4]", HEAD_Y),
-        (HORSE, END, "4'Ü DE PES ETMEDİ… [4/4]", HEAD_Y),
-        (-0.3, SHOT, "[GÜLLE] tam üstüne geliyor!", CY1),
-        (SHOT, DROP, "Kolunu [koparıyor]!", CY1),
-        (DROP, CATCH, "Ama geri [çekilmiyor]!", CY1),
-        (CATCH, PARDON, "Kolunu [GÜMÜŞTEN] yaptırıyor!", CY1),
-        (PARDON, CAES, "Gümüş kolla [savaşa dönüyor]!", CY1),
-        (CAES, RANSOM, "[1919]. Maraş işgal altında", CY1),
-        (RANSOM, LAUGH, "Bir asker kadının [peçesine uzanıyor]...", CY1),
-        (LAUGH, THREAT, "Herkes [susuyor]...", CY1),
-        (THREAT, KEPT, "Bir sütçü [silahını çekiyor]!", CY1),
-        (KEPT, ARMY, "Maraş'ı ayağa kaldıran [ilk kurşun]!", CY1),
+CAPS = [(-0.3, CAES, "4'Ü DE GERİ ADIM ATMADI… [1/4]", HEAD_Y),
+        (CAES, ARMY, "4'Ü DE GERİ ADIM ATMADI… [2/4]", HEAD_Y),
+        (ARMY, HORSE, "4'Ü DE GERİ ADIM ATMADI… [3/4]", HEAD_Y),
+        (HORSE, END, "4'Ü DE GERİ ADIM ATMADI… [4/4]", HEAD_Y),
+        (-0.3, SHOT, "Düşman ordusu [İzmir'e] çıkıyor!", CY1),
+        (SHOT, DROP, "Herkes [başını eğiyor]...", CY1),
+        (DROP, CATCH, "Bir gazeteci [kalabalığı yarıyor]...", CY1),
+        (CATCH, PARDON, "Silahını çekiyor ve... [ATEŞ!]", CY1),
+        (PARDON, CAES, "Kurtuluş'un [İLK KURŞUNU]!", CY1),
+        (CAES, RANSOM, "[Dev] bir ordu geliyor...", CY1),
+        (RANSOM, LAUGH, "\"Silahlarınızı [teslim edin]!\"", CY1),
+        (LAUGH, THREAT, "Karşısında sadece [300] asker", CY1),
+        (THREAT, KEPT, "Kral Leonidas: \"[GEL DE AL!]\"", CY1),
+        (KEPT, ARMY, "Günlerce [geçit vermiyorlar]!", CY1),
         (ARMY, DEMAND, "[1989]. Tanklar caddeye giriyor", CY1),
         (DEMAND, FEW, "Herkes [kaçıyor]...", CY1),
         (FEW, REPLY, "Bir adam elinde [poşetlerle] duruyor", CY1),
         (REPLY, WALL, "İlk tank [duruyor]!", CY1),
         (WALL, L_ST, "Tank sağa dönüyor... [o da sağa]!", CY1),
         (L_ST, HORSE, "Adını hâlâ [kimse bilmiyor].", CY1),
-        (HORSE, WIFE, "[1877]. Plevne 5 ay kuşatmada", CY1),
-        (WIFE, LAND, "Aç, yaralı... ama [teslim olmuyor]", CY1),
-        (LAND, NO, "Sonunda Rus Çarı...", CY1),
-        (NO, CHARGE, "...kılıcını ona [geri veriyor]!", CY1),
-        (CHARGE, END, "Adı tarihe geçti: [GAZİ] Osman Paşa!", CY1),
+        (HORSE, WIFE, "Düşman en iyi [atını] istiyor... veriyor", CY1),
+        (WIFE, LAND, "Sonra [eşini] istiyor... onu da veriyor", CY1),
+        (LAND, NO, "Sonra [çorak bir toprak]...", CY1),
+        (NO, CHARGE, "\"Toprak devletin [TEMELİDİR!]\"", CY1),
+        (CHARGE, END, "[METE HAN] düşmanı yerle bir ediyor!", CY1),
         (END + 0.2, DUR, "Bence en [AURA] [4]... ama sence?", 1312),
         (END + 0.5, DUR, "Bölüm 9 için [takip et]", 1398)]
-SFX = [(0.0, 'whoosh'), (0.3, 'wind'), (SHOT, 'boom'), (SHOT + 0.05, 'crash'), (SHOT + 0.08, 'glare'), (SHOT + 0.3, 'rumble'),
-       (DROP, 'boom'), (DROP + 0.05, 'crash'), (CATCH, 'whoosh'), (CATCH + 0.3, 'chime'), (PARDON, 'boom'), (PARDON + 0.05, 'sparkle'),
-       (CAES, 'whoosh'), (CAES + 0.1, 'wind'), (RANSOM, 'tick'), (RANSOM + 0.4, 'tick'), (LAUGH, 'wind'),
-       (THREAT, 'boom'), (THREAT + 0.05, 'glare'), (KEPT, 'crash'), (KEPT + 0.05, 'boom'), (KEPT + 0.3, 'sparkle'),
+SFX = [(0.0, 'whoosh'), (0.1, 'rumble'), (SHOT, 'farboom'), (SHOT + 0.1, 'wind'), (DROP, 'whoosh'), (DROP + 0.4, 'tick'),
+       (CATCH, 'boom'), (CATCH + 0.9, 'crash'), (CATCH + 0.92, 'glare'), (PARDON, 'boom'), (PARDON + 0.05, 'sparkle'),
+       (CAES, 'farboom'), (CAES + 0.2, 'rumble'), (RANSOM, 'boom'), (LAUGH, 'wind'),
+       (THREAT, 'boom'), (THREAT + 0.05, 'glare'), (KEPT, 'crash'), (KEPT + 0.3, 'boom'), (KEPT + 0.35, 'sparkle'),
        (ARMY, 'farboom'), (ARMY + 0.2, 'rumble'), (DEMAND, 'crash'), (DEMAND + 0.2, 'wind'), (FEW, 'tick'),
        (REPLY, 'boom'), (REPLY + 0.05, 'glare'), (WALL, 'rumble'), (WALL + 0.6, 'boom'), (WALL + 0.65, 'sparkle'), (L_ST, 'chime'),
-       (HORSE, 'whoosh'), (HORSE + 0.1, 'farboom'), (WIFE, 'wind'), (WIFE + 0.4, 'crash'), (LAND, 'rumble'),
-       (NO, 'boom'), (NO + 0.05, 'chime'), (CHARGE, 'boom'), (CHARGE + 0.05, 'glare'), (CHARGE + 0.25, 'sparkle'),
+       (HORSE, 'whoosh'), (HORSE + 0.1, 'wind'), (WIFE, 'tick'), (LAND, 'rumble'),
+       (NO, 'boom'), (NO + 0.05, 'glare'), (NO + 0.25, 'sparkle'), (CHARGE, 'rumble'), (CHARGE + 0.25, 'boom'), (CHARGE + 0.3, 'chime'),
        (END, 'whoosh'), (SIG_T + 0.05, 'chime')]
 
 
@@ -98,6 +99,12 @@ def stamp(img, t, t0, y=62):
     press_text(img, "AURA +1000", 90 + shake(t, t0, 0.3, 3), y, 12, GOLD)
 
 
+Q.stamp = stamp                                                                        # aura7 sahneleri (Leonidas, Mete) de küçük damgayı kullansın
+_nt = Q.M.name_tag
+Q.name_tag = lambda img, txt, y=200, col=GOLD: _nt(img, txt, 200, col)                 # isim etiketi alt yazıyla çakışmasın
+name_tag = Q.name_tag
+
+
 def ok(img, x, y, c):
     if 0 <= x < CW and 0 <= y < CH:
         img[y, x] = c
@@ -107,7 +114,130 @@ def ease(u, d):
     return max(0.0, min(1.0, u / d))
 
 
-# ================================================================= 1) ORUÇ REİS – GÜMÜŞ KOL (1512)
+# ================================================================= 1) HASAN TAHSİN – İZMİR, İLK KURŞUN (15 MAYIS 1919)
+GREEKB, GREEKBD = (80, 96, 120), (50, 62, 84)
+
+
+def izmir_bg(img, t, dark=False):
+    if dark:
+        sky(img, (40, 30, 60), (110, 80, 110), (200, 140, 130))
+    else:
+        sky(img, (70, 120, 170), (140, 186, 220), (226, 238, 246))
+    img[150:200] = (30, 80, 130) if not dark else (60, 50, 90)                         # körfez
+    for k in range(3):                                                                  # gri savaş gemileri
+        x = 30 + k * 60
+        cv2.fillPoly(img, [np.array([(x - 26, 150), (x + 26, 150), (x + 20, 160), (x - 22, 160)])], (90, 96, 110))
+        cv2.rectangle(img, (x - 10, 136), (x + 8, 150), (110, 116, 130), -1)
+        cv2.rectangle(img, (x - 4, 124), (x, 136), (70, 76, 90), -1)
+        cv2.line(img, (x + 8, 142), (x + 22, 140), (60, 66, 80), 2)
+        cv2.circle(img, (x - 2, int(118 - (t * 6 + k * 4) % 12)), 3, (170, 170, 176), -1)
+    img[200:] = (170, 160, 140) if not dark else (90, 80, 90)                           # Kordon rıhtımı
+    cv2.rectangle(img, (0, 198), (CW, 202), (120, 110, 100), -1)
+
+
+def landing_soldiers(img, t, y=196, n=9, march=0.0):
+    for k in range(n):
+        x = int((6 + k * 20 + march * 18) % (CW + 20)) - 10
+        cv2.rectangle(img, (x - 3, y - 14), (x + 3, y), GREEKB, -1)
+        cv2.circle(img, (x, y - 17), 3, SK3, -1)
+        cv2.rectangle(img, (x - 3, y - 22), (x + 3, y - 19), GREEKBD, -1)
+        cv2.line(img, (x + 4, y - 4), (x + 5, y - 30), BROWND, 1); ok(img, x + 5, y - 31, GREYL)     # süngülü tüfek
+
+
+def bowed_crowd(img, t, y=230, part=0.0):
+    for k in range(10):
+        x = 4 + k * 19
+        if part > 0:                                                                    # ortadan iki yana açılıyor
+            x += int((-1 if x < 90 else 1) * part * 30)
+        cv2.ellipse(img, (x, y + 30), (10, 26), 0, 0, 360, (44, 38, 50), -1)
+        cv2.rectangle(img, (x - 4, y - 2), (x + 4, y + 4), RD, -1)                       # fesler
+        cv2.circle(img, (x + 2, y + 6), 6, (70, 60, 66), -1)
+
+
+def hasan_bust(img, x, y, t, gun=False, fire=0.0, shout=False):
+    """Hasan Tahsin: kırmızı fes, ince bıyık, koyu ceket, beyaz yaka + kravat; genç ve kararlı."""
+    torso(img, x, y, (44, 40, 56), (24, 20, 34), 58)
+    cv2.fillPoly(img, [np.array([(x - 12, y + 34), (x + 12, y + 34), (x + 4, y + 70), (x - 4, y + 70)])], TW)
+    cv2.fillPoly(img, [np.array([(x - 3, y + 38), (x + 3, y + 38), (x + 4, y + 66), (x, y + 72), (x - 4, y + 66)])], RD)
+    for sx in (-1, 1):
+        cv2.line(img, (x + sx * 12, y + 36), (x + sx * 6, y + 80), (70, 64, 84), 2)
+    if gun:
+        gx, gy = x + 46, y + 4
+        cv2.line(img, (x + 40, y + 80), (gx, gy + 10), (44, 40, 56), 11); cv2.circle(img, (gx, gy + 8), 6, SK2, -1)
+        cv2.rectangle(img, (gx - 3, gy - 22), (gx + 3, gy + 4), (40, 40, 48), -1); cv2.rectangle(img, (gx - 4, gy - 2), (gx + 6, gy + 6), BROWND, -1)
+        if fire > 0:
+            r = int(4 + 12 * fire)
+            cv2.circle(img, (gx, gy - 30), r, FIRE, -1); cv2.circle(img, (gx, gy - 30), r // 2, FIRE2, -1)
+    head(img, x, y, rx=16, ry=22)
+    eyes(img, x, y + 2, 9, brow='angry')
+    cv2.fillPoly(img, [np.array([(x - 11, y + 12), (x, y + 10), (x + 11, y + 12), (x + 9, y + 15), (x, y + 13), (x - 9, y + 15)])], (40, 28, 24))
+    mouth(img, x, y + 19, 'shout' if shout else 'calm')
+    cv2.ellipse(img, (x, y - 14), (17, 8), 0, 180, 360, (40, 28, 24), -1)
+    cv2.fillPoly(img, [np.array([(x - 15, y - 12), (x + 15, y - 12), (x + 12, y - 40), (x - 12, y - 40)])], RED)
+    cv2.fillPoly(img, [np.array([(x + 4, y - 12), (x + 15, y - 12), (x + 12, y - 40), (x + 4, y - 40)])], RD)
+    cv2.ellipse(img, (x, y - 40), (12, 3), 0, 0, 360, RD, -1)
+    cv2.line(img, (x, y - 41), (x + 10, y - 28), BLK, 2)
+
+
+def s_hasan(t):
+    img = np.zeros((CH, CW, 3), np.uint8)
+    if t < SHOT:                                                                       # düşman ordusu İzmir'e çıkıyor
+        izmir_bg(img, t)
+        landing_soldiers(img, t, 198, 9, t)
+        hasan_bust(img, 90, 138, t)
+        return img
+    if t < DROP:                                                                       # herkes başını eğiyor
+        u = t - SHOT
+        izmir_bg(img, t, dark=True)
+        landing_soldiers(img, t, 198, 10, t)
+        hasan_bust(img, 90, 150, t)                                                    # herkes eğik, o başı dik
+        bowed_crowd(img, t, 226)
+        if u < 0.15:
+            flash(img, (255, 236, 190), 0.5 * (1 - u / 0.15))
+        return np.roll(img, shake(t, SHOT, 0.4, 5), 1)
+    if t < CATCH:                                                                      # bir gazeteci kalabalığı yarıyor
+        u = t - DROP
+        izmir_bg(img, t, dark=True)
+        landing_soldiers(img, t, 198, 10, t)
+        bowed_crowd(img, t, 222, part=ease(u, 0.8))
+        hasan_bust(img, 90, int(176 - 30 * ease(u, 0.8)), t)
+        blink_in(img, t, DROP, CREAM, 0.35)
+        return img
+    if t < PARDON:                                                                     # silahını çekiyor... ATEŞ!
+        u = t - CATCH
+        vgrad(img, [(90, 16, 26), (150, 26, 30), (226, 52, 44)], 0, CH)
+        rays(img, 90, 120, t, 20, 58, 92, (255, 236, 190), 2)
+        hasan_bust(img, 84, 142, t, gun=u > 0.2, fire=max(0.0, 1 - abs(u - 1.0) / 0.25) if u > 0.75 else 0.0, shout=u > 0.9)
+        if 0.9 < u < 1.08:
+            flash(img, (255, 236, 190), 0.8 * (1 - (u - 0.9) / 0.18))
+        return np.roll(img, shake(t, CATCH + 0.9, 0.5, 7), 1)
+    u = t - PARDON                                                                     # AURA: ilk kurşun
+    vgrad(img, [(150, 96, 70), (190, 130, 40), (255, 214, 60)], 0, CH)
+    rays(img, 90, 120, t, 20, 56, 90, GOLD, 2)
+    for k in range(7):                                                                  # ayağa kalkan halk
+        x = 6 + k * 28; cv2.ellipse(img, (x, 214), (11, 30), 0, 0, 360, (120, 70, 40), -1)
+        cv2.rectangle(img, (x - 4, 172), (x + 4, 178), RD, -1); cv2.circle(img, (x, 182), 6, (150, 96, 60), -1)
+    hasan_bust(img, 90, 136, t, gun=True)
+    stamp(img, t, PARDON + 0.2)
+    name_tag(img, "HASAN TAHSİN", 200)
+    blink_in(img, t, PARDON, CREAM, 0.45)
+    return zoom(img, 90, 150, 1.0 + 0.05 * ease(u, 0.4))
+
+
+# ================================================================= 2) LEONİDAS – "GEL DE AL!" (aura7 çizimleri, aynalı, 2. yuvaya yeniden zamanlı)
+_L2 = [CAES, RANSOM, LAUGH, THREAT, KEPT, ARMY]
+_L3 = [ARMY, DEMAND, FEW, REPLY, L_ST, HORSE]
+
+
+def s_leon(t):
+    tt = float(np.interp(t, _L2, _L3))
+    img = Q.s_leon(tt)
+    if tt < L_ST:                                                                       # yazısız sahneler aynalanır (eski B7'den farklı görünsün)
+        img = np.ascontiguousarray(img[:, ::-1])
+    return img
+
+
+# ================================================================= 1-eski) ORUÇ REİS – GÜMÜŞ KOL (yedek, kullanılmıyor)
 def sea_bg(img, t, dusk=False):
     if dusk:
         sky(img, (90, 16, 26), (220, 110, 120), (250, 150, 110))
@@ -596,7 +726,7 @@ _THUMBS = {}
 
 def _thumbs():
     if not _THUMBS:
-        spec = [(s_oruc, 9.4), (s_sutcu, 18.2), (s_tank, 27.9), (s_osman, 37.6)]
+        spec = [(s_hasan, 9.4), (s_leon, 18.2), (s_tank, 27.9), (Q.s_mete, 37.6)]
         for k, (fn, tt) in enumerate(spec):
             _THUMBS[k] = cv2.resize(fn(tt)[60:235, 20:160], (64, 80), interpolation=cv2.INTER_AREA)
     return _THUMBS
@@ -626,13 +756,13 @@ def s_end(t):
 
 def frame_at(t):
     if t < CAES:
-        img = s_oruc(t)
+        img = s_hasan(t)
     elif t < ARMY:
-        img = s_sutcu(t)
+        img = s_leon(t)
     elif t < HORSE:
         img = s_tank(t)
     elif t < END:
-        img = s_osman(t)
+        img = Q.s_mete(t)
     else:
         img = s_end(t)
     img = pal8(img)

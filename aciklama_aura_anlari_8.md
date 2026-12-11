@@ -1,6 +1,8 @@
 # EŞİK – Tarihin En Aura Anları #8 (8-bit, seslendirmesiz)
 
-**Kapak:** `kapak_aura_anlari_8.jpg`: "KOLUNU KAYBETTİ... / GÜMÜŞTEN YAPTIRDI!" (sonuçlu ters köşe, B1 kalıbı) + gümüş koluyla kılıç kaldıran Oruç Reis + "+1000 AURA". Satırların hepsi 780 px içinde. Paylaşırken **"Kapak düzenle"**den bunu seç.
+> İlk taslak (Oruç Reis / Sütçü İmam / Tank Adamı / Gazi Osman Paşa) kullanıcı beğenmediği için değişti. Sebep: Osman Paşa'da havalı hamleyi Çar yapıyordu ("başkasının hamlesi aura değildir"), Oruç Reis az biliniyordu.
+
+**Kapak:** `kapak_aura_anlari_8.jpg`: "HERKES SUSTU... / O ATEŞ ETTİ!" (zıtlık + sonuçlu ters köşe) + silahını kaldırmış Hasan Tahsin + "+1000 AURA". Satırların hepsi 780 px içinde. Paylaşırken **"Kapak düzenle"**den bunu seç.
 **Şarkı:** Aura Farming, **0:00**'dan. **Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle** (düzenleme ekranındaki müzik simgesi).
 
 | | Dosya |
@@ -10,61 +12,59 @@
 | Müzikli (yalnız sende, repoda yok) | `esik_aura_anlari_8_muzikli.mp4` |
 
 ## Kontrol listesi (reels-kontrol-listesi.md)
-- **A. İlk 2 sn:** ilk karede ekranın büyük kısmı Oruç Reis'in yüzü; gülle ilk karede görünüyor ve büyüyerek üstüne geliyor; 1. saniyede patlama ("Kolunu koparıyor!"). Bilgi cümlesi yok, flaşla açılmıyor, yazı 0. saniyede ekranda.
-- **B. Merdiven (0–10 sn):** gülle → kolunu koparıyor → geri çekilmiyor → gümüş kol → gümüş kolla savaşa dönüyor (en büyük vuruş 8,4 sn) → 10,5 sn'de yeni hikâye.
-- **C. 16. sn:** flaş + sarsıntı + kırmızı ekran, Sütçü İmam silahını çekiyor; 17 sn'de AURA.
+- **A. İlk 2 sn:** ilk karede ekranın büyük kısmı Hasan Tahsin'in yüzü; arkasında rıhtıma çıkan süngülü düşman askerleri ve savaş gemileri. İlk yazı bir olay ("Düşman ordusu İzmir'e çıkıyor!"), bilgi cümlesi değil. Flaşla açılmıyor, yazı 0. saniyede ekranda.
+- **B. Merdiven:** ordu çıkıyor → herkes başını eğiyor (o dik duruyor) → kalabalığı yarıyor → ATEŞ! → "Kurtuluş'un İLK KURŞUNU" (8,4 sn) → 10,5 sn'de yeni hikâye.
+- **C. 16. sn:** "Kral Leonidas: GEL DE AL!" (flaş, kırmızı ekran, sarsıntı).
 - **D. Son kart:** 3 sn, "Bence en AURA 4... ama sence?" + "Bölüm 9 için takip et". Paylaşım çağrısı yok.
-- **E. Seri kuralları:** tek duygu "PES ETMEDİ"; üç Türk kahramanı (Oruç Reis, Sütçü İmam, Gazi Osman Paşa), final en büyük Türk gurur anı (düşman Çar kılıcını geri veriyor). Ekran yazılarında "anlatılır ki" yok.
-- **G. Ekran düzeni:** üstte sabit merak başlığı "4'Ü DE PES ETMEDİ…" + sayaç 1/4 → 4/4 (ödül: son karttaki 4'lü sıralama). Yakınlaştırma yalnız AURA anlarında, %5. Bütün yazılar 780 px içinde ("AURA +1000" damgası küçültüldü).
+- **E. Seri kuralları:** tek duygu "GERİ ADIM ATMADI"; dördü de tek bir adamın kendi hamlesi. İki Türk kahramanı (Hasan Tahsin açılış, Mete Han final). Herkesin bildiği anlar (İzmir'de ilk kurşun, "Gel de al", Tank Adamı fotoğrafı, "Toprak devletin temelidir"). Ekran yazılarında "anlatılır ki" yok.
+- **G. Ekran düzeni:** üstte sabit merak başlığı "4'Ü DE GERİ ADIM ATMADI…" + sayaç 1/4 → 4/4 (ödül: son karttaki 4'lü sıralama). Yakınlaştırma yalnız AURA anlarında. Bütün yazılar 780 px içinde.
+- **Döngü:** yok (son kart başa bağlanmıyor).
 
 ## Kanca kontrolü
-- **Kapak:** "KOLUNU KAYBETTİ... GÜMÜŞTEN YAPTIRDI!" + "+1000 AURA".
-- **0 sn:** büyük Oruç Reis yüzü, gülle üstüne geliyor: "GÜLLE tam üstüne geliyor!" + başlık "4'Ü DE PES ETMEDİ… 1/4".
-- **1 sn:** patlama, flaş, sarsıntı: "Kolunu koparıyor!"
-- **4 sn (drop):** "Ama geri çekilmiyor!"
-- **6,2 sn:** parlayan gümüş kol: "Kolunu GÜMÜŞTEN yaptırıyor!"
-- **8,4 sn:** gümüş kolla kılıç kaldırıyor + AURA +1000.
-- **16 sn:** "Bir sütçü silahını çekiyor!" (flaş, kırmızı ekran).
-- **25 sn:** dev tank adamın önünde duruyor (flaş).
+- **0 sn:** Hasan Tahsin'in yüzü + düşman çıkarması.
+- **1 sn:** "Herkes başını eğiyor..." (zıtlık: kalabalık eğik, o dik).
+- **6,2–7,1 sn:** silah çekiliyor, 7,1'de ATEŞ (flaş + sarsıntı).
+- **8,4 sn:** "Kurtuluş'un İLK KURŞUNU!" + AURA +1000.
+- **16 sn:** "GEL DE AL!"
+- **17 sn:** kalkan duvarı + AURA.
 - **27,4 sn:** "Tank sağa dönüyor... o da sağa!" + AURA.
-- **35,6 sn:** Çar kılıcı uzatıyor; **36,7 sn:** "Adı tarihe geçti: GAZİ Osman Paşa!" + AURA.
-- **Açıklama ilk satırı ve sabit yorum** aşağıda.
+- **35,6 sn:** "Toprak devletin TEMELİDİR!" + AURA; **36,7 sn:** Mete Han akına kalkıyor.
 
 ## Sahneler ve kaynak notları
 | Saniye | Olay | Not |
 |---|---|---|
-| 0–10,5 | Oruç Reis | [KOL KAYBI GERÇEK, GÜMÜŞ KOL ANLATILIR Kİ] 1512'de Bicaye (Béjaïa) kuşatmasında Oruç Reis'in sol kolu ağır yaralandı ve kesildi (bazı kaynaklar tüfek, bazıları top güllesi der). Ardından gümüş bir kol (protez) taktırdığı ve bu yüzden "Gümüş Kollu" diye anıldığı anlatılır. Kolu olmadan savaşmaya devam etti, 1516'da Cezayir'i aldı. |
-| 10,5–19,2 | Sütçü İmam | [GERÇEK, AYRINTILAR ANLATILIR Kİ] 31 Ekim 1919, Fransız işgalindeki Maraş. Uzunoluk Hamamı önünde işgal askerlerinin Türk kadınlarına sarkıntılık ettiği, Sütçü İmam'ın silahını çekip askerlerden birini vurduğu anlatılır. Bu olay Maraş'ta direnişin başlangıcı sayılır; Maraş 12 Şubat 1920'de kurtuldu, 1973'te "Kahraman" unvanını aldı. |
-| 19,2–30,1 | Tank Adamı | [GERÇEK] 5 Haziran 1989, Pekin, Chang'an Bulvarı. Elinde iki poşetle bir adam tank kolonunun önüne çıktı; tank sağa-sola dönünce o da önüne geçti. Fotoğrafı dünyanın en ünlü fotoğraflarından biri oldu; adamın kim olduğu ve ona ne olduğu hâlâ bilinmiyor. |
-| 30,1–38,8 | Gazi Osman Paşa | [GERÇEK, KILIÇ AYRINTISI ANLATILIR Kİ] Plevne, 20 Temmuz–10 Aralık 1877 (yaklaşık 5 ay). Osman Paşa aç ve kuşatılmış ordusuyla teslim olmadı; 10 Aralık'ta yarma harekâtında bacağından yaralandı ve ancak o zaman teslim oldu. Rus komutanlarının ve Çar II. Aleksandr'ın ona büyük saygı gösterdiği, kılıcını geri verdiği anlatılır. Padişah ona "Gazi" unvanını verdi. **Bugün (10 Aralık) Plevne'nin düşüşünün yıl dönümü.** |
+| 0–10,5 | Hasan Tahsin | [GERÇEK, AYRINTILAR ANLATILIR Kİ] 15 Mayıs 1919, Yunan ordusu İzmir'e çıktı. Gazeteci Hasan Tahsin (Osman Nevres) Konak/Kordon'da çıkarma yapan askerlere ilk kurşunu sıktığı için "ilk kurşun" diye anılır; orada şehit düştü. Kimi vurduğu (bayraktar mı) tartışmalıdır. |
+| 10,5–19,2 | Leonidas | [GERÇEK SAVAŞ, SÖZ ANLATILIR Kİ] MÖ 480, Thermopylae geçidi. Spartalı kral Leonidas küçük bir kuvvetle (300 Spartalı ve müttefikleri) dev Pers ordusunu günlerce durdurdu. Plutarkhos'a göre Pers kralı "silahlarınızı teslim edin" deyince "Molon labe" (Gel de al) diye cevap verdi. |
+| 19,2–30,1 | Tank Adamı | [GERÇEK] 5 Haziran 1989, Pekin. Elinde iki poşetle bir adam tank kolonunun önüne çıktı; tank yön değiştirdikçe o da önüne geçti. Kim olduğu hâlâ bilinmiyor. |
+| 30,1–38,8 | Mete Han | [ANLATILIR Kİ, ÇİN KAYNAKLARI] MÖ 3. yy, Hun hükümdarı Mete. Komşu Doğu Hu'lar önce en iyi atını, sonra eşini istedi; Mete ikisini de verdi. Sonra iki ülke arasındaki çorak bir toprağı istediler; danışmanlar "verin" dedi. Mete "Toprak devletin temelidir, nasıl verilir!" deyip saldırdı ve Doğu Hu'ları yendi (Sima Qian, Shiji). |
 | 38,8–41,8 | Son kart | |
 
-Kaynaklar: TDV İslam Ansiklopedisi "Oruç Reis", "Osman Paşa, Gazi"; Wikipedia "Oruç Reis", "Siege of Plevna", "Tank Man"; Kahramanmaraş Valiliği "Sütçü İmam".
+Kaynaklar: TDV İslam Ansiklopedisi "Mete", "Hasan Tahsin"; Wikipedia "Battle of Thermopylae", "Molon labe", "Tank Man", "Occupation of Smyrna".
 
 ## YouTube başlığı
-1. Kolunu Kaybetti… Gümüşten Yaptırdı 😳 Oruç Reis #shorts ← önerim
-2. Tankın Önünde Tek Başına Durdu… Adını Kimse Bilmiyor #shorts
-3. Düşman Kılıcını Geri Verdi! Gazi Osman Paşa #shorts
+1. Herkes Sustu… O Ateş Etti! İlk Kurşun 🇹🇷 #shorts ← önerim
+2. "Toprak Devletin Temelidir!" Mete Han ⚔️ #shorts
+3. "Gel De Al!" 300 Kişi Dev Orduya Karşı #shorts
 4. Tarihin En Aura Anları #8 🔥 #shorts
 
 ## Açıklama (YouTube / Instagram)
-Kolunu kaybetti… gümüşten yaptırdı ve savaşa döndü. 😳
-Anlatılır ki Oruç Reis'e bu yüzden "Gümüş Kollu" dendi.
+Herkes sustu… o ateş etti. 🇹🇷
+15 Mayıs 1919, İzmir. Düşman rıhtıma çıkarken Hasan Tahsin ilk kurşunu sıktı.
 
-Maraş'ı ayağa kaldıran ilk kurşunu atan Sütçü İmam 🇹🇷 Tankların önünde poşetleriyle duran, adını hâlâ kimsenin bilmediği adam… ve 5 ay teslim olmayan, düşmanının bile kılıcını geri verdiği Gazi Osman Paşa ⚔️
+"Gel de al!" diyen Leonidas, tankların önünde tek başına duran adam… ve anlatılır ki atını da eşini de veren ama "Toprak devletin temelidir!" deyip savaşa giren Mete Han ⚔️
 
 Tarihin en "aura" anları, Bölüm 8 🔥
 Bence en AURA 4. Katılmayan? 1-2-3-4 yorumlara yaz 👇
 Bölüm 9 için takip et 🔔
 
-#aura #aurafarming #tarih #oruçreis #sütçüimam #gaziosmanpaşa #plevne #osmanlı #keşfet #eşik
+#aura #aurafarming #tarih #hasantahsin #ilkkurşun #metehan #leonidas #tankman #keşfet #eşik
 
 ## Sabit yorum
-Dördünden hangisi daha AURA? 1 Oruç Reis, 2 Sütçü İmam, 3 Tank Adamı, 4 Gazi Osman Paşa 👇
+Dördünden hangisi daha AURA? 1 Hasan Tahsin, 2 Leonidas, 3 Tank Adamı, 4 Mete Han 👇
 
 ## TikTok (kısa)
-Kolunu kaybetti… gümüşten yaptırdı 😳 Tarihin en AURA anları #8 🔥 Bence en AURA 4, sence hangisi? 1-2-3-4 yaz 👇
+Herkes sustu… o ateş etti 🇹🇷 Tarihin en AURA anları #8 🔥 Bence en AURA 4, sence hangisi? 1-2-3-4 yaz 👇
 
 ## Paylaşım zamanı
-- YouTube Shorts + TikTok: **11 Aralık 21:30** (10 Aralık 21:30 Sakın Binme 1'e ayrıldı).
-- Instagram: ara bittikten sonra, Sakın Binme 1'den bir gün sonra (**13 Aralık 21:30**). Silme yok; tutmazsa "Arşivle".
+- YouTube Shorts + TikTok: **bugün (11 Aralık) 21:30**.
+- Instagram: **13 Aralık 21:30** (Sakın Binme 1'den bir gün sonra). Silme yok; tutmazsa "Arşivle".
