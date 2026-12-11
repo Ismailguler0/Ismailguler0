@@ -27,7 +27,7 @@ Kaynak: CLAUDE.md'deki kanal verisi + `.claude/kanca-kutuphanesi.md`.
 - [ ] Paylaşım çağrısı ("arkadaşına gönder") YOK.
 
 ## E. Seriye özel
-- Aura: B1 formülü (CLAUDE.md) 0-7 maddeleri; en az 2 tanınan Türk/İslam kahramanı; final Türk gurur anı; Aura Farming 0:00; ekranda "Anlatılır ki" yok; her kişi yakın plan büst.
+- Aura: B1 formülü (CLAUDE.md) 0-7 maddeleri; en az 2 tanınan Türk/İslam kahramanı; final Türk gurur anı; Aura Farming 0:00; ekranda "Anlatılır ki" yok. Görsel dil = Bölüm 1 (akşam/gece noktalı gökyüzü, geniş sahne, Roosevelt ölçüsünde orta boy portre, koyu kalabalık siluetleri). "Her kişi yakın plan büst" kuralı kullanıcı kararıyla KALDIRILDI (11 Aralık 2026); büyük göğüs büstü ve ışınlı kırmızı ekran kullanma.
 - Korku/hikâye: "sen" dili, emir/uyarı başlığı ("Sakın…"), tehdit, cevapsız merakla biten final, dizi numarası; efsane gerçek gibi sunulmaz.
 - Atatürk: saygılı tasvir kuralı.
 

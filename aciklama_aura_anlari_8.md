@@ -19,11 +19,11 @@
 - **D. Son kart:** 3 sn, "Bence en AURA 4... ama sence?" + "Bölüm 9 için takip et". Paylaşım çağrısı yok.
 - **E. Seri kuralları:** tek duygu "GERİ ADIM ATMADI"; dördü de tek bir adamın kendi hamlesi. İki Türk kahramanı (Hasan Tahsin açılış, Mete Han final). Herkesin bildiği anlar (İzmir'de ilk kurşun, "Gel de al", Tank Adamı fotoğrafı, "Toprak devletin temelidir"). Ekran yazılarında "anlatılır ki" yok.
 - **G. Ekran düzeni:** üstte sabit merak başlığı "4'Ü DE GERİ ADIM ATMADI…" + sayaç 1/4 → 4/4 (ödül: son karttaki 4'lü sıralama). Yakınlaştırma yalnız AURA anlarında. Bütün yazılar 780 px içinde.
-- **Döngü:** yok (son kart başa bağlanmıyor).
+- **Döngü:** ✅ son karttaki son satır "Ve her şey İzmir'de başladı..." → video başa (İzmir rıhtımı) döner.
 
 ## Kanca kontrolü
 - **0 sn:** Hasan Tahsin'in yüzü + düşman çıkarması.
-- **1 sn:** "Herkes başını eğiyor..." (zıtlık: kalabalık eğik, o dik).
+- **1 sn:** "Herkes başını eğiyor... O HARİÇ!" + yüzüne kısa yakınlaşma (zıtlık: kalabalık eğik, o dik).
 - **6,2–7,1 sn:** silah çekiliyor, 7,1'de ATEŞ (flaş + sarsıntı).
 - **8,4 sn:** "Kurtuluş'un İLK KURŞUNU!" + AURA +1000.
 - **16 sn:** "GEL DE AL!"

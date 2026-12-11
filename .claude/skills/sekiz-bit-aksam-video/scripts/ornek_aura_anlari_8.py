@@ -43,7 +43,7 @@ CAPS = [(-0.3, CAES, "4'Ü DE GERİ ADIM ATMADI… [1/4]", HEAD_Y),
         (ARMY, HORSE, "4'Ü DE GERİ ADIM ATMADI… [3/4]", HEAD_Y),
         (HORSE, END, "4'Ü DE GERİ ADIM ATMADI… [4/4]", HEAD_Y),
         (-0.3, SHOT, "Düşman ordusu [İzmir'e] çıkıyor!", CY1),
-        (SHOT, DROP, "Herkes [başını eğiyor]...", CY1),
+        (SHOT, DROP, "Herkes başını eğiyor... [O HARİÇ]!", CY1),
         (DROP, CATCH, "Bir gazeteci [kalabalığı yarıyor]...", CY1),
         (CATCH, PARDON, "Silahını çekiyor ve... [ATEŞ!]", CY1),
         (PARDON, CAES, "Kurtuluş'un [İLK KURŞUNU]!", CY1),
@@ -63,7 +63,8 @@ CAPS = [(-0.3, CAES, "4'Ü DE GERİ ADIM ATMADI… [1/4]", HEAD_Y),
         (LAND, NO, "Sonra [çorak bir toprak]...", CY1),
         (NO, CHARGE, "\"Toprak devletin [TEMELİDİR!]\"", CY1),
         (CHARGE, END, "[METE HAN] düşmanı yerle bir ediyor!", CY1),
-        (END + 0.2, DUR, "Bence en [AURA] [4]... ama sence?", 1312),
+        (END + 0.2, DUR - 1.0, "Bence en [AURA] [4]... ama sence?", 1312),
+        (DUR - 1.0, DUR + 0.5, "Ve her şey [İzmir'de] başladı...", 1312),                # döngü: başa (İzmir) bağlanır
         (END + 0.5, DUR, "Bölüm 9 için [takip et]", 1398)]
 SFX = [(0.0, 'whoosh'), (0.1, 'rumble'), (SHOT, 'farboom'), (SHOT + 0.1, 'wind'), (DROP, 'whoosh'), (DROP + 0.4, 'tick'),
        (CATCH, 'boom'), (FIRE_T, 'crash'), (FIRE_T + 0.02, 'glare'), (PARDON, 'boom'), (PARDON + 0.05, 'sparkle'),
@@ -236,7 +237,7 @@ def s_hasan(t):
     fire = max(0.0, 1 - abs(t - FIRE_T) / 0.2) if FIRE_T - 0.2 < t < FIRE_T + 0.3 else 0.0
     sx = shake(t, SHOT, 0.4, 4) + shake(t, FIRE_T, 0.5, 6)
     portrait(img, 90 + sx, 92 + 6 - step, (44, 40, 60), 'fez', hair=(40, 28, 24), must='short',
-             arm=arm, item='pistol', fire=fire, mouth=FIRE_T <= t < PARDON, brow='angry' if t >= DROP else 'calm')
+             arm=arm, item='pistol', fire=fire, mouth=FIRE_T <= t < PARDON, brow='angry' if t >= SHOT else 'calm')
     cv2.fillPoly(img, [np.array([(82, 136 - step), (98, 136 - step), (90, 160 - step)])], TW)    # yaka + kravat
     cv2.line(img, (90, 140 - step), (90, 158 - step), RED, 2)
     crowd(img, t, bow=1.0 if SHOT <= t < PARDON else 0.0, part=ss(ease(t - DROP, 0.9)) if t >= DROP else 0.0, cheer=t >= PARDON)
@@ -251,6 +252,10 @@ def s_hasan(t):
     if t >= PARDON:
         glow(img, 90, 110, 60, CREAM, 0.15)
         stamp(img, t, PARDON)
+    if SHOT <= t < DROP:                                                                   # "O HARİÇ": yüzüne kısa yakınlaşma
+        u = t - SHOT
+        z = 1.0 + 0.25 * ss(ease(u, 0.25)) * (1 - ss(ease(u - (DROP - SHOT - 0.4), 0.4)))
+        img = zoom(img, 90, 120, z)
     return img
 
 
