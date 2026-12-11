@@ -4,7 +4,7 @@
 - `esik_felaket_10sn_1_titanik_muziksiz.mp4` → Instagram + YouTube Shorts (yalnız efektler, müziği uygulamada ekle)
 - `esik_felaket_10sn_1_titanik_tiktok_muziksiz.mp4` → TikTok (yazılar düğmelerin üstünde)
 - Yedek: `..._kendi_muzigimiz.mp4` (bizim gerilim bestemizle, telifsiz), `kapak_felaket_10sn_1_titanik.jpg`
-31 sn, 8-bit gece, seslendirmesiz.
+31 sn, 8-bit gece, seslendirmesiz. Efektler sinematik (kullanıcı 8-bit efektleri rahatsız edici buldu): okyanus uğultusu, gerçek Mors ("ICE", "SOS"), derin bum, çan, buz sürtünmesi, gövde inlemesi; yazı bipi yok.
 Müzik eklerken: gerilimli, yavaş yükselen bir ses seç; efektler duyulsun diye uygulamada efekt (orijinal ses) seviyesini ~%40-50'de tut.
 Kesmeler belirli bir şarkıya göre yapılmadı; şarkı seçilirse vuruşlarına göre yeniden kesilebilir.
 Planlı paylaşımda şarkıyı "Planla"ya basmadan ÖNCE ekle.

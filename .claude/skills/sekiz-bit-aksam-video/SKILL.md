@@ -120,6 +120,9 @@ görünen 8-bit nesne. Dönen nesne, uzay aracı, gemi, araç, bina, makine anla
 - Efektler `SFX` listesinde: `crash` (dalga çarpması), `wind` (rüzgar, 3 sn), `glare` (göz kamaşması), `chirp` (kuş), `whoosh` (kesme), `tick` (sayaç), `sparkle` (varış/ödül),
   `flutter` (kanat), `chime` (imza), `blip` (yazı belirmesi – altyazılarda otomatik). Her efekti olayın tam karesine koy.
 - Son karışım loudnorm I=-14, TP=-1.2.
+- **Kullanıcı (11 Aralık 2026): 8-bit efektler (yazı bipleri, kare dalga tık, cızırtılı çarpma) "rahatsız ediyor".** Gerilim/tarih
+  videolarında `chipaudio.py` efektleri yerine sinematik efekt sesi kullan: `ornek_felaket_10sn_1_ses.py` (okyanus uğultusu,
+  sinüs Mors, derin bum, yumuşak whoosh, çan, sürtünme, gövde inlemesi, hafif yankı; yazı bipi YOK). Sahne zamanlarını değiştirip çalıştır.
 
 ## İş akışı
 1. Konuyu web'de doğrula (sayı, tarih). Emin olunamayan bilgiyi metne koyma.
