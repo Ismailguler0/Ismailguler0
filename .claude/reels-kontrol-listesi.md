@@ -40,6 +40,7 @@ Kaynak: CLAUDE.md'deki kanal verisi + `.claude/kanca-kutuphanesi.md`.
 
 ## G. Ekran düzeni ve izletme teknikleri (kullanıcının paylaştığı Reels dersi, 10 Aralık 2026)
 - [ ] **Güvenli bölge düzeni:** üstte görsel kanca (resim/grafik) → altında sabit **merak başlığı** (videonun başından sonuna ekranda duran tek satır, ör. "Gece 3'te asansör durursa…") → altyazı → büyük yüz/karakter. Göz ekranda dolaşmasın; önemli her şey ortada, Instagram düğmelerinin (sağ kenar, alt %15) altında kalmasın.
+- [ ] **Üst güvenli bölge (kullanıcı kuralı, 12 Aralık 2026):** TikTok'un arama çubuğu/sekmeleri ve Instagram'ın üst simgeleri ekranın üst ~%15'ini kapatıyor. Sabit merak başlığı, sayaç ve hiçbir önemli yazı **y≈300 pikselin üstüne konmaz** (1080×1920'de başlık merkezi ≈330). Kapak yazısı da profil ızgarası kırpması için y≈270'ten başlar.
 - [ ] **Görsel sayaç/ilerleme:** izleyiciye sonda bir ödül olduğunu gösteren sayaç (Aura: köşede "1/4, 2/4…"; hikâye: ilerleyen saat 03:00 → 03:03 ya da kat sayacı). Ödülü MUTLAKA ver (sona bir sürpriz/büyük an sakla); ödülsüz sayaç = kandırmaca, izleyici bir daha durmaz.
 - [ ] **Yakınlaştırmayı abartma:** yakınlaştırma yalnız dikkat çekilecek anlarda (kanca, 16. sn, büyük sürpriz). Her sahnede zoom ucuz gösterir; insanlar söylemez, kaydırır.
 - [ ] **Yükselen (build-up) müzik:** sesi ve enstrümanı giderek artan müzik; büyük an/ifşa öncesi en üst noktaya çıkar. (Aura Farming ve kendi korku müziğimiz bu mantıkta; yeni formatlarda da uygula.)

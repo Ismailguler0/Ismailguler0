@@ -30,7 +30,7 @@ MSG, SUS, CAL, LOOK, ICE, TURN, HIT = 1.6, 3.4, 5.4, 7.6, 9.2, 11.0, 13.0
 SOS, NOHEAR, WHY, ROCK, SINK, STAY, END = 14.6, 16.0, 18.0, 20.0, 22.4, 24.6, 27.0
 DUR, FPS, SIG_T = 31.0, 30, 28.6
 SLAM = 0.8                                                                     # Phillips tuşa vuruyor, mesaj kesiliyor
-HEAD_Y = 205
+HEAD_Y = 330                                                                    # TikTok/Instagram üst çubuğunun altında (kullanıcı kuralı)
 CY1, CY2 = 1390, 1478
 
 MUSIC = dict(style='gerilim', bpm=96, root=110.0,
@@ -172,7 +172,7 @@ def s_room(t):
     elif t < SUS:                                                                  # mesaj ısrarla tekrar geliyor
         morse(img, (40, 62), (74, 104), t, 1.6, col=ICE1, n=9)
         phillips(img, t, mood='calm')
-        bx, by = 104, 52                                                            # gelen mesaj balonu: buz
+        bx, by = 104, 74                                                            # gelen mesaj balonu: buz
         cv2.rectangle(img, (bx, by), (bx + 52, by + 26), TW, -1); cv2.rectangle(img, (bx, by), (bx + 52, by + 26), OUT, 1)
         cv2.fillPoly(img, [np.array([(bx + 4, by + 26), (bx + 14, by + 26), (bx - 2, by + 44)])], TW)
         for k, ix in enumerate((bx + 10, bx + 26, bx + 42)):
@@ -185,7 +185,7 @@ def s_room(t):
         phillips(img, t, mood='angry', mouth=True, tap=1.0 if int(t * 8) % 2 else 0.0)
         morse(img, (74, 104), (40, 62), t, 2.2, col=RED, n=9)
         sx = 128 + shake(t, SUS, 0.4, 3)
-        press_text(img, "SUS!", sx, 64 - int(10 * (1 - ease(u, 0.15))), 16, RED)
+        press_text(img, "SUS!", sx, 86 - int(10 * (1 - ease(u, 0.15))), 16, RED)
         img = zoom(img, 90, 120, 1.0 + 0.18 * ss(ease(u, 0.3)))
     return img
 
