@@ -4,16 +4,18 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 
-SR, DUR = 48000, 29.0
+SR, DUR = 48000, 40.8
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 out = np.zeros(N)
 dry_only = np.zeros(N)                                                      # yankısız (Mors, ortam)
 
 PRESS0, BOOM0, REW, TEST = 0.7, 1.2, 2.8, 3.4
-SAFE, RODS, ORDER, BOOST, LID, BLUE = 5.4, 7.4, 9.2, 10.6, 12.2, 14.0
-CLOUD, TEAF, TV, QUOTE, BURY, END = 16.0, 18.4, 20.4, 21.9, 23.6, 25.8
-SIG_T = 26.6
+SAFE, RODS, T10 = 6.4, 9.4, 12.4
+GAUGE, FACE, HAND = T10, T10 + 1.6, T10 + 3.0
+ORDER, BOOST, SURGE, LID, BLUE = 16.0, 17.6, 20.0, 22.4, 25.0
+CLOUD, TEAF, TV, QUOTE, BURY, END = 26.8, 29.2, 31.8, 33.4, 35.2, 37.6
+SIG_T = 38.4
 
 
 def T(d):
@@ -40,12 +42,12 @@ def fade(sig, a=0.01, r=0.05):
 
 # ---- ortam
 t = np.arange(N) / SR
-room = ((t < BOOM0) | ((t >= TEST) & (t < RODS)) | ((t >= ORDER) & (t < BOOST)) | (t >= END))
+room = ((t < BOOM0) | ((t >= TEST) & (t < RODS)) | ((t >= T10) & (t < BOOST)) | (t >= END))
 hum = (np.sin(2 * np.pi * 50 * t) + 0.4 * np.sin(2 * np.pi * 100 * t) + 0.2 * np.sin(2 * np.pi * 150 * t)) * room
 dry_only += 0.018 * filt(hum, 'lowpass', 400)
 bed = filt(np.cumsum(rng.standard_normal(N)) * 0.02, 'highpass', 30); bed = filt(bed, 'lowpass', 400); bed /= np.abs(bed).max()
-lvl = np.interp(t, [0, BOOM0, BOOM0 + 0.1, REW, TEST, LID, LID + 0.1, CLOUD - 0.3, CLOUD - 0.25, CLOUD, TEAF, TV, BURY, END, DUR],
-                   [0.2, 0.2, 0.9, 0.6, 0.15, 0.3, 0.9, 0.7, 0.0, 0.6, 0.3, 0.15, 0.4, 0.3, 0.2])
+lvl = np.interp(t, [0, BOOM0, BOOM0 + 0.1, REW, TEST, T10, ORDER - 0.25, ORDER - 0.2, ORDER, LID - 0.1, LID, LID + 0.1, CLOUD - 0.3, CLOUD - 0.25, CLOUD, TEAF, TV, BURY, END, DUR],
+                   [0.2, 0.2, 0.9, 0.6, 0.15, 0.2, 0.35, 0.0, 0.35, 0.6, 0.0, 0.9, 0.7, 0.0, 0.6, 0.3, 0.15, 0.4, 0.3, 0.2])
 dry_only += 0.12 * bed * lvl
 
 
@@ -164,28 +166,50 @@ def riser(t1, d=1.4, g=1.0):
 
 
 # ---- zaman çizelgesi
+def heartbeat(t0, g=1.0):
+    for k, gg in ((0, 1.0), (0.17, 0.7)):
+        x = T(0.3); s_ = np.sin(2 * np.pi * (55 + 30 * np.exp(-x / 0.03)) * x) * np.exp(-x / 0.07)
+        add(out, t0 + k, fade(s_, 0.002, 0.05), 0.5 * g * gg)
+
+
+def tick(t0, g=1.0):
+    x = T(0.08); s_ = filt(rng.standard_normal(len(x)), 'bandpass', [1500, 5000]) * np.exp(-x / 0.008)
+    add(dry_only, t0, fade(s_, 0.001, 0.02), 0.12 * g)
+
+
 alarm(0.0, BOOM0, 0.6)
 riser(PRESS0, 0.6, 0.8); thud(PRESS0, 1.4); alarm(PRESS0, BOOM0 - PRESS0, 1.4)
 boom(BOOM0, 1.3, 40); scrape(BOOM0 + 0.05, 1.6, 0.8); groan(BOOM0 + 0.3, 1.4, 0.5, 52)
-r = np.zeros(int(1.0 * SR)); x = T(1.0); r = filt(rng.standard_normal(len(x)), 'bandpass', [200, 3000]) * (x / 1.0) ** 2
-add(out, REW - 0.1, fade(r, 0.05, 0.05), 0.16)                             # geri sarma: ters whoosh
+x = T(1.0); r = filt(rng.standard_normal(len(x)), 'bandpass', [200, 3000]) * (x / 1.0) ** 2
+add(out, REW - 0.1, fade(r, 0.05, 0.05), 0.16)                             # geri sarma
 x = T(0.6); add(out, REW, fade(np.sin(2 * np.pi * np.cumsum(900 - 700 * x / 0.6) / SR) * 0.4, 0.01, 0.1), 0.05)
 thud(TEST, 0.4); whoosh(SAFE, 0.6, 0.6)
 for k in range(4):
-    thud(SAFE + 0.25 + k * 0.28, 0.35)                                      # sistemler teker teker kapanıyor
-x = T(1.2); add(out, SAFE + 0.6, fade(np.sin(2 * np.pi * np.cumsum(300 - 220 * x / 1.2) / SR), 0.01, 0.3), 0.05)  # güç-kapanma iniltisi
-whoosh(RODS, 0.8); groan(RODS + 0.1, 1.6, 0.5, 90)
-riser(ORDER, 1.2); boom(ORDER, 0.8, 60); alarm(ORDER, BOOST - ORDER, 1.6); thud(ORDER + 0.5, 1.4)
-groan(BOOST, 1.7, 1.0, 45); riser(LID, 1.6, 1.2); geiger(BOOST, LID - BOOST, 8, 120, 1.0)
+    thud(SAFE + 0.4 + k * 0.4, 0.35)
+x = T(1.6); add(out, SAFE + 1.0, fade(np.sin(2 * np.pi * np.cumsum(300 - 220 * x / 1.6) / SR), 0.01, 0.3), 0.05)
+whoosh(RODS, 0.8); groan(RODS + 0.1, 2.4, 0.5, 90)
+# son 10 saniye: gerçek zamanlı saniye tıkırtısı + hızlanan kalp
+whoosh(T10, 0.8, 0.8)
+for k in range(10):
+    tick(T10 + k, 1.0 + 0.1 * k)
+hb, tt = 0.95, T10 + 0.2
+while tt < LID - 0.3:
+    if not (ORDER - 0.25 <= tt < ORDER):
+        heartbeat(tt, 0.6 + 0.6 * (tt - T10) / 10)
+    tt += hb; hb = max(0.42, hb * 0.93)
+alarm(FACE, ORDER - 0.25 - FACE, 0.8)
+riser(ORDER - 0.2, 1.4, 1.0); boom(ORDER, 1.0, 55); alarm(ORDER, BOOST - ORDER, 1.6); thud(ORDER + 0.5, 1.5)
+groan(BOOST, LID - BOOST, 1.0, 45); geiger(BOOST, LID - BOOST, 8, 160, 1.0)
+alarm(SURGE, LID - SURGE, 2.0); riser(LID, 2.4, 1.4)
 boom(LID, 1.5, 36); boom(LID + 0.25, 0.8, 50); scrape(LID + 0.05, 2.0, 1.0)
 for k in range(6):
-    pop(LID + 0.5 + k * 0.4, 0.5)                                            # düşen moloz
+    pop(LID + 0.5 + k * 0.4, 0.5)
 geiger(LID + 0.6, CLOUD - 0.25 - LID - 0.6, 60, 30, 0.8)
-x = T(2.0); add(out, BLUE, fade(np.sin(2 * np.pi * 110 * x) * 0.5 + np.sin(2 * np.pi * 165.5 * x) * 0.3, 0.6, 0.4), 0.05)  # mavi ışık uğultusu
+x = T(1.8); add(out, BLUE, fade(np.sin(2 * np.pi * 110 * x) * 0.5 + np.sin(2 * np.pi * 165.5 * x) * 0.3, 0.6, 0.4), 0.05)
 riser(CLOUD - 0.25, 1.4, 1.2); boom(CLOUD, 1.2, 42); whoosh(CLOUD + 0.2, 1.4, 1.2, 150, 1500)
 geiger(CLOUD + 0.4, TEAF - CLOUD - 0.4, 20, 60, 0.6)
 whoosh(TEAF, 0.7, 0.7); rain(TEAF, TV - TEAF + 0.2, 1.0); geiger(TEAF + 0.3, TV - TEAF - 0.3, 10, 18, 0.4)
-whoosh(TV, 0.6, 0.6); tvhiss(TV, BURY - TV); clink(TV + 0.4); clink(TV + 1.3, 0.8); thud(QUOTE, 0.5)
+whoosh(TV, 0.6, 0.6); tvhiss(TV, BURY - TV); clink(TV + 0.5); clink(TV + 1.4, 0.8); thud(QUOTE, 0.5)
 whoosh(BURY, 0.7, 0.7); engine(BURY, END - BURY + 0.3, 1.0)
 whoosh(END, 0.8, 0.8); alarm(END + 0.2, 1.4, 0.3); geiger(END, DUR - END - 0.5, 6, 3, 0.4)
 chime(SIG_T + 0.05)

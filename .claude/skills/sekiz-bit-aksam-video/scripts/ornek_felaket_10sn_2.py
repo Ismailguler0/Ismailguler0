@@ -37,9 +37,11 @@ set_palette(Mz.A_PAL + [TEA, TEAD, TEAL, (222, 214, 198), (176, 166, 150), (220,
 
 # ---------------------------------------------------------------- zamanlama
 PRESS0, BOOM0, REW, TEST = 0.7, 1.2, 2.8, 3.4
-SAFE, RODS, ORDER, BOOST, LID, BLUE = 5.4, 7.4, 9.2, 10.6, 12.2, 14.0
-CLOUD, TEAF, TV, QUOTE, BURY, END = 16.0, 18.4, 20.4, 21.9, 23.6, 25.8
-DUR, FPS, SIG_T = 29.0, 30, 26.6
+SAFE, RODS, T10 = 6.4, 9.4, 12.4                                               # T10: son 10 saniye GERÇEK ZAMANLI başlar
+GAUGE, FACE, HAND = T10, T10 + 1.6, T10 + 3.0
+ORDER, BOOST, SURGE, LID, BLUE = 16.0, 17.6, 20.0, 22.4, 25.0
+CLOUD, TEAF, TV, QUOTE, BURY, END = 26.8, 29.2, 31.8, 33.4, 35.2, 37.6
+DUR, FPS, SIG_T = 40.8, 30, 38.4
 HEAD_Y = 330
 CY1 = 1390
 TIKTOK = bool(_os.environ.get('TIKTOK'))
@@ -54,9 +56,13 @@ BIG = [(0.0, BOOM0, ["ÇERNOBİL, 1986", "GÜVENLİK [DÜĞMESİNE]", "BASTI..."
 
 CAPS = [(TEST, SAFE, "Gece yarısı bir [TEST] başlıyor", CY1),
         (SAFE, RODS, "Acil güvenlik sistemi [KAPALI]", CY1),
-        (RODS, ORDER, "Fren çubuklarının çoğu [dışarıda]", CY1),
+        (RODS, T10, "Fren çubuklarının çoğu [dışarıda]", CY1),
+        (GAUGE, FACE, "[Son 10 saniye.] Test bitiyor...", CY1),
+        (FACE, HAND, "Şef reaktörü [durdurmak] istiyor", CY1),
+        (HAND, ORDER, "El [kırmızı düğmeye] uzanıyor...", CY1),
         (ORDER, BOOST, "Şef bağırıyor: \"[BAS!] Durdur!\"", CY1),
-        (BOOST, LID, "Ama çubuklar ateşi [BÜYÜTÜYOR!]", CY1),
+        (BOOST, SURGE, "Ama çubuklar ateşi [BÜYÜTÜYOR!]", CY1),
+        (SURGE, LID, "Reaktör [kontrolden çıkıyor!]", CY1),
         (LID, BLUE, "1.000 tonluk kapak [havaya uçuyor]", CY1),
         (BLUE, CLOUD - 0.25, "Gökyüzüne [mavi bir ışık] yükseliyor", CY1),
         (TEAF, TV, "Karadeniz'de [çay] toplanıyor...", CY1),
@@ -81,8 +87,8 @@ def head_text(t):
     if t < TEST:
         return "PATLADI [01:23:44]"
     if t < LID:
-        s = 40 - 36 * (t - TEST) / (ORDER - TEST) if t < ORDER else 4 - 4 * (t - ORDER) / (LID - ORDER)
-        return f"PATLAMAYA [00:{max(0, int(s)):02d}]"
+        s = 40 - 30 * (t - TEST) / (T10 - TEST) if t < T10 else LID - t
+        return f"PATLAMAYA [00:{max(0, math.ceil(s - 1e-6)):02d}]"
     if t < CLOUD:
         return "PATLADI [01:23:44]"
     return "RADYASYON [TÜRKİYE'DE]"
@@ -117,7 +123,7 @@ def big_text(fr, lines, t, t0, y0=400, size=80):
 
 
 # ---------------------------------------------------------------- kontrol odası
-def control_room(img, t, alarm=0.0, off=0.0):
+def control_room(img, t, alarm=0.0, off=0.0, jit=0.0):
     vgrad(img, [WALLL, WALL, WALLD], 0, 200)
     cv2.rectangle(img, (6, 8), (174, 58), WALLD, -1); cv2.rectangle(img, (6, 8), (174, 58), OUT, 1)
     for r in range(5):                                                           # meşhur yuvarlak çubuk göstergesi
@@ -132,7 +138,7 @@ def control_room(img, t, alarm=0.0, off=0.0):
     for k in range(4):                                                           # göstergeler
         gx = 22 + k * 44
         cv2.rectangle(img, (gx - 14, 64), (gx + 14, 84), GREYD, -1); cv2.rectangle(img, (gx - 14, 64), (gx + 14, 84), OUT, 1)
-        a = math.sin(t * 1.3 + k) * 0.4 + (alarm * 1.2 if k == 1 else 0)
+        a = math.sin(t * 1.3 + k) * 0.4 + (alarm * 1.2 if k == 1 else 0) + jit * 0.25 * math.sin(t * 37 + k * 2)
         cv2.line(img, (gx, 82), (int(gx + 11 * math.sin(a)), int(82 - 11 * math.cos(a))), RED if k == 1 else OUT, 1)
     if alarm > 0:                                                                # tavan alarm lambası
         on = int(t * 6) % 2
@@ -194,6 +200,22 @@ def s_room(t, mode):
         figure(img, 140, 196, 62, COAT, None)
         desk(img, t, x=70)
         panel_off(img, t - SAFE)
+    elif mode == 'tense':                                                        # son 10 sn: yakın planlar
+        control_room(img, t, alarm=0.25 + 0.5 * ease(t - GAUGE, ORDER - GAUGE), jit=ease(t - GAUGE, 3.0))
+        operator(img, t, brow='angry' if t >= FACE else 'calm')
+        if t >= FACE:                                                           # ter damlası
+            v = ((t - FACE) * 0.7) % 1.0
+            cv2.circle(img, (75, int(103 + 14 * v)), 1, (180, 220, 240), -1); ok(img, 75, int(101 + 14 * v), (180, 220, 240))
+            cv2.circle(img, (94, int(106 + 10 * ((v + 0.5) % 1))), 1, (180, 220, 240), -1)
+        desk(img, t, reach=0.55 * ease(t - HAND, ORDER - HAND) if t >= HAND else 0.0, lit=0.4 * (int(t * 4) % 2))
+        if t < FACE:
+            img = zoom(img, 66, 76, 2.4 + 0.15 * (t - GAUGE))
+        elif t < HAND:
+            img = zoom(img, 84, 116, 2.0 + 0.15 * (t - FACE))
+        else:
+            img = zoom(img, 124, 190, 1.8 + 0.2 * (t - HAND))
+        dx = int(round(math.sin(t * 47) * 1.0)) if t > HAND else 0
+        img = np.roll(img, dx, axis=1) if dx else img
     elif mode == 'order':
         u = t - ORDER
         control_room(img, t, alarm=0.6)
@@ -223,7 +245,7 @@ def s_core(t, mode):
     if mode == 'rods':
         heat = 0.35
     elif mode == 'boost':
-        heat = 0.35 + 0.65 * ss(ease(t - BOOST, 1.4))
+        heat = 0.35 + 0.65 * ss(ease(t - BOOST, LID - BOOST - 0.4))
     x0, x1, y0, y1 = 18, 162, 92, 186
     cv2.rectangle(img, (x0 - 6, y0 - 6), (x1 + 6, y1 + 6), GREYD, -1); cv2.rectangle(img, (x0 - 6, y0 - 6), (x1 + 6, y1 + 6), OUT, 1)
     core_col = np.array([90, 30, 20]) * (1 - heat) + np.array([255, 200, 120]) * heat
@@ -246,7 +268,7 @@ def s_core(t, mode):
             ax = 40 + k * 50; ay = 66 - int(6 * ((t * 2 + k * 0.3) % 1))
             cv2.fillPoly(img, [np.array([(ax - 5, ay + 4), (ax + 5, ay + 4), (ax, ay - 3)])], GOLD)
     else:                                                                        # çubuklar iniyor, grafit uç ateşi büyütüyor
-        d = ss(ease(t - BOOST, 1.0))
+        d = ss(ease(t - BOOST, 2.6))
         for k in range(6):
             rx = x0 + 12 + k * 24
             rod(img, rx, int(y0 - 70 + 50 * d))
@@ -257,6 +279,8 @@ def s_core(t, mode):
         cv2.rectangle(img, (14, 206), (166, 216), GREYD, -1)
         cv2.rectangle(img, (16, 208), (16 + bar, 214), RED if heat > 0.6 else GOLD, -1)
         press_text(img, "GÜÇ", 20, 198, 8, CREAM)
+        if t >= SURGE and int(t * 6) % 2:
+            press_text(img, "TEHLİKE!", 90, 60, 10, RED)
         if heat > 0.8 and int(t * 10) % 2:
             flash(img, (255, 230, 200), 0.15)
         dx = int(2 * heat * math.sin(t * 60)); img = np.roll(img, dx, axis=1) if dx else img
@@ -512,8 +536,10 @@ def frame_at(t):
         img = s_room(t, 'test')
     elif t < RODS:
         img = s_room(t, 'safe')
-    elif t < ORDER:
+    elif t < T10:
         img = s_core(t, 'rods')
+    elif t < ORDER:
+        img = s_room(t, 'tense')
     elif t < BOOST:
         img = s_room(t, 'order')
     elif t < LID:
@@ -532,7 +558,7 @@ def frame_at(t):
         img = s_bury(t)
     else:
         img = s_end(t)
-    if CLOUD - 0.25 <= t < CLOUD:                                                # 16. sn öncesi kısa karartma
+    if CLOUD - 0.25 <= t < CLOUD or ORDER - 0.2 <= t < ORDER:                    # vuruş öncesi kısa karartma (16. sn ve bulut)
         img = (img * 0.15).astype(np.uint8)
     img = pal8(img)
     fr = np.ascontiguousarray(cv2.resize(img, (1080, 1920), interpolation=cv2.INTER_NEAREST))
