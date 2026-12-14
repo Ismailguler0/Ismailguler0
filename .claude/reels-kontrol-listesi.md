@@ -9,6 +9,9 @@ Kaynak: CLAUDE.md'deki kanal verisi + `.claude/kanca-kutuphanesi.md`.
 - [ ] İlk kare: ekranın en az 1/3'ünü kaplayan tek bir insan yüzü/figürü, sade arka plan, net kontrast. Manzara, boş mekân, uzak plan YOK.
 - [ ] İlk 1,5 sn'de o insana somut bir şey oluyor / doğrudan tehdit (vuruldu, kapı çaldı, asansör durdu).
 - [ ] İlk yazı/cümle bilgi cümlesi DEĞİL ("[1815]. Sürgünden kaçan imparator..." gibi tarih + isim ile açılmaz). Tanınmayan yabancı isimle açılmaz.
+- [ ] **Tanınan isim + tehlike ilk karede görünür** (Felaket #1 dersi: 4. sn'de %49; ilk 4 sn'de "Titanik", gemi, buz yoktu, yalnız loş odada tanınmayan adam). Yüz kuralı tek başına yetmez: yüz + izleyicinin hemen tanıdığı felaket/tehlike aynı karede.
+- [ ] Kapaktaki büyük kanca cümlesi ilk karede de BÜYÜK yazı (altyazı hapı değil, en az 70 px, üst bölgede) olarak durur.
+- [ ] Videonun en çarpıcı anı (çarpma, patlama) 0-1 sn'de kısa "ileri sarma" olarak gösterilir, sonra "X dakika önce..." ile geri dönülür; ilk 4 sn'de en az 2 görsel olay.
 - [ ] Beyaz flaşla açılmaz; ilk kare videonun içinden, karanlıktan kısa açılış (≤0,25 sn) dışında hareketsiz başlık kartı yok.
 
 ## B. 2-10. saniye (merdiven)
