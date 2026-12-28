@@ -3,6 +3,7 @@
   render8.py <sahne.py> sheet <çıktı.png> [t1,t2,...]   -> 3x3 kontrol görüntüsü
   render8.py <sahne.py> frame <çıktı.png> <t>
   render8.py <sahne.py> video <çıktı.mp4>               -> sessiz video (30 fps, libx264)
+Kalite: RENDER_CRF=0 RENDER_PRESET=ultrafast ile kayıpsız ara dosya (sonra yüksek bitrate ile sıkıştır).
 Sahne dosyası DUR, FPS ve frame_at(t) -> 1080x1920 RGB uint8 tanımlar.
 """
 import importlib.util, os, subprocess, sys
@@ -25,7 +26,7 @@ elif mode == 'frame':
     Image.fromarray(S.frame_at(float(sys.argv[4]))).save(out)
 elif mode == 'video':
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920',
-                          '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
+                          '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', os.environ.get('RENDER_PRESET', 'veryfast'), '-crf', os.environ.get('RENDER_CRF', '18'),
                           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     for i in range(NF):
         p.stdin.write(S.frame_at(i / FPS).tobytes())
