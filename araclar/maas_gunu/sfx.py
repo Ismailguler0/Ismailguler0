@@ -1,6 +1,5 @@
-"""Maaş Günü memesi: ses efektleri (sentez, telifsiz). Müzik yok; müziği kullanıcı platformda ekler.
-Kullanım: python sfx.py efekt.wav
-Zamanlar sahne.py ile aynı (12 sn döngü)."""
+"""Maaş Günü v4 "KENDİME": yalnız iki efekt (sentez, telifsiz). Duyguyu kullanıcının eklediği şarkı taşır
+(Djo – End of Beginning). Kullanım: python sfx.py efekt.wav  — zamanlar sahne.py ile aynı (12 sn döngü)."""
 import sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -174,51 +173,21 @@ def thud():
     return norm(s)
 
 
-# ---------- zaman çizelgesi ----------
-put(kaching(), 0.00, .55)
-put(pour(), 0.15, .42)
-for k, (t0, f, p) in enumerate([(0.62, 4200, -.4), (0.92, 5100, .45), (1.32, 4700, -.2), (1.72, 5600, .5)]):
-    put(twinkle(f), t0, .16, p)
-put(slurp(.26, 900, 2200), 1.32, .20)          # mutlu yudum 1
-put(slurp(.26, 900, 2200), 1.78, .20)          # mutlu yudum 2
-
-put_pan(whoosh(.36), 1.94, .40, [-1, -.4])     # KİRA geliyor (soldan)
-put(slide_down(), 2.10, .20)                    # Memo şok
-put(plop(), 2.24, .38, -.3)
-put(slurp(1.05, 650, 2000), 2.28, .42, -.45)    # KİRA içiyor
-
-put(drip(1600, 2700, .12, .03), 3.60, .14, .35)  # ter damlası
-
-put_pan(whoosh(.36), 4.94, .40, [1, .4])        # KART (sağdan)
-put(plop(300, 900), 5.20, .36, .3)
-put_pan(whoosh(.34, 420, 3000), 5.44, .38, [-1, -.5])  # FATURA (soldan)
-put(plop(360, 1050), 5.70, .34, -.35)
-put(slurp(2.45, 700, 2300), 5.24, .36, .5)      # KART içiyor
-put(slurp(2.0, 600, 1900), 5.74, .34, -.5)      # FATURA içiyor
-put(slurp(.55, 500, 1800, rattle=.8), 7.40, .40, 0)  # bardağın dibi: hava çekme
-
-put_pan(whoosh(.32, 600, 2800), 8.02, .30, [-.3, -1])   # pipetler çıkıyor
-put_pan(whoosh(.32, 650, 3000), 8.12, .30, [.3, 1])
-put_pan(whoosh(.32, 600, 2800), 8.22, .30, [-.3, -1])
-
-put(slurp(.42, 350, 1500, rattle=1.0, bright=.9), 8.50, .64)   # Memo: boş pipet 'hırrr'
-put(slurp(.36, 330, 1400, rattle=1.0, bright=.8), 8.95, .58)
-
-put(twinkle(3300) * .6, 9.50, .07, -.2)       # göz yaşarıyor (çok hafif)
-put(drip(850, 2300, .35, .09), 10.36, .55)     # gözyaşı bardağa 'tıp'
-
-put(rip(), 10.48, .46, -.5)                     # takvim yaprağı kopuyor
-put(flutter(), 10.90, .62, -.45)                # ay hızla geçiyor
-put(thud(), 11.74, .30, -.5)                    # 15'e oturdu
+# ---------- zaman çizelgesi (yalnız iki an) ----------
+# 6,6-7,4 sn: Memo "KENDİME" pipetinden çekiyor, yalnız hava geliyor ("hırrr")
+put(slurp(.40, 350, 1500, rattle=1.0, bright=.9), 6.62, .60)
+put(slurp(.34, 330, 1400, rattle=1.0, bright=.8), 7.04, .50)
+# 9,75 sn (vuruş): gözyaşı boş bardağa "tıp"
+put(drip(850, 2300, .40, .10), 9.75, .70)
 
 # hafif oda yankısı (bütünlük için)
 ir = rng.standard_normal(int(.35 * SR)) * np.exp(-np.arange(int(.35 * SR)) / SR / .08)
 ir = lp(ir, 5000); ir /= np.sqrt(np.sum(ir ** 2))
 mix = np.stack([L, R], 1)
 wet = np.stack([fftconvolve(L, ir)[:N], fftconvolve(R, ir[::-1])[:N]], 1)
-mix = mix + wet * .12
+mix = mix + wet * .22
 # döngü: sondaki yankı kuyruğunu başa ekle (kesinti olmasın)
-tail = np.stack([fftconvolve(L, ir)[N:], fftconvolve(R, ir[::-1])[N:]], 1) * .12
+tail = np.stack([fftconvolve(L, ir)[N:], fftconvolve(R, ir[::-1])[N:]], 1) * .22
 mix[:len(tail)] += tail
 mix = hp(mix.T, 60).T
 peak = np.max(np.abs(mix)); mix = mix / peak * .89
